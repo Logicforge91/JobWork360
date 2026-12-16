@@ -20,10 +20,6 @@ return [
         'passwords' => env('AUTH_PASSWORD_BROKER', 'users'),
     ],
 
-  
- 
-
-
     /*
     |--------------------------------------------------------------------------
     | Authentication Guards
@@ -47,8 +43,6 @@ return [
             'provider' => 'users',
         ],
     ],
-
-
 
     /*
     |--------------------------------------------------------------------------
@@ -79,8 +73,6 @@ return [
         // ],
     ],
 
-
-
     /*
     |--------------------------------------------------------------------------
     | Resetting Passwords
@@ -108,9 +100,8 @@ return [
     //         'throttle' => 60,
     //     ],
     // ],
-        // Custom AccountSecurity reset service uses the approved token schema; default broker is not used.
+    // Custom AccountSecurity reset service uses the approved token schema; default broker is not used.
     'passwords' => [],
-  
 
     /*
     |--------------------------------------------------------------------------
@@ -124,6 +115,5 @@ return [
     */
 
     'password_timeout' => env('AUTH_PASSWORD_TIMEOUT', 10800),
-    
 
 ];

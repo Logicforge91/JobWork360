@@ -15,6 +15,7 @@ final class MarketingContent
             'finance' => ['icon' => '06', 'title' => 'Invoice & payment records', 'description' => 'Match eligible processing quantities to invoices and record external settlements.', 'details' => ['Match invoices against approved billing eligibility', 'Record disputes and approval history', 'Allocate externally recorded payments to invoices'], 'outcome' => 'Verify processing charges without replacing your accounting system.'],
         ];
     }
+
     public function industries(): array
     {
         return [
@@ -24,12 +25,13 @@ final class MarketingContent
             'industrial-components' => ['title' => 'Industrial components', 'description' => 'Manage repeat job-work orders for small engineering businesses.', 'processes' => ['Component processing', 'Assembly', 'Finishing'], 'example' => 'Approve a processing order, acknowledge dispatch and verify the eligible invoice amount.'],
         ];
     }
+
     public function plans(): array
     {
         return [
-            'starter' => ['name'=>'Starter','price'=>'999','summary'=>'For small workshops exploring digital job work.','items'=>['One company','Proposed 3 internal users','Proposed 10 vendors','Job orders and challan workflow']],
-            'professional' => ['name'=>'Professional','price'=>'2,499','summary'=>'For manufacturers coordinating more subcontractors.','items'=>['Proposed 10 internal users','Proposed 50 vendors','Quality and reconciliation','Operational reporting']],
-            'enterprise' => ['name'=>'Enterprise','price'=>'5,999','summary'=>'For larger operations evaluating multiple sites.','items'=>['Multi-site scope to validate','Expanded vendor limits to validate','Advanced support options','Integration roadmap discussion']],
+            'starter' => ['name' => 'Starter', 'price' => '999', 'summary' => 'For small workshops exploring digital job work.', 'items' => ['One company', 'Proposed 3 internal users', 'Proposed 10 vendors', 'Job orders and challan workflow']],
+            'professional' => ['name' => 'Professional', 'price' => '2,499', 'summary' => 'For manufacturers coordinating more subcontractors.', 'items' => ['Proposed 10 internal users', 'Proposed 50 vendors', 'Quality and reconciliation', 'Operational reporting']],
+            'enterprise' => ['name' => 'Enterprise', 'price' => '5,999', 'summary' => 'For larger operations evaluating multiple sites.', 'items' => ['Multi-site scope to validate', 'Expanded vendor limits to validate', 'Advanced support options', 'Integration roadmap discussion']],
         ];
     }
 }

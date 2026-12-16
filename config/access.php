@@ -1,4 +1,5 @@
 <?php
+
 return [
     'enabled' => (bool) env('JW_AUTH_ENABLED', false),
     'registration' => (bool) env('JW_AUTH_REGISTRATION', false),
