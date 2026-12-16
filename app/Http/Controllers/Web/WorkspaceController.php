@@ -9,6 +9,8 @@ final class WorkspaceController
 {
     public function index(Request $r,WorkspaceAccess $access) { return view('auth.workspaces',['workspaces'=>$access->list($r->user()->id),'platformAccess'=>config('platform.enabled') && app(\App\Modules\Tenancy\Application\Services\PlatformAccess::class)->grants($r->user()->id)->contains('read')]); }
     public function show(Request $r,string $tenantSlug,WorkspaceAccess $access,TenantContext $context) {
+        if(config('manufacturer.enabled') && config('team.enabled')) return redirect()->route('manufacturer.dashboard',['tenantSlug'=>$tenantSlug]);
+        if(config('team.enabled')) return redirect()->route('team.overview',['tenantSlug'=>$tenantSlug]);
         $workspace=$access->resolve($r->user()->id,$tenantSlug); $context->establish((string)$workspace->tenant_id);
         return view('auth.workspace',['workspace'=>$workspace,'sites'=>$access->sites($workspace)]);
     }
