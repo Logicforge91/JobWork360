@@ -1,7 +1,6 @@
-<footer class="site-footer">
-    <div class="container footer-inner">
-        <div><a class="brand" href="/"><span class="brand-mark" aria-hidden="true">JW<span>.</span></span><span>JobWork360</span></a><p>Industrial job-work, connected.</p></div>
-        <nav aria-label="Footer navigation"><a href="/#features">Features</a><a href="/#workflow">Workflow</a><a href="/#faq">FAQ</a></nav>
-        <p class="fine-print">Development preview · Not a live SaaS service.</p>
-    </div>
-</footer>
+<footer class="site-footer"><div class="container footer-grid">
+    <div><a class="brand" href="{{ route('home') }}"><span class="brand-mark" aria-hidden="true">JW<span>.</span></span><span>JobWork360</span></a><p>Industrial job-work, connected.</p><p>Designed for manufacturers and their subcontractors.</p></div>
+    <div><h3>Product</h3><a href="{{ route('features') }}">Features</a><a href="{{ route('workflow') }}">Workflow</a><a href="{{ route('industries') }}">Industries</a><a href="{{ route('pricing') }}">Pricing</a></div>
+    <div><h3>Company</h3><a href="{{ route('about') }}">About</a><a href="{{ route('faq') }}">FAQ</a><a href="{{ route('contact') }}">Contact</a><a href="{{ route('privacy') }}">Privacy notice</a></div>
+    <div><h3>Get started</h3><a href="{{ route('demo') }}">Request demo</a><a href="{{ route('access') }}">Account access</a><p>Development preview. Not a live SaaS service.</p></div>
+</div><div class="container footer-bottom"><span>© {{ date('Y') }} JobWork360</span><span>Product concepts and sample data are illustrative.</span></div></footer>
