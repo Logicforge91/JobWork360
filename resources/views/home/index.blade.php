@@ -1,0 +1,50 @@
+@extends('layouts.marketing')
+@section('title', 'JobWork360 | Connect every stage of industrial job work')
+@section('content')
+<section class="hero">
+    <div class="container hero-grid">
+        <div class="hero-copy">
+            <div class="eyebrow"><span class="status-dot"></span> Industrial subcontractor management</div>
+            <h1>Every job.<br>Every material.<br><span>One clear view.</span></h1>
+            <p class="hero-description">Connect manufacturers and subcontractors from job order to material reconciliation. A focused platform designed for India's manufacturing MSMEs.</p>
+            <div class="actions"><a class="button button-primary" href="#workflow">Explore the workflow <span aria-hidden="true">→</span></a><a class="button button-outline" href="#features">Discover features</a></div>
+            <p class="fine-print">Product in development · Planned features shown below</p>
+        </div>
+        <div class="hero-visual" aria-label="Illustrative material tracking dashboard">
+            <div class="preview-header"><span><span class="mini-mark">JW</span> Material control centre</span><span class="preview-label">Illustrative</span></div>
+            <div class="preview-body">
+                <div class="preview-title"><div><p class="micro-label">JOB ORDER · JO-0001</p><h2>Material overview</h2></div><span class="status-pill">In progress</span></div>
+                <div class="metric-grid"><div><span>Dispatched</span><strong>1,000</strong><small>components</small></div><div><span>Accepted</span><strong>900</strong><small>components</small></div><div><span>Rejected</span><strong>50</strong><small>components</small></div><div><span>At vendor</span><strong>50</strong><small>components</small></div></div>
+                <div class="chart-panel"><div class="chart-heading"><strong>Material reconciliation</strong><span>90% accepted</span></div><div class="progress-bar" role="img" aria-label="900 accepted, 50 rejected, 50 pending at vendor"><span></span><span></span><span></span></div><div class="legend"><span><i></i> Accepted</span><span><i></i> Rejected</span><span><i></i> Pending</span></div></div>
+                <div class="preview-event"><span class="event-icon" aria-hidden="true">✓</span><div><strong>Receipt recorded</strong><small>950 components returned · QC completed</small></div></div>
+            </div>
+            <div class="preview-footer">Example data only · Not connected to a live inventory</div>
+        </div>
+    </div>
+</section>
+<div class="value-strip"><div class="container strip-inner"><span>Built around the job-work lifecycle</span><span>Manufacturer ↔ Subcontractor</span><span>Designed for regional MSMEs</span></div></div>
+<section id="features" class="section container">
+    <div class="section-heading"><div class="eyebrow">01 / Product capabilities</div><h2>Control the work outside your factory.</h2><p>Six connected capabilities planned for the core job-work workflow.</p></div>
+    <div class="feature-grid">
+        @foreach ($features as $feature)
+        <article class="feature-card"><span class="feature-icon" aria-hidden="true">{{ $feature['icon'] }}</span><h3>{{ $feature['title'] }}</h3><p>{{ $feature['description'] }}</p></article>
+        @endforeach
+    </div>
+</section>
+<section id="workflow" class="section workflow-section"><div class="container"><div class="section-heading"><div class="eyebrow">02 / How it works</div><h2>From raw material to verified return.</h2><p>A shared workflow designed to replace disconnected spreadsheets and manual follow-ups.</p></div><ol class="workflow-grid">
+    @foreach ($steps as $step)
+    <li><h3>{{ $step['title'] }}</h3><p>{{ $step['description'] }}</p></li>
+    @endforeach
+</ol></div></section>
+<section id="industries" class="section container industry-grid"><div class="section-heading"><div class="eyebrow">03 / Who it is for</div><h2>Made for manufacturers who outsource production.</h2><p>Starting with precision machining and industrial components, with a path to other manufacturing segments.</p></div><div class="industry-list">
+    @foreach ($industries as $industry)
+    <div><span aria-hidden="true">↗</span>{{ $industry }}</div>
+    @endforeach
+</div></section>
+<section id="faq" class="section faq-section"><div class="container faq-grid"><div class="section-heading"><div class="eyebrow">04 / Questions</div><h2>Frequently asked questions.</h2><p>Understand the product direction and current development status.</p></div><div class="faq-list">
+    @foreach ($faqs as $faq)
+    <details><summary>{{ $faq['question'] }}</summary><p>{{ $faq['answer'] }}</p></details>
+    @endforeach
+</div></div></section>
+<section class="container final-section"><div class="final-card"><div><div class="eyebrow">Development preview</div><h2>Explore the JobWork360 project.</h2><p>See the existing local engineering workspace and planned implementation modules.</p></div><a class="button button-light" href="/engineering">View engineering preview <span aria-hidden="true">→</span></a></div></section>
+@endsection
