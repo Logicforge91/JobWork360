@@ -56,3 +56,8 @@ Route::middleware('jw.access')->group(function () {
         });
     });
 });
+
+require __DIR__.'/team.php';
+
+require __DIR__.'/manufacturer.php';
+require __DIR__.'/vendor.php';

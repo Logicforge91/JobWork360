@@ -13,6 +13,9 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
             'jw.access' => \App\Http\Middleware\AccessEnabled::class,
             'jw.verified' => \App\Http\Middleware\VerifiedAccess::class,
+            'jw.manufacturer' => \App\Http\Middleware\ManufacturerAccess::class,
+            'jw.vendor' => \App\Http\Middleware\VendorAccess::class,
+            'jw.team' => \App\Http\Middleware\TeamAccess::class,
             'jw.platform' => \App\Http\Middleware\PlatformAccess::class,
         ]);
         // Stateful API endpoints remain disabled until OpenAPI contract review.

@@ -41,3 +41,21 @@ Artisan::command('jw:platform-user {email}', function () {
     });
     $this->info('Identity created without privileges. Sign in, request a verification email, and enroll MFA before granting a role.'); return 0;
 })->purpose('Create a separate unprivileged platform identity for subsequent verified enrollment');
+
+Artisan::command('jw:team-owner {tenantSlug} {email}', function () {
+    $slug=(string)$this->argument('tenantSlug'); $email=strtolower(trim((string)$this->argument('email')));
+    $tenant=DB::table('tenants')->where('slug',$slug)->where('status','active')->first();
+    $user=User::where('email',$email)->first();
+    if(!$tenant || !$user || $user->status!=='active' || !$user->email_verified_at || !$user->mfa_confirmed_at) { $this->error('Requires an active tenant and verified MFA-enrolled identity.'); return 1; }
+    if(!$this->confirm('Grant protected team-owner access to '.$email.' in '.$slug.'? Verify ownership independently first.')) return 1;
+    DB::transaction(function() use($tenant,$user,$slug){
+        abort_unless(DB::table('tenants')->where('id',$tenant->id)->lockForUpdate()->first()?->status==='active',409);
+        $fresh=User::whereKey($user->id)->lockForUpdate()->firstOrFail();
+        abort_unless($fresh->status==='active' && $fresh->email_verified_at && $fresh->mfa_confirmed_at,403);
+        $w=app(\App\Modules\Tenancy\Application\Services\WorkspaceAccess::class)->resolve($fresh->id,$slug);
+        app(\App\Modules\Tenancy\Application\Services\TeamCatalogue::class)->grantOwner($tenant->id,$w->membership_id);
+        DB::table('audit_events')->insert(['tenant_id'=>$tenant->id,'actor_user_id'=>null,'membership_id'=>$w->membership_id,'action_code'=>'team.owner.granted','resource_type'=>'membership','resource_id'=>$w->membership_id,'correlation_id'=>(string)Str::uuid(),'occurred_at'=>now(),'reason'=>'Explicit privileged CLI grant; ownership reviewed by operator']);
+        DB::table('auth_sessions')->where('user_id',$fresh->id)->whereNull('revoked_at')->update(['revoked_at'=>now(),'updated_at'=>now()]);
+    },3);
+    $this->info('Protected owner grant recorded. Sign in again.'); return 0;
+})->purpose('Bootstrap a tenant owner without granting platform privileges');
