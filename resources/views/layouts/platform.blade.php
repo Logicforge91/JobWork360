@@ -1,6 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>@yield('title') | JobWork360 Platform</title><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/favicon.svg">@fonts
-@vite(['resources/css/app.css', 'resources/js/app.js'])</head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>@yield('title') | JobWork360 Platform</title><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/favicon.svg"><link rel="stylesheet" href="/marketing/app.css"><script src="https://cdn.tailwindcss.com"></script><script type="module" src="/marketing/app.js"></script></head>
 <body class="platform-body"><a class="skip-link" href="#main">Skip to content</a>
 @php($platformGrants = app(\App\Modules\Tenancy\Application\Services\PlatformAccess::class)->grants(auth()->id()))
 <div class="shell"><aside class="sidebar" id="platform-nav"><a class="brand" href="{{ route('platform.dashboard') }}"><img class="brand-mark" src="/logo-mark.svg" alt=""><span>JobWork360<small>PLATFORM CONTROL</small></span></a><nav aria-label="Platform navigation"><p class="nav-label">WORKSPACE</p>
