@@ -21,6 +21,7 @@ Route::get('/demo', [EnquiryController::class, 'demo'])->name('demo');
 Route::post('/contact', [EnquiryController::class, 'storeContact'])->middleware('throttle:5,1')->name('contact.store');
 Route::post('/demo', [EnquiryController::class, 'storeDemo'])->middleware('throttle:5,1')->name('demo.store');
 // Vue engineering preview stays at /engineering and /plan/*.
+require __DIR__.'/platform.php';
 
 
 use App\Http\Controllers\Web\AuthController;

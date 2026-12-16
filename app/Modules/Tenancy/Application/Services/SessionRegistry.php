@@ -10,7 +10,7 @@ final class SessionRegistry
     public function start(Request $request, User $user): void {
         Auth::login($user,false);
         $request->session()->regenerate(true);
-        $request->session()->forget(['mfa_passed','mfa_setup','mfa_setup_time','recovery_display']);
+        $request->session()->forget(['mfa_passed','mfa_verified_at','mfa_setup','mfa_setup_time','recovery_display']);
         $request->session()->put(['auth_version'=>$user->auth_version,'password_at'=>time()]);
         DB::table('auth_sessions')->insert(['user_id'=>$user->id,'session_hash'=>$this->digest($request),'expires_at'=>now()->addHours(config('access.session_hours')), 'last_seen_at'=>now()]);
     }
@@ -28,7 +28,7 @@ final class SessionRegistry
             DB::table('auth_sessions')->insert(['user_id'=>$u->id,'session_hash'=>$this->digest($request),'expires_at'=>now()->addHours(config('access.session_hours')),'last_seen_at'=>now()]);
         });
         $request->session()->forget(['mfa_setup','mfa_setup_time']);
-        $request->session()->put('mfa_passed',true);
+        $request->session()->put(['mfa_passed'=>true,'mfa_verified_at'=>time()]);
     }
     public function end(Request $request): void {
         if ($request->user()) DB::table('auth_sessions')->where('user_id',$request->user()->id)->where('session_hash',$this->digest($request))->update(['revoked_at'=>now(),'updated_at'=>now()]);
