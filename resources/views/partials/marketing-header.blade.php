@@ -1,6 +1,6 @@
 <header class="site-header">
     <div class="container header-inner">
-        <a class="brand" href="{{ route('home') }}" aria-label="JobWork360 homepage"><span class="brand-mark" aria-hidden="true">JW<span>.</span></span><span>JobWork<span class="brand-accent">360</span></span></a>
+        <a class="brand" href="{{ route('home') }}" aria-label="JobWork360 homepage"><img class="brand-mark" src="/logo-mark.svg" alt="" aria-hidden="true"><span>JobWork<span class="brand-accent">360</span></span></a>
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" hidden>Menu ☰</button>
         <nav id="main-nav" class="site-nav" aria-label="Main navigation">
             <a href="{{ route('features') }}" @if(request()->routeIs('features*')) aria-current="page" @endif>Features</a>
