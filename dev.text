@@ -1,3 +1,14 @@
 vendor/bin/pint --test --no-cache app bootstrap/app.php config database routes tests
 
 vendor/bin/pint --format agent app bootstrap/app.php config database routes tests
+
+
+URL: http://127.0.0.1:8000/login
+
+Email: platform-admin@jobwork360.test
+Password: JobWork360-Fake-2026!
+Authenticator code: 123456
+
+
+
+php artisan db:wipe

@@ -70,4 +70,4 @@
     @include ('platform.partials.pager',['items'=>$tenants])
 </section>
 <p class="muted">New pilot tenants are created through verified self-registration. Operator invitation and retry-provisioning workflows are deferred.</p>
-@endsections
+@endsection

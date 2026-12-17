@@ -16,6 +16,10 @@ class DatabaseSeeder extends Seeder
     {
         $this->call(MarketingContentSeeder::class);
 
+        if (app()->environment('local', 'testing')) {
+            $this->call(AdminSeeder::class);
+        }
+
 
     }
 }
