@@ -223,7 +223,8 @@
     "tenant.rpt-05.finance": "Run site payable and estimated margin reports",
     "tenant.rpt-05.manageSchedules": "Manage private scheduled MIS snapshots",
     "tenant.rpt-05.manageCostInputs": "Propose job management cost assumptions",
-    "tenant.rpt-05.approveCostInputs": "Independently review job cost assumptions"
+    "tenant.rpt-05.approveCostInputs": "Independently review job cost assumptions",
+    "tenant.rpt-06.manageTemplates": "Create and view immutable notification templates"
   },
   "CMP": {
     "tenant.cmp-01.listComplianceRules": "List compliance rules",

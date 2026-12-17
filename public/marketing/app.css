@@ -2,6 +2,30 @@
    and consistent form/table behavior across authenticated workspaces. */
 :root {
     --focus-ring: #bd7b13;
+    --surface-raised: #ffffff;
+    --shadow-soft: 0 8px 30px rgb(23 50 77 / 7%);
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 100%;
+    z-index: 200;
+    height: 3px;
+    background: linear-gradient(90deg, var(--blue), #62c2ff);
+    opacity: 0;
+    transition: right 0.2s ease, opacity 0.2s ease;
+}
+
+body.is-navigating::before {
+    right: 28%;
+    opacity: 1;
+}
+
+.sidebar nav a[aria-current] {
+    box-shadow: inset 3px 0 0 #72b7f2;
 }
 
 html[data-theme="dark"] {
@@ -14,6 +38,52 @@ html[data-theme="dark"] {
     --bg: #0f1d2b;
     --white: #182a3c;
     --focus-ring: #f0bd62;
+}
+
+html[data-theme="dark"] body {
+    background: var(--bg);
+}
+
+html[data-theme="dark"] .topbar,
+html[data-theme="dark"] .panel,
+html[data-theme="dark"] .metric,
+html[data-theme="dark"] .table-wrap,
+html[data-theme="dark"] input,
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea,
+html[data-theme="dark"] .button.subtle,
+html[data-theme="dark"] .theme-toggle {
+    background: var(--white);
+    color: var(--text);
+    border-color: var(--line);
+}
+
+html[data-theme="dark"] th {
+    background: #20364a;
+    color: var(--muted);
+}
+
+html[data-theme="dark"] .button.subtle:hover,
+html[data-theme="dark"] .theme-toggle:hover {
+    background: #20364a;
+}
+
+html[data-theme="dark"] .notice {
+    background: #3b321f;
+    color: #f3d994;
+    border-color: #756334;
+}
+
+html[data-theme="dark"] .notice.success {
+    background: #173b2b;
+    color: #9be0b8;
+    border-color: #2d7050;
+}
+
+html[data-theme="dark"] .notice.error {
+    background: #411f25;
+    color: #f2aeb5;
+    border-color: #853d47;
 }
 
 .theme-toggle {
@@ -44,6 +114,84 @@ html {
 
 body {
     text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* 2026 workspace polish: calmer surfaces, stronger hierarchy and touch-sized controls. */
+.sidebar {
+    box-shadow: 8px 0 28px rgb(16 40 61 / 8%);
+}
+
+.topbar {
+    backdrop-filter: blur(14px);
+    background: rgb(255 255 255 / 92%);
+}
+
+.page-intro {
+    padding-bottom: 4px;
+}
+
+.page-intro h1 {
+    text-wrap: balance;
+}
+
+.panel,
+.metric {
+    box-shadow: var(--shadow-soft);
+}
+
+.panel:hover,
+.metric:hover {
+    border-color: #b7c9d9;
+}
+
+.button {
+    min-height: 44px;
+    transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+}
+
+.button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 5px 14px rgb(23 50 77 / 14%);
+}
+
+input,
+select,
+textarea {
+    min-height: 44px;
+    transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 4px rgb(23 90 168 / 12%);
+    outline: 0;
+}
+
+th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
+
+@media (max-width: 800px) {
+    .page-intro {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .page-intro .button,
+    .page-intro form {
+        width: 100%;
+    }
+
+    .metric-grid,
+    .dashboard-grid,
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
 }
 
 :where(a, button, input, select, textarea, summary):focus-visible {
@@ -145,6 +293,85 @@ fieldset {
 
 .notice + .notice {
     margin-top: -4px;
+}
+
+.notice {
+    animation: notice-in 0.22s ease-out both;
+}
+
+.command-palette {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: grid;
+    place-items: start center;
+    padding: 12vh 16px 24px;
+    background: rgb(8 24 39 / 58%);
+    backdrop-filter: blur(6px);
+}
+
+.command-palette[hidden] {
+    display: none;
+}
+
+.command-dialog {
+    width: min(620px, 100%);
+    max-height: min(620px, 76vh);
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--white);
+    box-shadow: 0 24px 80px rgb(8 24 39 / 28%);
+}
+
+.command-search {
+    width: 100%;
+    min-height: 56px;
+    padding: 16px 18px;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    border-radius: 0;
+    font-size: 16px;
+}
+
+.command-results {
+    max-height: 52vh;
+    overflow-y: auto;
+    padding: 8px;
+}
+
+.command-result {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 12px 14px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--text);
+    text-align: left;
+    cursor: pointer;
+}
+
+.command-result:hover,
+.command-result[aria-selected="true"] {
+    background: color-mix(in srgb, var(--blue) 12%, transparent);
+}
+
+.command-result small {
+    color: var(--muted);
+}
+
+.command-empty {
+    padding: 20px 14px;
+    color: var(--muted);
+    text-align: center;
+}
+
+@keyframes notice-in {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
 .footer,

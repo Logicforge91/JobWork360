@@ -3,6 +3,7 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/logo-mark.svg">
 <body class="platform-body"><a class="skip-link" href="#main">Skip to content</a>
 @php($platformGrants = app(\App\Modules\Tenancy\Application\Services\PlatformAccess::class)->grants(auth()->id()))
+<link rel="stylesheet" href="/marketing/app.css"><script src="/marketing/app.js" defer></script>
 <div class="shell"><aside class="sidebar" id="platform-nav"><a class="brand" href="{{ route('platform.dashboard') }}"><span class="brand-mark">JW.</span><span>JobWork360<small>PLATFORM CONTROL</small></span></a><nav aria-label="Platform navigation"><p class="nav-label">WORKSPACE</p>
 @foreach([['platform.dashboard','Overview','01','platform.dashboard'],['platform.tenants.index','Tenants','02','platform.tenants.*'],['platform.plans.index','Plans','03','platform.plans.*'],['platform.subscriptions.index','Subscriptions','04','platform.subscriptions.*'],['platform.reports','Reports','05','platform.reports']] as [$link,$label,$number,$pattern])
 <a @if(request()->routeIs($pattern)) aria-current="page" @endif href="{{ route($link) }}"><span class="nav-number">{{ $number }}</span>{{ $label }}</a>@endforeach
