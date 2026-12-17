@@ -1,6 +1,8 @@
 <?php
 
-namespace AppModels;
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
 
 final class MarketingEntry extends Model
 {

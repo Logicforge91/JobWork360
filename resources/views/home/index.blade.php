@@ -194,7 +194,7 @@
                     <h3>{{ $plan['name'] }}</h3>
                     <p>{{ $plan['summary'] }}</p>
                     <div class="price">
-                        {{ $plan['currency_symbol'] ?? $plan['currency'] ?? '' }}{{ $plan['price'] }}<small>/month</small>
+                        {{ $plan['currency'] }} {{ $plan['price'] }}<small>/month</small>
                     </div>
                     <a
                         class="button button-outline"

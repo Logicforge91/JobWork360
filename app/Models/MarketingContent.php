@@ -30,7 +30,11 @@ final class MarketingContent
 
     public function calculator(): array
     {
-        return $this->section('calculator')['reconcile'] ?? config('marketing.fallback.calculator.reconcile', []);
+        $calculator = $this->section('calculator')['reconcile'] ?? null;
+
+        abort_if($calculator === null, 500, 'Marketing calculator content is missing.');
+
+        return $calculator;
     }
 
     public function plans(): array
@@ -42,41 +46,39 @@ final class MarketingContent
 
     private function section(string $section): array
     {
-        $fallback = config("marketing.fallback.{$section}", []);
+        abort_unless(
+            Schema::hasTable('marketing_content'),
+            500,
+            'Marketing content is not installed. Run php artisan migrate.',
+        );
 
-        try {
-            if (! Schema::hasTable('marketing_content')) {
-                return $fallback;
-            }
+        $entries = MarketingEntry::query()
+            ->where('section', $section)
+            ->where('status', 'published')
+            ->orderBy('sort_order')
+            ->orderBy('id')
+            ->get();
 
-            $entries = MarketingEntry::query()
-                ->where('section', $section)
-                ->where('status', 'published')
-                ->orderBy('sort_order')
-                ->orderBy('id')
-                ->get();
-        } catch (\Throwable) {
-            return $fallback;
-        }
+        abort_if(
+            $entries->isEmpty(),
+            500,
+            "Marketing content section [{$section}] is empty. Run php artisan db:seed --class=MarketingContentSeeder.",
+        );
 
-        if ($entries->isEmpty()) {
-            return $fallback;
-        }
-
-        return $entries->mapWithKeys(fn (MarketingEntry $entry): array => [$entry->slug => $entry->payload ?? []])->all();
+        return $entries
+            ->mapWithKeys(fn (MarketingEntry $entry): array => [$entry->slug => $entry->payload ?? []])
+            ->all();
     }
 
     private function databasePlans(): array
     {
-        try {
-            if (! Schema::hasTable('plans')) {
-                return [];
-            }
-
-            $plans = PlatformPlan::query()->where('status', 'active')->get();
-        } catch (\Throwable) {
+        if (! Schema::hasTable('plans')) {
             return [];
         }
+
+        $plans = PlatformPlan::query()
+            ->where('status', 'active')
+            ->get();
 
         if ($plans->isEmpty()) {
             return [];
@@ -95,7 +97,6 @@ final class MarketingContent
                 'name' => $plan->name,
                 'price' => number_format((float) $plan->monthly_price, 0, '.', ','),
                 'currency' => $plan->currency,
-                'currency_symbol' => config('marketing.currency_symbols.'.$plan->currency, $plan->currency),
                 'summary' => 'Configured subscription plan for your manufacturing workspace.',
                 'items' => $items,
             ]];
