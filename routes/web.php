@@ -62,3 +62,4 @@ require __DIR__.'/team.php';
 require __DIR__.'/manufacturer.php';
 require __DIR__.'/vendor.php';
 require __DIR__.'/vendormaster.php';
+require __DIR__.'/inventory.php';

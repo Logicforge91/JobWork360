@@ -3,6 +3,12 @@
 <div class="shell"><aside class="sidebar" id="platform-nav"><a class="brand" href="{{ route('manufacturer.dashboard',$workspace->slug) }}"><span class="brand-mark">JW.</span><span>JobWork360<small>MANUFACTURER</small></span></a><nav aria-label="Manufacturer navigation"><p class="nav-label">OPERATIONS</p>
 @foreach([['dashboard','Overview'],['sites','Manufacturing sites'],['warehouses','Warehouses']] as [$link,$label])<a href="{{ route('manufacturer.'.$link,$workspace->slug) }}" @if(request()->routeIs('manufacturer.'.$link)) aria-current="page" @endif>{{ $label }}</a>@endforeach
 @if($grants->contains('tenant.rpt-02.listMyNotifications'))<a href="{{ route('manufacturer.notifications',$workspace->slug) }}" @if(request()->routeIs('manufacturer.notifications')) aria-current="page" @endif>Notifications</a>@endif
+@if(config('inventory.enabled'))
+<p class="nav-label">INVENTORY</p>
+@foreach(['index'=>['mas-02.listItems','Material master'],'units'=>['mas-02.listUnits','Units of measure'],'batches'=>['mas-02.listBatchs','Batches'],'conversions'=>['mas-02.listItemUnits','Conversions'],'locations'=>['mas-02.listStockLocations','Stock locations'],'balances'=>['mas-02.listStockBalances','Inventory balances'],'ledger'=>['rcv-04.listStockMovements','Stock ledger'],'low'=>['mas-02.listStockBalances','Low stock'],'postForm'=>['mas-02.postOpeningStock','Post stock']] as $route=>[$permission,$label])
+@if($owner||$grants->contains('tenant.'.$permission))<a href="{{ route('inventory.'.$route,$workspace->slug) }}" @if(request()->routeIs('inventory.'.$route)) aria-current="page" @endif>{{ $label }}</a>@endif
+@endforeach
+@endif
 @if(config('vendormaster.enabled'))
 @foreach(['index'=>['mas-01.listVendors','Vendor directory'],'processes'=>['mas-01.listProcesss','Process catalogue'],'import'=>['mas-01.createVendor','Vendor CSV import']] as $route=>[$permission,$label])
 @if($owner||$grants->contains('tenant.'.$permission))<a href="{{ route('vendormaster.'.$route,$workspace->slug) }}" @if(request()->routeIs('vendormaster.'.$route)) aria-current="page" @endif>{{ $label }}</a>@endif
