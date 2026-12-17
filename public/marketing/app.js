@@ -250,7 +250,7 @@ const setupUserMenus = () => {
         if (!form) return;
         const user = document.createElement('div');
         user.className = 'user';
-        user.innerHTML = '<span class="user-name">Account</span>';
+        user.innerHTML = '<span class="avatar">A</span><span class="user-name">Account<small>Signed in</small></span>';
         topbar.insertBefore(user, form);
         user.append(form);
     });
