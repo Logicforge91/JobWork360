@@ -180,7 +180,10 @@
     "tenant.fin-04.listPaymentAllocations": "List payment allocations",
     "tenant.fin-04.allocatePayment": "Allocate payment",
     "tenant.fin-04.reversePayment": "Reverse payment",
-    "tenant.fin-03.rejectInvoice": "Reject invoice"
+    "tenant.fin-03.rejectInvoice": "Reject invoice",
+    "tenant.fin-05.listTaxRules": "List billing tax rules",
+    "tenant.fin-05.manageTaxRules": "Propose billing tax rule",
+    "tenant.fin-05.approveTaxRules": "Approve billing tax rule"
   },
   "RPT": {
     "tenant.rpt-01.getDashboard": "Get dashboard",

@@ -1,0 +1,2 @@
+<label>Reason / evidence reference<textarea name="reason" required maxlength="500" rows="2"></textarea></label>
+<label><input type="checkbox" name="confirm" value="1" required> I confirm this record is correct.</label>

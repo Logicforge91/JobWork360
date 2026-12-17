@@ -17,6 +17,13 @@
 @if(\App\Modules\Reconciliation\Application\ReconciliationService::enabled()&&($owner||$grants->contains('tenant.rec-03.getJobReconciliation')))
 <a href="{{ route('reconciliation.index',$workspace->slug) }}" @if(request()->routeIs('reconciliation.*')) aria-current="page" @endif>Material reconciliation</a>
 @endif
+@if(\App\Modules\Billing\Application\BillingService::enabled())
+<p class="nav-label">FINANCE</p>
+@foreach(['index'=>['fin-01.listInvoices','Vendor billing'],'eligibility'=>['fin-02.listBillingEligibilities','Billing eligibility'],'taxes'=>['fin-05.listTaxRules','Tax configuration']] as $route=>[$permission,$label])
+@if($owner||$grants->contains('tenant.'.$permission))<a href="{{ route('billing.'.$route,$workspace->slug) }}" @if(request()->routeIs('billing.'.$route)) aria-current="page" @endif>{{ $label }}</a>@endif
+@endforeach
+@if($owner)<a href="{{ route('billing.grants',$workspace->slug) }}">Vendor billing access</a>@endif
+@endif
 @if(config('inventory.enabled'))
 <p class="nav-label">INVENTORY</p>
 @foreach(['index'=>['mas-02.listItems','Material master'],'units'=>['mas-02.listUnits','Units of measure'],'batches'=>['mas-02.listBatchs','Batches'],'conversions'=>['mas-02.listItemUnits','Conversions'],'locations'=>['mas-02.listStockLocations','Stock locations'],'balances'=>['mas-02.listStockBalances','Inventory balances'],'ledger'=>['rcv-04.listStockMovements','Stock ledger'],'low'=>['mas-02.listStockBalances','Low stock'],'postForm'=>['mas-02.postOpeningStock','Post stock']] as $route=>[$permission,$label])

@@ -2,6 +2,10 @@
 @section('title','Reconciliation JOB-'.$job->id)
 @section('description','Allocation-level accountability, discrepancy decisions and operational closure.')
 @section('content')
+@if($job->status==='closed'&&\App\Modules\Billing\Application\BillingService::enabled()&&\App\Modules\Jobs\Application\JobService::can($grants,'fin-02.listBillingEligibilities'))
+<div class="job-actions"><a class="button primary" href="{{ route('billing.eligibilityJob',[$workspace->slug,$job->id]) }}">Review billing eligibility</a></div>
+@endif
+
 @php($scope=[$workspace->slug,$job->id])
 @php($can=fn($p)=>\App\Modules\Jobs\Application\JobService::can($grants,$p))
 @php($canAction=fn($action,$phase)=>collect(\App\Modules\Reconciliation\Application\ReconciliationService::permissions($action,$phase))->every(fn($p)=>$can($p)))
