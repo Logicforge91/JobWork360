@@ -8,7 +8,21 @@ return new class extends Migration
 {
     public function up(): void
     {
-        foreach (['saved_report_filters', 'managed_job_workflows', 'managed_payment_schedules', 'managed_settlement_requests', 'managed_billing_sources', 'tenant_memberships', 'sites', 'job_orders'] as $name) {
+        if (! Schema::hasTable('saved_report_filters')) {
+            Schema::create('saved_report_filters', function (Blueprint $t): void {
+                $t->id();
+                $t->unsignedBigInteger('tenant_id');
+                $t->unsignedBigInteger('membership_id');
+                $t->string('report_code', 40);
+                $t->string('name', 120);
+                $t->json('filters_json');
+                $t->timestamps(6);
+                $t->unique(['tenant_id', 'membership_id', 'report_code', 'name'], 'srf_name');
+                $t->index(['tenant_id', 'membership_id', 'report_code'], 'srf_owner');
+                $t->foreign(['tenant_id', 'membership_id'], 'srf_membership')->references(['tenant_id', 'id'])->on('tenant_memberships')->restrictOnDelete();
+            });
+        }
+        foreach (['managed_job_workflows', 'managed_payment_schedules', 'managed_settlement_requests', 'managed_billing_sources', 'tenant_memberships', 'sites', 'job_orders'] as $name) {
             if (! Schema::hasTable($name)) {
                 throw new RuntimeException('Missing MIS prerequisite: '.$name);
             }
