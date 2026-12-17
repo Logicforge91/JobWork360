@@ -30,14 +30,14 @@ return new class extends Migration {
    $t->unique(['tenant_id','rule_id'],'mnr_rule');$t->index(['next_scan_at','id'],'mnr_due');$t->index(['tenant_id','site_id'],'mnr_site');
    $fk($t,'mnr',['rule_id'=>'notification_rules','site_id'=>'sites','template_id'=>'managed_notification_templates','created_by'=>'tenant_memberships']);
   });
-  Schema::create('managed_notification_messages',function(Blueprint $t)use($base,$fk){
+  if(!Schema::hasTable('managed_notification_messages')) Schema::create('managed_notification_messages',function(Blueprint $t)use($base,$fk){
    $base($t);$t->unsignedBigInteger('delivery_id');$t->unsignedBigInteger('site_id');$t->unsignedBigInteger('template_id');
    $t->unsignedBigInteger('vendor_membership_id')->nullable();$t->string('subject',160);$t->text('body');$t->string('source_token',120);
    $t->dateTime('read_at',6)->nullable();$t->dateTime('claimed_at',6)->nullable();$t->string('claim_token',36)->nullable();
    $t->unique(['tenant_id','delivery_id'],'mnm_delivery');$t->index(['tenant_id','site_id','id'],'mnm_site');$t->index(['claimed_at','id'],'mnm_claim');
    $fk($t,'mnm',['delivery_id'=>'notification_deliveries','site_id'=>'sites','template_id'=>'managed_notification_templates','vendor_membership_id'=>'vendor_memberships']);
   });
-  Schema::create('managed_notification_preferences',function(Blueprint $t)use($base,$fk){
+  if(!Schema::hasTable('managed_notification_preferences')) Schema::create('managed_notification_preferences',function(Blueprint $t)use($base,$fk){
    $base($t);$t->unsignedBigInteger('membership_id');$t->boolean('email_opt_in')->default(false);
    $t->unique(['tenant_id','membership_id'],'mnp_member');$fk($t,'mnp',['membership_id'=>'tenant_memberships']);
   });
