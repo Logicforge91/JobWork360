@@ -1,16 +1,3 @@
 vendor/bin/pint --test --no-cache app bootstrap/app.php config database routes tests
 
 vendor/bin/pint --format agent app bootstrap/app.php config database routes tests
-
-
-17
-JobWork360-Fake-2026!
-
-| Role | Email | Main URL |
-|---|---|---|
-| Platform Super Admin | `platform-admin@jobwork360.test` | http://127.0.0.1:8000/platform |
-| Billing Operator | `billing-operator@jobwork360.test` | http://127.0.0.1:8000/platform |
-| Platform Viewer | `platform-viewer@jobwork360.test` | http://127.0.0.1:8000/platform |
-| Manufacturer Workspace Owner | `owner@apex-precision.test` | http://127.0.0.1:8000/workspaces |
-| Manufacturer Workspace Owner | `owner@orbit-fabrication.test` | http://127.0.0.1:8000/workspaces |
-| Manufacturer Workspace Owner | `owner@northstar-finishers.test` | http://127.0.0.1:8000/workspaces |
