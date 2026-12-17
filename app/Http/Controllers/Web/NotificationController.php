@@ -55,7 +55,9 @@ final class NotificationController
         $limit = (int) config('notifications.inbox_scan');
         $raw = $q->orderByDesc('d.id')->limit($limit)->get();
         $items = $raw->filter(fn ($m) => $this->access->own($w, $m, $vendor))->values();
-        $before = $raw->count() === $limit ? (string) $raw->last()->id : null;
+        // A full scan can still contain no rows when the configured limit is zero.
+        // Never dereference `last()` until the collection is confirmed non-empty.
+        $before = $raw->isNotEmpty() && $raw->count() === $limit ? (string) $raw->last()->id : null;
         $unread = ! empty($f['unread']);
         $email = $this->repo->preference($w->tenant_id, $w->membership_id);
 

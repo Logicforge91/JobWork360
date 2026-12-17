@@ -5,8 +5,8 @@
     <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
     @include('partials.favicon')
     <title>@yield('title') | JobWork360</title>
-    <link rel="stylesheet" href="{{ asset('marketing/platform.css') }}"><link rel="stylesheet" href="{{ asset('marketing/vendor.css') }}"><link rel="stylesheet" href="{{ asset('marketing/jobs.css') }}">
-    <script src="{{ asset('marketing/platform.js') }}" defer></script>
+    <link rel="stylesheet" href="{{ asset('marketing/platform.css') }}"><link rel="stylesheet" href="{{ asset('marketing/vendor.css') }}"><link rel="stylesheet" href="{{ asset('marketing/jobs.css') }}"><link rel="stylesheet" href="{{ asset('marketing/app.css') }}">
+    <script src="{{ asset('marketing/platform.js') }}" defer></script><script src="{{ asset('marketing/app.js') }}" defer></script>
 </head>
 <body>
 @php($scope = [$workspace->slug, $workspace->vendor_id])

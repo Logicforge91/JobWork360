@@ -242,6 +242,18 @@ const setupCommandPalette = () => {
 };
 
 const setupUserMenus = () => {
+    // Some workspace layouts expose the logout form directly in the topbar.
+    // Normalize those headers so every signed-in dashboard gets the same account menu.
+    document.querySelectorAll('.topbar').forEach((topbar) => {
+        if (topbar.querySelector('.user')) return;
+        const form = topbar.querySelector(':scope > form[action*="logout"]');
+        if (!form) return;
+        const user = document.createElement('div');
+        user.className = 'user';
+        user.innerHTML = '<span class="user-name">Account</span>';
+        topbar.insertBefore(user, form);
+        user.append(form);
+    });
     document.querySelectorAll(".topbar .user").forEach((user) => {
         const form = user.querySelector(":scope > form");
         if (!form || user.querySelector(".user-menu")) return;

@@ -152,6 +152,9 @@ final class ReconciliationController
             $details[$job->id] = $this->repo->q($w, 'custody_balances')->whereIn('dispatch_allocation_id', $allocs)->whereIn('location_id', $vendorLocations)->where('base_quantity', '>', 0)->count();
         }
 
-        return view('reconciliation.vendor', compact('items', 'details') + ['workspace' => $w]);
+        return view('reconciliation.vendor', compact('items', 'details') + [
+            'workspace' => $w,
+            'scope' => [$w->slug, $w->vendor_id],
+        ]);
     }
 }

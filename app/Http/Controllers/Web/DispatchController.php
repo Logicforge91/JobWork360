@@ -87,7 +87,10 @@ final class DispatchController
         $ids = $this->repo->q($w, 'dispatches')->where('status', 'posted')->whereIn('id', $this->repo->q($w, 'managed_dispatch_workflows')->select('dispatch_id'))->whereIn('job_id', $this->repo->q($w, 'job_orders')->where('vendor_id', $w->vendor_id)->select('id'))->select('id');
         $items = $this->custodyQuery($w, $ids)->where('l.vendor_id', $w->vendor_id)->paginate(25);
 
-        return view('dispatch.vendor-custody', compact('items') + ['workspace' => $w]);
+        return view('dispatch.vendor-custody', compact('items') + [
+            'workspace' => $w,
+            'scope' => [$w->slug, $w->vendor_id],
+        ]);
     }
 
     public function create(Request $r)

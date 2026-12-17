@@ -249,7 +249,10 @@ final class ReceiptController
             $posted[$rr->id] = $this->repo->postedQty($w, $rr->id);
         }
 
-        return view('receipts.vendor', compact('items', 'allocations', 'posted') + ['workspace' => $w]);
+        return view('receipts.vendor', compact('items', 'allocations', 'posted') + [
+            'workspace' => $w,
+            'scope' => [$w->slug, $w->vendor_id],
+        ]);
     }
 
     public function vendorStore(Request $r)
