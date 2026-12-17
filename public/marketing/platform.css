@@ -661,3 +661,124 @@ summary {
         scroll-behavior: auto !important;
     }
 }
+
+/* Platform control plane refresh */
+.platform-body {
+    background: #f6f8fb;
+    color: #102a43;
+}
+
+.platform-body .shell {
+    grid-template-columns: 268px minmax(0, 1fr);
+}
+
+.platform-body .sidebar {
+    background: linear-gradient(180deg, #102d49 0%, #0b2137 100%);
+    padding: 26px 14px 18px;
+    border-right: 1px solid #224765;
+}
+
+.platform-body .brand {
+    gap: 13px;
+    padding: 7px 12px 36px;
+    font-size: 19px;
+}
+
+.platform-body .brand-mark {
+    width: 46px;
+    height: 46px;
+    border-radius: 13px;
+    box-shadow: 0 8px 20px rgb(0 0 0 / 16%);
+}
+
+.platform-body .nav-label {
+    margin: 20px 12px 9px;
+    color: #8fb4d2;
+    font-size: 10px;
+}
+
+.platform-body .sidebar nav a {
+    position: relative;
+    min-height: 44px;
+    margin: 4px 0;
+    padding: 11px 14px;
+    border-radius: 11px;
+    color: #dbe9f5;
+    transition: background .18s ease, transform .18s ease;
+}
+
+.platform-body .sidebar nav a:hover {
+    background: rgb(89 155 204 / 18%);
+    transform: translateX(2px);
+}
+
+.platform-body .sidebar nav a[aria-current] {
+    background: linear-gradient(90deg, #285779, #244c6c);
+    box-shadow: inset 3px 0 #69b9f2, 0 8px 18px rgb(0 0 0 / 10%);
+    color: #fff;
+}
+
+.platform-body .nav-number {
+    width: 24px;
+    color: #9fc5df;
+    font-size: 11px;
+}
+
+.platform-body .topbar {
+    min-height: 88px;
+    padding-inline: clamp(22px, 4vw, 58px);
+    background: rgb(255 255 255 / 94%);
+    box-shadow: 0 1px 0 #dce5ee;
+}
+
+.platform-body .crumb {
+    font-size: 14px;
+    font-weight: 600;
+    color: #5b7185;
+}
+
+.platform-body .main {
+    max-width: 1540px;
+    padding: clamp(30px, 4vw, 58px);
+}
+
+.platform-body .page-intro {
+    align-items: end;
+    margin-bottom: 38px;
+}
+
+.platform-body .page-intro h1 {
+    font-size: clamp(32px, 4vw, 48px);
+    letter-spacing: -0.055em;
+}
+
+.platform-body .metric-grid {
+    gap: 18px;
+    margin-bottom: 24px;
+}
+
+.platform-body .metric {
+    min-height: 158px;
+    padding: 25px;
+    border-color: #d8e2ec;
+    border-radius: 16px;
+    box-shadow: 0 10px 28px rgb(32 71 104 / 7%);
+}
+
+.platform-body .metric strong {
+    font-size: 39px;
+    color: #092b4a;
+}
+
+.platform-body .panel {
+    border-color: #d8e2ec;
+    border-radius: 16px;
+    box-shadow: 0 10px 28px rgb(32 71 104 / 6%);
+}
+
+@media (max-width: 800px) {
+    .platform-body .shell { display: block; }
+    .platform-body .topbar { min-height: 70px; padding-inline: 16px; }
+    .platform-body .main { padding: 24px 16px; }
+    .platform-body .page-intro { margin-bottom: 24px; }
+}

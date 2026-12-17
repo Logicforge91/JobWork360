@@ -19,7 +19,7 @@ return new class extends Migration {
    if(!Schema::hasTable($name))throw new RuntimeException('Missing notification prerequisite: '.$name);
   $base=fn(Blueprint $t)=>[$t->id(),$t->unsignedBigInteger('tenant_id'),$t->timestamps(6)];
   $fk=function(Blueprint $t,string $p,array $map){foreach($map as $k=>$table)$t->foreign(['tenant_id',$k],$p.'_'.$k)->references(['tenant_id','id'])->on($table);};
-  Schema::create('managed_notification_templates',function(Blueprint $t)use($base,$fk){
+  if(!Schema::hasTable('managed_notification_templates')) Schema::create('managed_notification_templates',function(Blueprint $t)use($base,$fk){
    $base($t);$t->unsignedBigInteger('created_by');$t->string('name',120);$t->string('subject',160);$t->text('body');
    $t->unique(['tenant_id','id'],'mnt_tid');$t->unique(['tenant_id','name'],'mnt_name');$fk($t,'mnt',['created_by'=>'tenant_memberships']);
   });
