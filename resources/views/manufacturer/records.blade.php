@@ -1,13 +1,15 @@
 @extends ('layouts.manufacturer')
 @section ('title',$kind==='entities'?'Company profile':($kind==='sites'?'Manufacturing sites':'Warehouses'))
 @section ('description','Organisation register. Codes and parent relationships are immutable after creation.')
-@section ('actions') @if ($owner)
-    <a
-        class="button primary"
-        href="{{ route('manufacturer.create',[$workspace->slug,$kind]) }}"
-        >Add {{ strtolower($type['label']) }}</a
-    >
-@endif @endsection
+@section ('actions')
+    @if ($owner)
+        <a
+            class="button primary"
+            href="{{ route('manufacturer.create',[$workspace->slug,$kind]) }}"
+            >Add {{ strtolower($type['label']) }}</a
+        >
+    @endif
+@endsection
 @section ('content')
     <section class="panel">
         <h2>{{ $type['label'] }} register</h2>

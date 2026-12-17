@@ -13,22 +13,25 @@
                 ><span aria-hidden="true">→</span></a
             >
         @endif
-        @forelse($workspaces as $workspace)<a
-            class="workspace-tile"
-            href="{{ route('workspace.show',['tenantSlug'=>$workspace->slug]) }}"
-            ><span
-                class="workspace-icon"
-                aria-hidden="true"
-                >{{ mb_strtoupper(mb_substr($workspace->legal_name,0,1)) }}</span
-            ><span
-                ><strong>{{ $workspace->legal_name }}</strong
-                ><small>Manufacturer workspace</small></span
-            ><span aria-hidden="true">→</span></a
-        >
+        @forelse ($workspaces as $workspace)
+            <a
+                class="workspace-tile"
+                href="{{ route('workspace.show',['tenantSlug'=>$workspace->slug]) }}"
+                ><span
+                    class="workspace-icon"
+                    aria-hidden="true"
+                    >{{ mb_strtoupper(mb_substr($workspace->legal_name,0,1)) }}</span
+                ><span
+                    ><strong>{{ $workspace->legal_name }}</strong
+                    ><small>Manufacturer workspace</small></span
+                ><span aria-hidden="true">→</span></a
+            >
         @empty
-        @if(empty($vendorWorkspaces) || $vendorWorkspaces->isEmpty())
-        <div class="auth-status">No manufacturer workspace is assigned.</div>
-        @endif
+            @if (empty($vendorWorkspaces) || $vendorWorkspaces->isEmpty())
+                <div class="auth-status">
+                    No manufacturer workspace is assigned.
+                </div>
+            @endif
         @endforelse
         @foreach ($vendorWorkspaces ?? [] as $v)
             <a

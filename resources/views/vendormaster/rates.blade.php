@@ -71,27 +71,29 @@
                 </h3>
                 <p>Item #{{ $rate->item_id }} · Process #{{ $rate->process_id }} · UOM #{{ $rate->uom_id }} · {{ $rate->billing_basis }}</p>
                 <p><strong>INR {{ $rate->unit_rate }}</strong> · {{ $rate->effective_from }} to {{ $rate->effective_to??'open-ended' }}</p>
-                @foreach ($rate->status==='draft'?['submit']:($rate->status==='submitted'?['approve','reject']:[]) as $action) @if (\App\Modules\Tenancy\Application\Services\VendorMasterService::allowed($grants,'tenant.mas-03.'.$action.'Rate')&&$vendor->status==='active')
-                    <form
-                        class="vm-filter"
-                        method="post"
-                        action="{{ route('vendormaster.rate.transition',[$workspace->slug,$vendor->id,$rate->id]) }}"
-                    >
-                        @include ('vendormaster.partials.key')
-                        <input
-                            type="hidden"
-                            name="action"
-                            value="{{ $action }}"
-                        /><label
-                            >Reason<input
-                                name="reason"
-                                maxlength="500"
-                                required /></label
-                        ><button class="button subtle">
-                            {{ ucfirst($action) }}
-                        </button>
-                    </form>
-                @endif @endforeach
+                @foreach ($rate->status==='draft'?['submit']:($rate->status==='submitted'?['approve','reject']:[]) as $action)
+                    @if (\App\Modules\Tenancy\Application\Services\VendorMasterService::allowed($grants,'tenant.mas-03.'.$action.'Rate')&&$vendor->status==='active')
+                        <form
+                            class="vm-filter"
+                            method="post"
+                            action="{{ route('vendormaster.rate.transition',[$workspace->slug,$vendor->id,$rate->id]) }}"
+                        >
+                            @include ('vendormaster.partials.key')
+                            <input
+                                type="hidden"
+                                name="action"
+                                value="{{ $action }}"
+                            /><label
+                                >Reason<input
+                                    name="reason"
+                                    maxlength="500"
+                                    required /></label
+                            ><button class="button subtle">
+                                {{ ucfirst($action) }}
+                            </button>
+                        </form>
+                    @endif
+                @endforeach
                 @if ($rate->status==='approved'&&$vendor->status==='active'&&\App\Modules\Tenancy\Application\Services\VendorMasterService::allowed($grants,'tenant.mas-03.approveRate'))
                     <form
                         class="vm-filter"

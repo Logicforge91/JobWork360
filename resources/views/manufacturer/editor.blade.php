@@ -40,25 +40,27 @@
                     maxlength="160"
                     value="{{ old('name',$record?->{$type['name']}) }}"
             /></label>
-            @if ($type['parent']) @if ($record)
-                <p>Parent ID: {{ $record->{$type['parent']} }} (read-only)</p>
-            @else
-                <label
-                    >{{ $kind==='sites'?'Legal entity':'Site' }}<select
-                        required
-                        name="parent_id"
-                    >
-                        <option value="">Select a parent</option>
-                        @foreach ($parents as $parent)
-                            <option
-                                value="{{ $parent->id }}"
-                                @selected ((string)old('parent_id')===(string)$parent->id)
-                            >
-                                {{ $parent->code }} — {{ $parent->label }}
-                            </option>
-                        @endforeach</select
-                ></label>
-            @endif @endif
+            @if ($type['parent'])
+                @if ($record)
+                    <p>Parent ID: {{ $record->{$type['parent']} }} (read-only)</p>
+                @else
+                    <label
+                        >{{ $kind==='sites'?'Legal entity':'Site' }}<select
+                            required
+                            name="parent_id"
+                        >
+                            <option value="">Select a parent</option>
+                            @foreach ($parents as $parent)
+                                <option
+                                    value="{{ $parent->id }}"
+                                    @selected ((string)old('parent_id')===(string)$parent->id)
+                                >
+                                    {{ $parent->code }} — {{ $parent->label }}
+                                </option>
+                            @endforeach</select
+                    ></label>
+                @endif
+            @endif
             @if ($kind==='entities')
                 <label
                     >GSTIN (optional)<input

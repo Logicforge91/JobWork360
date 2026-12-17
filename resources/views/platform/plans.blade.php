@@ -2,11 +2,13 @@
 @section ('title','Plans')
 @section ('heading','Plan catalogue')
 @section ('description','Versioned commercial plans. Published prices and limits are immutable; create a new version to change them.')
-@section ('actions') @if (app(\App\Modules\Tenancy\Application\Services\PlatformAccess::class)->grants(auth()->id())->contains('plan.manage'))
-    <a class="button primary" href="{{ route('platform.plans.create') }}"
-        >+ New plan version</a
-    >
-@endif @endsection
+@section ('actions')
+    @if (app(\App\Modules\Tenancy\Application\Services\PlatformAccess::class)->grants(auth()->id())->contains('plan.manage'))
+        <a class="button primary" href="{{ route('platform.plans.create') }}"
+            >+ New plan version</a
+        >
+    @endif
+@endsection
 @section ('content')
     <section class="panel">
         <div class="table-wrap">
