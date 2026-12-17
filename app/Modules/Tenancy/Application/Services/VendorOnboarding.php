@@ -33,7 +33,7 @@ final class VendorOnboarding {
    ->select('r.id','r.expected_qty','r.reported_qty','r.reason','r.status','r.created_at','u.code as unit','v.display_name','d.id as dispatch_id','a.id as allocation_id')->orderByDesc('r.id')->paginate(20);
  }
  public function create(Request $r,object $w,array $input): string {
-  return DB::transaction(function()use($r,$w,$input){$this->check($r,$w); abort_if(DB::table('vendors')->where('tenant_id',$w->tenant_id)->where('code',$input['code'])->exists(),409,'Vendor code already exists.');
+  return DB::transaction(function()use($r,$w,$input){$this->check($r,$w); $input['code']=strtoupper($input['code']); abort_if(DB::table('vendors')->where('tenant_id',$w->tenant_id)->where('code',$input['code'])->exists(),409,'Vendor code already exists.');
    $id=DB::table('vendors')->insertGetId(['tenant_id'=>$w->tenant_id,'code'=>$input['code'],'legal_name'=>$input['legal_name'],'display_name'=>$input['display_name']]);
    $this->audit($w->tenant_id,$r->user()->id,$w->membership_id,'vendor.created','vendor',$id);return (string)$id;},3);
  }

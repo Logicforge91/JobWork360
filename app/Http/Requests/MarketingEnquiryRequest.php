@@ -11,12 +11,13 @@ final class MarketingEnquiryRequest extends FormRequest
     {
         return app()->environment('local', 'testing') && config('marketing.capture_test_enquiries');
     }
+
     public function rules(): array
     {
         return [
             'company' => ['required', 'string', 'max:120'],
             'email' => ['required', 'email:rfc', 'max:254'],
-            'interest' => ['nullable', Rule::in(['starter','professional','enterprise','general'])],
+            'interest' => ['nullable', Rule::in(['starter', 'professional', 'enterprise', 'general'])],
             'message' => ['nullable', 'string', 'max:1000'],
             'consent' => ['accepted'],
             'website' => ['prohibited'], // honeypot (empty field permitted)

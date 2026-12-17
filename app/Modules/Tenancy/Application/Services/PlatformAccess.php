@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Modules\Tenancy\Application\Services;
 
 use Illuminate\Http\Request;
@@ -11,8 +12,11 @@ final class PlatformAccess
     {
         $query = DB::table('platform_admins')->where('user_id', $userId)
             ->where('status', 'active')->whereNull('revoked_at');
-        if ($lock) $query->lockForUpdate();
+        if ($lock) {
+            $query->lockForUpdate();
+        }
         $roles = config('platform.roles', []);
+
         return $query->pluck('role_code')->flatMap(fn ($role) => $roles[$role] ?? [])->unique()->values();
     }
 
@@ -33,7 +37,7 @@ final class PlatformAccess
             abort_unless(app(SessionRegistry::class)->valid($request), 403);
         }
         abort_unless($this->grants($user->id, $lock)->contains($permission), 403);
-        if (!in_array($permission, ['read','audit.read'], true)) {
+        if (! in_array($permission, ['read', 'audit.read'], true)) {
             $at = (int) $request->session()->get('mfa_verified_at', 0);
             abort_unless($at > 0 && $at <= time() && time() - $at <= config('platform.write_mfa_minutes') * 60, 403, 'Recent MFA required. Sign out and sign in again.');
         }
