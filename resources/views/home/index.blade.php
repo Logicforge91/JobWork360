@@ -30,49 +30,49 @@
             </div>
             <div
                 class="hero-visual"
-                aria-label="Illustrative material tracking dashboard"
+                aria-label="Workspace activity preview"
             >
                 <div class="preview-header">
                     <span
                         ><span class="mini-mark">JW</span> Material control
                         centre</span
-                    ><span class="preview-label">Illustrative</span>
+                    ><span class="preview-label">{{ $activity['job'] ? 'Live workspace data' : 'No live data' }}</span>
                 </div>
                 <div class="preview-body">
                     <div class="preview-title">
                         <div>
-                            <p class="micro-label">JOB ORDER · JO-0001</p>
+                            <p class="micro-label">JOB ORDER · {{ $activity['job']?->id ? 'JO-'.$activity['job']->id : '—' }}</p>
                             <h2>Material overview</h2>
                         </div>
-                        <span class="status-pill">In progress</span>
+                        <span class="status-pill">{{ $activity['job']?->status ? str_replace('_', ' ', ucfirst($activity['job']->status)) : 'No records' }}</span>
                     </div>
                     <div class="metric-grid">
                         <div>
-                            <span>Dispatched</span><strong>1,000</strong
-                            ><small>components</small>
+                            <span>Dispatched</span><strong>{{ $activity['dispatched'] !== null ? number_format($activity['dispatched']) : '—' }}</strong
+                            ><small>database total</small>
                         </div>
                         <div>
-                            <span>Accepted</span><strong>900</strong
-                            ><small>components</small>
+                            <span>Received</span><strong>{{ $activity['accepted'] !== null ? number_format($activity['accepted']) : '—' }}</strong
+                            ><small>database total</small>
                         </div>
                         <div>
-                            <span>Rejected</span><strong>50</strong
-                            ><small>components</small>
+                            <span>Rejected</span><strong>{{ $activity['rejected'] !== null ? number_format($activity['rejected']) : '—' }}</strong
+                            ><small>database total</small>
                         </div>
                         <div>
-                            <span>At vendor</span><strong>50</strong
-                            ><small>components</small>
+                            <span>At vendor</span><strong>{{ $activity['vendor'] !== null ? number_format($activity['vendor']) : '—' }}</strong
+                            ><small>database total</small>
                         </div>
                     </div>
                     <div class="chart-panel">
                         <div class="chart-heading">
                             <strong>Material reconciliation</strong
-                            ><span>90% accepted</span>
+                            ><span>No live data</span>
                         </div>
                         <div
                             class="progress-bar"
                             role="img"
-                            aria-label="900 accepted, 50 rejected, 50 pending at vendor"
+                            aria-label="No live workspace data connected"
                         >
                             <span></span><span></span><span></span>
                         </div>
@@ -85,15 +85,15 @@
                     <div class="preview-event">
                         <span class="event-icon" aria-hidden="true">✓</span>
                         <div>
-                            <strong>Receipt recorded</strong
+                            <strong>No live transactions yet</strong
                             ><small
-                                >950 components returned · QC completed</small
+                                >Connect a workspace to view material events</small
                             >
                         </div>
                     </div>
                 </div>
                 <div class="preview-footer">
-                    Example data only · Not connected to a live inventory
+                    No live workspace connected
                 </div>
             </div>
         </div>

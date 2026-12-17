@@ -2,6 +2,34 @@
 
 document.documentElement.classList.add("js");
 
+const setupThemeToggle = () => {
+    const root = document.documentElement;
+    const saved = localStorage.getItem("jw-theme");
+    if (saved === "light" || saved === "dark") root.dataset.theme = saved;
+
+    const topbar = document.querySelector(".topbar");
+    if (!topbar || topbar.querySelector(".theme-toggle")) return;
+
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "theme-toggle";
+    button.setAttribute("aria-label", "Toggle colour theme");
+
+    const update = () => {
+        const dark = root.dataset.theme === "dark";
+        button.innerHTML = `${dark ? "☀" : "◐"}<span>${dark ? "Light" : "Dark"}</span>`;
+        button.setAttribute("aria-pressed", String(dark));
+    };
+
+    button.addEventListener("click", () => {
+        root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+        localStorage.setItem("jw-theme", root.dataset.theme);
+        update();
+    });
+    topbar.prepend(button);
+    update();
+};
+
 const isCompactViewport = () => window.matchMedia("(max-width: 800px)").matches;
 
 const setupWorkspaceNavigation = () => {
@@ -155,6 +183,7 @@ const setupForms = () => {
     window.addEventListener("pageshow", resetForms);
 };
 
+setupThemeToggle();
 setupWorkspaceNavigation();
 setupPublicNavigation();
 setupForms();

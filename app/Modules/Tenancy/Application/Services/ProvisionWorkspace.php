@@ -13,7 +13,8 @@ final class ProvisionWorkspace
     public function create(array $input): User
     {
         return DB::transaction(function () use ($input) {
-            $user = User::forceCreate(['email' => $input['email'], 'name' => $input['name'], 'password_hash' => Hash::make($input['password']), 'status' => 'active', 'auth_version' => 1]);
+            $password = Hash::make($input['password']);
+            $user = User::forceCreate(['email' => $input['email'], 'name' => $input['name'], 'password' => $password, 'password_hash' => $password, 'status' => 'active', 'auth_version' => 1]);
             $slug = Str::slug($input['company']);
             $tenant = DB::table('tenants')->insertGetId(['slug' => substr($slug ?: 'workspace', 0, 48).'-'.bin2hex(random_bytes(8)), 'legal_name' => $input['company'], 'timezone' => 'Asia/Kolkata', 'status' => 'active', 'provisioning_state' => json_encode(['mode' => 'pilot_access_only'])]);
             $entity = DB::table('legal_entities')->insertGetId(['tenant_id' => $tenant, 'code' => 'MAIN', 'legal_name' => $input['company']]);

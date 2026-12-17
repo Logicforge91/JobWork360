@@ -30,7 +30,7 @@
             </ul>
         </div>
         <aside class="feature-card">
-            <div class="eyebrow">Illustrative business value</div>
+            <div class="eyebrow">Operational value</div>
             <h2>Operational visibility</h2>
             <p>{{ $item['outcome'] ?? $item['example'] }}</p>
             <p class="fine-print">Subject to implementation and pilot validation.</p>

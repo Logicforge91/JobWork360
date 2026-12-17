@@ -4,6 +4,40 @@
     --focus-ring: #bd7b13;
 }
 
+html[data-theme="dark"] {
+    color-scheme: dark;
+    --nav: #0b1724;
+    --blue: #72b7f2;
+    --text: #e7eef5;
+    --muted: #a9bac9;
+    --line: #33485d;
+    --bg: #0f1d2b;
+    --white: #182a3c;
+    --focus-ring: #f0bd62;
+}
+
+.theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 38px;
+    padding: 6px 10px;
+    border: 1px solid var(--line, #d7e0e8);
+    border-radius: 999px;
+    background: var(--white, #fff);
+    color: var(--text, #192f43);
+    cursor: pointer;
+}
+
+.theme-toggle:hover {
+    background: #f8fafc;
+}
+
+html[data-theme="dark"] .theme-toggle:hover,
+html[data-theme="dark"] .table-wrap tbody tr:hover {
+    background: #20364a;
+}
+
 html {
     scroll-behavior: smooth;
 }

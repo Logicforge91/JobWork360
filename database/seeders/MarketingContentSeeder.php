@@ -80,7 +80,7 @@ final class MarketingContentSeeder extends Seeder
                     'title' => 'CNC & precision machining',
                     'description' => 'Track turned, milled and ground components across specialist workshops.',
                     'processes' => ['Turning and milling', 'Grinding', 'Dimensional inspection'],
-                    'example' => 'Send 1,000 blanks for machining, record partial returns and reconcile accepted and rejected components.',
+                    'example' => 'Send 2,400 blanks for machining, record partial returns and reconcile accepted and rejected components.',
                 ],
                 'automotive' => [
                     'title' => 'Automotive components',
@@ -158,14 +158,6 @@ final class MarketingContentSeeder extends Seeder
                     'currency' => 'INR',
                     'summary' => 'For larger operations evaluating multiple sites.',
                     'items' => ['Multi-site scope to validate', 'Expanded vendor limits to validate', 'Advanced support options', 'Integration roadmap discussion'],
-                ],
-            ],
-            'calculator' => [
-                'reconcile' => [
-                    'sent' => 1000,
-                    'accepted' => 900,
-                    'rejected' => 50,
-                    'rate' => 25,
                 ],
             ],
         ];
