@@ -1,11 +1,13 @@
 <?php
 
+use App\Modules\Reporting\Application\ReportWorkflow;
 use App\Modules\Tenancy\Application\Services\TeamCatalogue;
 use App\Modules\Tenancy\Application\Services\WorkspaceAccess;
 use App\Modules\Tenancy\Infrastructure\Models\User;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Schedule;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
 
@@ -71,7 +73,7 @@ Artisan::command('jw:platform-user {email}', function () {
             $this->error($error);
         }
 
-        return 1;
+return 1;
     }
     if (! $this->confirm('Create an unverified identity without tenant or platform permissions?')) {
         return 1;
@@ -111,3 +113,11 @@ Artisan::command('jw:team-owner {tenantSlug} {email}', function () {
 
     return 0;
 })->purpose('Bootstrap a tenant owner without granting platform privileges');
+
+Artisan::command('jw:mis-run', function () {
+    $result = app(ReportWorkflow::class)->runDue();
+    $this->info('MIS completed: '.$result['completed'].'; paused failures: '.$result['failed']);
+
+    return $result['failed'] > 0 ? 1 : 0;
+})->purpose('Generate private scheduled MIS snapshots under current authorization');
+Schedule::command('jw:mis-run')->everyFiveMinutes()->withoutOverlapping(10)->when(fn () => config('mis.enabled') && config('mis.scheduler_enabled'));
