@@ -1,13 +1,21 @@
 <div class="page-intro">
     <div>
         <p class="eyebrow">{{ $eyebrow ?? '' }}</p>
-        <h1>@yield ('title')</h1>
+        <h1>@yield('title')</h1>
         <p class="muted">
-            {{ $description ?? @yield('description')
-            }}</p></div>@yield('actions')</div> @if(session('status')) <div
-            class="notice success" role="status">{{ session('status') }}
+            @if (isset($description))
+                {{ $description }}
+            @else
+                @yield('description')
+            @endif
+        </p>
     </div>
-    @endif
+    @yield('actions')
+</div>
+
+@if (session('status'))
+    <div class="notice success" role="status">{{ session('status') }}</div>
+@endif
 
     @if ($errors->any())
         <div class="notice error" role="alert">

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Web;
 
 use App\Modules\Tenancy\Application\Services\ManufacturerWorkspace;
+use App\Modules\Tenancy\Application\Services\TeamCatalogue;
 use App\Modules\Tenancy\Infrastructure\Models\OrganisationRecord;
 use Illuminate\Http\Request;
 
@@ -22,7 +23,13 @@ final class ManufacturerController
 
     private function page(Request $r, string $view, array $data = [])
     {
-        return view('manufacturer.'.$view, $data + ['workspace' => $this->w($r), 'grants' => $this->grants($r)]);
+        $grants = $this->grants($r);
+
+        return view('manufacturer.'.$view, $data + [
+            'workspace' => $this->w($r),
+            'grants' => $grants,
+            'owner' => $grants->contains(TeamCatalogue::OWNER),
+        ]);
     }
 
     private function listPage(Request $r, string $kind)

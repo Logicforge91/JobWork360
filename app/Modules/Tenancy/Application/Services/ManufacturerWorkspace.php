@@ -83,7 +83,11 @@ final class ManufacturerWorkspace
         // Own organisation changes only. No audit payloads or other actors' data.
         $recent = $this->q($w, 'audit_events')->where('membership_id', $w->membership_id)->where('action_code', 'like', 'manufacturer.%')->where(fn ($q) => $q->whereIn('site_id', $ids)->orWhereNull('site_id'))->select('action_code', 'occurred_at')->orderByDesc('id')->limit(8)->get();
 
-        return compact('sites', 'metrics', 'statuses', 'recent', 'site');
+        // Keep view permissions explicit so the dashboard never depends on an
+        // implicitly defined Blade variable.
+        $owner = $grants->contains(TeamCatalogue::OWNER);
+
+        return compact('sites', 'metrics', 'statuses', 'recent', 'site', 'owner');
     }
 
     public function notifications(object $w)
