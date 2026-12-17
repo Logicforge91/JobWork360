@@ -111,8 +111,8 @@ final class ManufacturerController
         return $this->persist($r, $kind);
     }
 
-    public function update(Request $r,string $tenantSlug,string $kind,string $id)
+    public function update(Request $r, string $tenantSlug, string $kind, string $id)
     {
-        return $this->persist($r,$kind,$id);
+        return $this->persist($r, $kind, $id);
     }
 }

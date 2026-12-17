@@ -99,6 +99,6 @@ final class PlatformController
 
     public function settings(Request $r, PlatformAccess $access)
     {
-        return view('platform.settings',['grants' => $access->grants($r->user()->id)]);
+        return view('platform.settings', ['grants' => $access->grants($r->user()->id)]);
     }
 }

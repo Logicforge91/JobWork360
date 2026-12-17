@@ -102,11 +102,11 @@ final class VendorWorkspace
 
     public function metrics(object $w): array
     {
-        return ['Assigned published jobs' => $this->jobsQuery($w)->count(), 'Posted allocations' => $this->allocationQuery($w)->count(), 'Reported allocations' => $this->allocationQuery($w)->join('vendor_receipt_reports as r',fn ($j) => $j->on('r.dispatch_allocation_id','=','a.id')->on('r.tenant_id','=','a.tenant_id'))->count()];
+        return ['Assigned published jobs' => $this->jobsQuery($w)->count(), 'Posted allocations' => $this->allocationQuery($w)->count(), 'Reported allocations' => $this->allocationQuery($w)->join('vendor_receipt_reports as r', fn ($j) => $j->on('r.dispatch_allocation_id', '=', 'a.id')->on('r.tenant_id', '=', 'a.tenant_id'))->count()];
     }
 
     public function notifications(object $w)
     {
-        return DB::table('notification_deliveries')->where('tenant_id',$w->tenant_id)->where('recipient_id',$w->membership_id)->select('channel','status','created_at','delivered_at')->orderByDesc('id')->paginate(20);
+        return DB::table('notification_deliveries')->where('tenant_id', $w->tenant_id)->where('recipient_id', $w->membership_id)->select('channel', 'status', 'created_at', 'delivered_at')->orderByDesc('id')->paginate(20);
     }
 }

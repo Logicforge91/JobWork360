@@ -58,6 +58,6 @@ final class VendorPortalController
 
     public function notifications(Request $r)
     {
-        return $this->page($r,'notifications',['items' => $this->service->notifications($this->w($r))]);
+        return $this->page($r, 'notifications', ['items' => $this->service->notifications($this->w($r))]);
     }
 }

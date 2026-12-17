@@ -183,14 +183,14 @@ final class TeamController
         } catch (TransportExceptionInterface) { /* user can request another link */
         }
 
-        return redirect()->route('verification.notice')->with('status','Verify your email and complete MFA, then reopen the original invitation to accept the workspace.');
+        return redirect()->route('verification.notice')->with('status', 'Verify your email and complete MFA, then reopen the original invitation to accept the workspace.');
     }
 
-    public function accept(Request $r,string $tenantSlug,string $token)
+    public function accept(Request $r, string $tenantSlug, string $token)
     {
-        abort_unless(config('team.enabled'),404);
-        $this->service->accept($r,$tenantSlug,$token);
+        abort_unless(config('team.enabled'), 404);
+        $this->service->accept($r, $tenantSlug, $token);
 
-        return redirect()->route('team.overview',['tenantSlug' => $tenantSlug])->with('status','Workspace invitation accepted.');
+        return redirect()->route('team.overview', ['tenantSlug' => $tenantSlug])->with('status', 'Workspace invitation accepted.');
     }
 }

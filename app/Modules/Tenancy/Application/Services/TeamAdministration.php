@@ -311,18 +311,18 @@ final class TeamAdministration
             $this->tenantLock($candidate->tenant_id);
             $row = $this->invitation($slug, $token);
             $u = User::whereKey($r->user()->id)->lockForUpdate()->firstOrFail();
-            abort_unless($this->sessions->valid($r) && $u->status === 'active' && $u->auth_version === $r->user()->auth_version && $u->email_verified_at && $u->mfa_confirmed_at && $r->session()->get('mfa_passed') && strcasecmp($u->email,$row->email) === 0, 403);
-            $inviter = $this->q($row,'tenant_memberships')->where('id',$row->invited_by)->where('status','active')->whereNull('revoked_at')->first();
-            abort_unless($inviter && $this->access->permissions($row->tenant_id,$inviter->id)->contains(TeamCatalogue::OWNER),409,'Invitation issuer no longer has access.');
-            $this->safeRole($row,(string) $row->role_id);
-            $this->site($row,(string) $row->site_id);
-            abort_if($this->q($row,'tenant_memberships')->where('user_id',$u->id)->exists(),409,'Membership already exists.');
+            abort_unless($this->sessions->valid($r) && $u->status === 'active' && $u->auth_version === $r->user()->auth_version && $u->email_verified_at && $u->mfa_confirmed_at && $r->session()->get('mfa_passed') && strcasecmp($u->email, $row->email) === 0, 403);
+            $inviter = $this->q($row, 'tenant_memberships')->where('id', $row->invited_by)->where('status', 'active')->whereNull('revoked_at')->first();
+            abort_unless($inviter && $this->access->permissions($row->tenant_id, $inviter->id)->contains(TeamCatalogue::OWNER), 409, 'Invitation issuer no longer has access.');
+            $this->safeRole($row, (string) $row->role_id);
+            $this->site($row, (string) $row->site_id);
+            abort_if($this->q($row, 'tenant_memberships')->where('user_id', $u->id)->exists(), 409, 'Membership already exists.');
             $id = DB::table('tenant_memberships')->insertGetId(['tenant_id' => $row->tenant_id, 'user_id' => $u->id, 'status' => 'active', 'activated_at' => now()]);
             DB::table('membership_roles')->insert(['tenant_id' => $row->tenant_id, 'membership_id' => $id, 'role_id' => $row->role_id]);
             DB::table('membership_sites')->insert(['tenant_id' => $row->tenant_id, 'membership_id' => $id, 'site_id' => $row->site_id]);
-            $this->q($row,'invitations')->where('id',$row->id)->update(['accepted_at' => now(), 'updated_at' => now()]);
+            $this->q($row, 'invitations')->where('id', $row->id)->update(['accepted_at' => now(), 'updated_at' => now()]);
             $row->membership_id = $id;
-            $this->audit($row,$u->id,'team.invitation.accepted','invitation',$row->id,['membership_id' => $id]);
+            $this->audit($row, $u->id, 'team.invitation.accepted', 'invitation', $row->id, ['membership_id' => $id]);
         }, 3);
     }
 }

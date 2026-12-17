@@ -189,7 +189,7 @@ final class VendorMasterService
             $q->where($key, ((array) $i)[$key]);
         }
 
-return $q;
+        return $q;
     }
 
     private function rateReferences(object $w, array $i): void
@@ -314,8 +314,8 @@ return $q;
                     throw ValidationException::withMessages(['file' => "Invalid UTF-8 at row {$n}."]);
                 }if (count($rows) >= config('vendormaster.import_rows') || count($row) !== count($head)) {
                     throw ValidationException::withMessages(['file' => "Invalid column count or row limit at row {$n}."]);
-                }$i = array_combine($head,array_map(fn ($v) => trim((string) $v) === '' ? null : trim((string) $v),$row));
-                $v = Validator::make($i,self::profileRules(true));
+                }$i = array_combine($head, array_map(fn ($v) => trim((string) $v) === '' ? null : trim((string) $v), $row));
+                $v = Validator::make($i, self::profileRules(true));
                 if ($v->fails()) {
                     throw ValidationException::withMessages(['file' => "Row {$n}: ".$v->errors()->first()]);
                 }$code = strtoupper($i['code']);
@@ -328,20 +328,20 @@ return $q;
                 throw ValidationException::withMessages(['file' => 'No data rows.']);
             }
 
-return $rows;
+            return $rows;
         } finally {
             fclose($f);
         }
     }
 
-    public function import(Request $r,object $w,array $rows): string
+    public function import(Request $r, object $w, array $rows): string
     {
-        return $this->write($r,$w,'tenant.mas-01.createVendor','vm.import',$rows,function () use ($r,$w,$rows) {
+        return $this->write($r, $w, 'tenant.mas-01.createVendor', 'vm.import', $rows, function () use ($r, $w, $rows) {
             $first = null;
             foreach ($rows as $i) {
-                $id = $this->insertVendor($r,$w,$i);
+                $id = $this->insertVendor($r, $w, $i);
                 $first ??= $id;
-            }$this->audit($r,$w,'import.completed','vendor',$first,'Imported '.count($rows).' vendors.');
+            }$this->audit($r, $w, 'import.completed', 'vendor', $first, 'Imported '.count($rows).' vendors.');
 
             return $first;
         });
@@ -351,6 +351,6 @@ return $rows;
     {
         $s = (string) $value;
 
-        return preg_match('/^[\x00-\x20]*[=+@-]|^[\t\r\n]/',$s) ? "'".$s : $s;
+        return preg_match('/^[\x00-\x20]*[=+@-]|^[\t\r\n]/', $s) ? "'".$s : $s;
     }
 }

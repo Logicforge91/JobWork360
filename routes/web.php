@@ -22,7 +22,6 @@ Route::post('/contact', [EnquiryController::class, 'storeContact'])->middleware(
 Route::post('/demo', [EnquiryController::class, 'storeDemo'])->middleware('throttle:5,1')->name('demo.store');
 // Vue engineering preview stays at /engineering and /plan/*.
 
-
 use App\Http\Controllers\Web\AuthController;
 use App\Http\Controllers\Web\WorkspaceController;
 

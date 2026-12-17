@@ -234,13 +234,13 @@ final class VendorMasterController
         abort_if($rows->count() > config('vendormaster.export_rows'), 422, 'Narrow the filters before exporting.');
 
         return response()->streamDownload(function () use ($rows) {
-            $f = fopen('php://output','w');
-            fputcsv($f,[...S::CSV_HEADER, 'status'],',','"','');
+            $f = fopen('php://output', 'w');
+            fputcsv($f, [...S::CSV_HEADER, 'status'], ',', '"', '');
             foreach ($rows as $v) {
                 $a = $v->address_json ?? [];
                 $t = $v->terms_json ?? [];
                 $data = [$v->code, $v->legal_name, $v->display_name, $v->gstin, $a['line1'] ?? null, $a['line2'] ?? null, $a['city'] ?? null, $a['state'] ?? null, $a['postal_code'] ?? null, $t['payment_days'] ?? null, $v->status];
-                fputcsv($f,array_map([S::class, 'safeCsv'],$data),',','"','');
+                fputcsv($f, array_map([S::class, 'safeCsv'], $data), ',', '"', '');
             }fclose($f);
         }, 'vendor-directory.csv', ['Content-Type' => 'text/csv; charset=UTF-8']);
     }
