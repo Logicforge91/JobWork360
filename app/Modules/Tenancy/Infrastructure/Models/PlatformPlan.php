@@ -8,6 +8,12 @@ final class PlatformPlan extends Model
 {
     protected $table = 'plans';
 
+    protected $primaryKey = 'id';
+
+    public $incrementing = true;
+
+    protected $keyType = 'int';
+
     protected $guarded = ['*'];
 
     protected function casts(): array

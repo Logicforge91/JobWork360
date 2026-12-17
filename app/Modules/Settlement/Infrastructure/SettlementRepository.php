@@ -99,8 +99,8 @@ final class SettlementRepository
 
     public function activeSchedule(object $w, object $invoice): ?object
     {
-        $rows = $this->q($w,'managed_payment_schedules')->where('invoice_id',$invoice->id)->where('status','active')->limit(2)->get();
-        abort_if($rows->count() > 1,409,'Conflicting due dates.');
+        $rows = $this->q($w, 'managed_payment_schedules')->where('invoice_id', $invoice->id)->where('status', 'active')->limit(2)->get();
+        abort_if($rows->count() > 1, 409, 'Conflicting due dates.');
 
         return $rows->first();
     }

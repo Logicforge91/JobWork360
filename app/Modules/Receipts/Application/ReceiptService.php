@@ -149,7 +149,7 @@ final class ReceiptService
             $n += $rest;
         }
 
-return $n;
+        return $n;
     }
 
     public function requestReturn(Request $r, object $w, array $i): string
@@ -530,34 +530,34 @@ return $n;
         });
     }
 
-    public function reviewAction(Request $r,object $w,string $id,array $i): string
+    public function reviewAction(Request $r, object $w, string $id, array $i): string
     {
         $p = $i['action'] === 'scrap' ? ($i['decision'] === 'approve' ? 'rec-02.approveMaterialDisposition' : 'rec-02.rejectMaterialDisposition') : ($i['decision'] === 'approve' ? 'qc-03.approveRework' : 'qc-03.rejectRework');
 
-        return $this->write($r,$w,$p,'rejection.review.'.$id,$i,fn ($w) => $this->rejectionContext($w,$id),function ($w,$x) use ($r,$i) {
-            $this->guard($x['receipt'],$i,'posted');
+        return $this->write($r, $w, $p, 'rejection.review.'.$id, $i, fn ($w) => $this->rejectionContext($w, $id), function ($w, $x) use ($r, $i) {
+            $this->guard($x['receipt'], $i, 'posted');
             $this->policy($w);
-            $action = $this->repo->actions($w,$x['rejection'])->where('id',$i['action_id'])->where('action_code',$i['action'])->where('status','proposed')->first() ?? abort(404);
-            $maker = $this->q($w,'managed_qc_actions')->where('rework_id',$action->id)->value('created_by');
-            abort_if($this->same($maker,$w->membership_id),403,'Independent checker required.');
-            abort_unless($x['rejection']->status === 'open',409);
+            $action = $this->repo->actions($w, $x['rejection'])->where('id', $i['action_id'])->where('action_code', $i['action'])->where('status', 'proposed')->first() ?? abort(404);
+            $maker = $this->q($w, 'managed_qc_actions')->where('rework_id', $action->id)->value('created_by');
+            abort_if($this->same($maker, $w->membership_id), 403, 'Independent checker required.');
+            abort_unless($x['rejection']->status === 'open', 409);
             if ($i['decision'] === 'reject') {
-                $this->q($w,'rework_orders')->where('id',$action->id)->update(['status' => 'rejected', 'approved_by' => $w->membership_id, 'updated_at' => now()]);
+                $this->q($w, 'rework_orders')->where('id', $action->id)->update(['status' => 'rejected', 'approved_by' => $w->membership_id, 'updated_at' => now()]);
             } else {
                 $qty = $this->pos($action->quantity);
-                abort_unless($qty === $this->units($x['rejection']->quantity),409);
-                $from = $this->location($w,$x,'qc_reject',false);
+                abort_unless($qty === $this->units($x['rejection']->quantity), 409);
+                $from = $this->location($w, $x, 'qc_reject', false);
                 $scrap = $action->action_code === 'scrap';
-                $to = $scrap ? $this->sink($w,$x) : $this->location($w,$x,'rework_hold');
-                $event = $this->event($w,$scrap ? 'qc_scrap' : 'qc_rework_stage','rework_order',$action->id,['quantity' => Q::decimal($qty)],$i['reason']);
-                $this->move($w,$x,$event,1,$from,$to,$qty,$scrap);
+                $to = $scrap ? $this->sink($w, $x) : $this->location($w, $x, 'rework_hold');
+                $event = $this->event($w, $scrap ? 'qc_scrap' : 'qc_rework_stage', 'rework_order', $action->id, ['quantity' => Q::decimal($qty)], $i['reason']);
+                $this->move($w, $x, $event, 1, $from, $to, $qty, $scrap);
                 if ($scrap) {
                     DB::table('material_dispositions')->insert(['tenant_id' => $w->tenant_id, 'dispatch_allocation_id' => $x['a']->id, 'batch_id' => $x['a']->batch_id, 'location_id' => $from->id, 'type_code' => 'scrap', 'base_quantity' => Q::decimal($qty), 'scrap_owner' => 'manufacturer', 'reason' => $i['reason'], 'status' => 'posted', 'approved_by' => $w->membership_id, 'event_id' => $event]);
                 }
-                $this->q($w,'rework_orders')->where('id',$action->id)->update(['status' => $scrap ? 'posted' : 'approved', 'event_id' => $event, 'approved_by' => $w->membership_id, 'updated_at' => now()]);
-                $this->q($w,'qc_rejections')->where('id',$x['rejection']->id)->update(['status' => $scrap ? 'scrapped' : 'rework_staged', 'updated_at' => now()]);
+                $this->q($w, 'rework_orders')->where('id', $action->id)->update(['status' => $scrap ? 'posted' : 'approved', 'event_id' => $event, 'approved_by' => $w->membership_id, 'updated_at' => now()]);
+                $this->q($w, 'qc_rejections')->where('id', $x['rejection']->id)->update(['status' => $scrap ? 'scrapped' : 'rework_staged', 'updated_at' => now()]);
             }
-            $this->bump($w,$x['receipt']);
+            $this->bump($w, $x['receipt']);
             $this->audit($r,$w,$x['job'],'material_receipt',$x['receipt']->id,'rejection.reviewed',$i['reason']);
 
             return $x['receipt']->id;

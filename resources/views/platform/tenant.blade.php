@@ -8,7 +8,9 @@
     >
 @endsection
 @section ('content')
-    @php ($grants=app(\App\Modules\Tenancy\Application\Services\PlatformAccess::class)->grants(auth()->id()))
+    @php
+        $grants = app(\App\Modules\Tenancy\Application\Services\PlatformAccess::class)->grants(auth()->id());
+    @endphp
     <div class="dashboard-grid">
         <section class="panel">
             <h2>Company details</h2>
@@ -74,6 +76,15 @@
         @include ('platform.partials.subscription-table')
     </section>
     @if ($grants->contains('subscription.manage')&&$tenant->status==='active')
+        @php
+            $futureSubscription = $subscriptions->getCollection()
+                ->whereIn('status', ['active', 'trial'])
+                ->filter(fn ($subscription) => $subscription->end_at->isFuture())
+                ->sortByDesc('end_at')
+                ->first();
+            $defaultStart = $futureSubscription?->end_at?->copy()->addMinute() ?? now()->addMinutes(5);
+            $defaultEnd = $defaultStart->copy()->addDays(30);
+        @endphp
         <section class="panel">
             <h2>Assign plan version</h2>
             <p class="muted">No overlapping active or trial date ranges. Use UTC. Plan contents are snapshotted; no payment is collected.</p>
@@ -112,13 +123,15 @@
                                 name="start_at"
                                 type="datetime-local"
                                 required
-                                value="{{ old('start_at',now()->addMinutes(5)->format('Y-m-d\TH:i')) }}" /></label
+                                min="{{ now()->format('Y-m-d\TH:i') }}"
+                                value="{{ old('start_at',$defaultStart->format('Y-m-d\TH:i')) }}" /></label
                         ><label
                             >End UTC<input
                                 name="end_at"
                                 type="datetime-local"
                                 required
-                                value="{{ old('end_at',now()->addDays(30)->format('Y-m-d\TH:i')) }}" /></label
+                                min="{{ now()->addMinute()->format('Y-m-d\TH:i') }}"
+                                value="{{ old('end_at',$defaultEnd->format('Y-m-d\TH:i')) }}" /></label
                         ><label
                             >External reference (optional)<input
                                 name="external_ref"

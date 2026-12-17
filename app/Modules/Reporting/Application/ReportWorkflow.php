@@ -231,18 +231,18 @@ final class ReportWorkflow
                 // The failed generation transaction was rolled back. Pause only a still-due slot; no exception text or sensitive payload is persisted.
                 DB::transaction(function () use ($candidate, &$failed) {
                     DB::table('tenants')->where('id', $candidate->tenant_id)->lockForUpdate()->first();
-                    $q = DB::table('managed_mis_schedules')->where('tenant_id',$candidate->tenant_id)->where('id',$candidate->id);
-                    $s = (clone $q)->where('status','active')->where('next_run_at','<=',now())->lockForUpdate()->first();
+                    $q = DB::table('managed_mis_schedules')->where('tenant_id', $candidate->tenant_id)->where('id', $candidate->id);
+                    $s = (clone $q)->where('status', 'active')->where('next_run_at', '<=', now())->lockForUpdate()->first();
                     if (! $s) {
                         return;
                     }
                     DB::table('managed_mis_runs')->insertOrIgnore(['tenant_id' => $s->tenant_id, 'schedule_id' => $s->id, 'membership_id' => $s->membership_id, 'site_id' => $s->site_id, 'report_code' => $s->report_code, 'scheduled_for' => $s->next_run_at, 'filters_json' => $s->filters_json, 'status' => 'failed', 'error_code' => 'report_unavailable', 'expires_at' => now()->addDays(config('mis.retention_days')), 'created_at' => now(), 'updated_at' => now()]);
-                    $this->bump($q,['status' => 'paused']);
+                    $this->bump($q, ['status' => 'paused']);
                     $failed++;
                 }, 3);
             }
         }
-        DB::table('managed_mis_runs')->where('status','completed')->where('expires_at','<=',now())->limit(100)->update(['snapshot_json' => null, 'status' => 'expired', 'updated_at' => now()]);
+        DB::table('managed_mis_runs')->where('status', 'completed')->where('expires_at', '<=', now())->limit(100)->update(['snapshot_json' => null, 'status' => 'expired', 'updated_at' => now()]);
 
         return ['completed' => $done, 'failed' => $failed];
     }

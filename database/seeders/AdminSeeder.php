@@ -2,9 +2,9 @@
 
 namespace Database\Seeders;
 
-use App\Modules\Tenancy\Infrastructure\Models\User;
-use App\Modules\Tenancy\Application\Services\TeamCatalogue;
 use App\Modules\Tenancy\Application\Services\ProvisionWorkspace;
+use App\Modules\Tenancy\Application\Services\TeamCatalogue;
+use App\Modules\Tenancy\Infrastructure\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\DB;

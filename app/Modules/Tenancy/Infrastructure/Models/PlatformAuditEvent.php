@@ -12,6 +12,10 @@ final class PlatformAuditEvent extends Model
 
     protected function casts(): array
     {
-        return ['metadata_json' => 'array', 'occurred_at' => 'immutable_datetime'];
+        return [
+            'before_json' => 'array',
+            'after_json' => 'array',
+            'occurred_at' => 'immutable_datetime',
+        ];
     }
 }

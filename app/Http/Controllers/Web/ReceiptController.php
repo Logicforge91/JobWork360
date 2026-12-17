@@ -58,7 +58,7 @@ final class ReceiptController
             $counts[$state] = $this->repo->receipts($w)->where('status', $state)->count();
         }
 
-return $this->page($r, 'index', compact('items', 'counts'));
+        return $this->page($r, 'index', compact('items', 'counts'));
     }
 
     public function hold(Request $r)
@@ -83,7 +83,7 @@ return $this->page($r, 'index', compact('items', 'counts'));
             $posted[$rr->id] = $this->repo->postedQty($w, $rr->id);
         }
 
-return $this->page($r, 'requests', compact('items', 'posted'));
+        return $this->page($r, 'requests', compact('items', 'posted'));
     }
 
     public function create(Request $r, string $tenantSlug, string $id)
@@ -246,24 +246,24 @@ return $this->page($r, 'requests', compact('items', 'posted'));
         $allocations = $this->repo->allocations($w, true)->whereIn('id', $this->repo->q($w, 'custody_balances')->where('base_quantity', '>', 0)->whereIn('location_id', $this->repo->q($w, 'stock_locations')->where('bucket', 'vendor')->where('vendor_id', $w->vendor_id)->select('id'))->select('dispatch_allocation_id'))->orderByDesc('id')->limit(500)->get();
         $posted = [];
         foreach ($items as $rr) {
-            $posted[$rr->id] = $this->repo->postedQty($w,$rr->id);
+            $posted[$rr->id] = $this->repo->postedQty($w, $rr->id);
         }
 
-return view('receipts.vendor',compact('items','allocations','posted') + ['workspace' => $w]);
+        return view('receipts.vendor', compact('items', 'allocations', 'posted') + ['workspace' => $w]);
     }
 
     public function vendorStore(Request $r)
     {
         $w = $this->vendor($r);
-        $this->service->requestReturn($r,$w,$r->validate(['allocation_id' => ['required', S::ID], 'quantity' => $this->qty(), 'note' => 'required|string|max:500', 'external_ref' => 'nullable|string|max:120']));
+        $this->service->requestReturn($r, $w, $r->validate(['allocation_id' => ['required', S::ID], 'quantity' => $this->qty(), 'note' => 'required|string|max:500', 'external_ref' => 'nullable|string|max:120']));
 
-        return back()->with('status','Return request submitted; stock is unchanged.');
+        return back()->with('status', 'Return request submitted; stock is unchanged.');
     }
 
-    public function vendorCancel(Request $r,string $tenantSlug,string $vendorId,string $id)
+    public function vendorCancel(Request $r, string $tenantSlug, string $vendorId, string $id)
     {
         $w = $this->vendor($r);
-        $this->service->cancelReturn($r,$w,$id,$r->validate($this->reason()));
+        $this->service->cancelReturn($r, $w, $id, $r->validate($this->reason()));
 
         return back()->with('status','Outstanding return cancelled.');
     }

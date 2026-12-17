@@ -39,7 +39,7 @@ final class PlatformReadRepository
 
     public function subscriptions(?string $tenantId = null)
     {
-        return PlatformSubscription::query()->join('tenants as t', 't.id', '=', 'subscriptions.tenant_id')->join('plans as p', 'p.code', '=', 'subscriptions.plan_id')
+        return PlatformSubscription::query()->join('tenants as t', 't.id', '=', 'subscriptions.tenant_id')->join('plans as p', 'p.id', '=', 'subscriptions.plan_id')
             ->select('subscriptions.*', 't.legal_name as tenant_name', 'p.name as plan_name', 'p.version as plan_version')
             ->when($tenantId !== null, fn ($q) => $q->where('subscriptions.tenant_id', $tenantId))->orderByDesc('subscriptions.id')->paginate(20);
     }
@@ -64,7 +64,7 @@ final class PlatformReadRepository
             'trialSubscriptions' => (clone $effective)->where('s.status', 'trial')->distinct()->count('s.tenant_id'),
             'expiring' => (clone $effective)->where('s.end_at', '<=', $now->copy()->addDays(30))->count(),
             // Use exact DECIMAL arithmetic and group by currency. Not collected revenue.
-            'nominalMonthly' => (clone $active)->join('plans as p', 'p.code', '=', 's.plan_id')->selectRaw('p.currency, SUM(p.monthly_price) as amount')->groupBy('p.currency')->get(),
+            'nominalMonthly' => (clone $active)->join('plans as p', 'p.id', '=', 's.plan_id')->selectRaw('p.currency, SUM(p.monthly_price) as amount')->groupBy('p.currency')->get(),
             'recentTenants' => DB::table('tenants')->select('id', 'slug', 'legal_name', 'status', 'created_at')->orderByDesc('id')->limit(6)->get(),
         ];
     }

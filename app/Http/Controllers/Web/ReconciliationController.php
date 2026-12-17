@@ -148,10 +148,10 @@ final class ReconciliationController
         $details = [];
         foreach ($items as $job) {
             $allocs = $this->repo->allocations($w, $job)->select('id');
-            $vendorLocations = $this->repo->q($w,'stock_locations')->where('vendor_id',$w->vendor_id)->where('bucket','vendor')->select('id');
-            $details[$job->id] = $this->repo->q($w,'custody_balances')->whereIn('dispatch_allocation_id',$allocs)->whereIn('location_id',$vendorLocations)->where('base_quantity','>',0)->count();
+            $vendorLocations = $this->repo->q($w, 'stock_locations')->where('vendor_id', $w->vendor_id)->where('bucket', 'vendor')->select('id');
+            $details[$job->id] = $this->repo->q($w, 'custody_balances')->whereIn('dispatch_allocation_id', $allocs)->whereIn('location_id', $vendorLocations)->where('base_quantity', '>', 0)->count();
         }
 
-        return view('reconciliation.vendor',compact('items','details') + ['workspace' => $w]);
+        return view('reconciliation.vendor', compact('items', 'details') + ['workspace' => $w]);
     }
 }

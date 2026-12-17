@@ -10,6 +10,7 @@ use App\Modules\Tenancy\Application\Services\PlatformAccess;
 use App\Modules\Tenancy\Application\Services\PlatformAdministration;
 use App\Modules\Tenancy\Infrastructure\Repositories\PlatformReadRepository;
 use Illuminate\Http\Request;
+use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
 
 final class PlatformController
 {
@@ -75,7 +76,17 @@ final class PlatformController
 
     public function assignSubscription(PlatformSubscriptionRequest $r, string $id)
     {
-        $this->write->assignSubscription($r, $id, $r->validated());
+        try {
+            $this->write->assignSubscription($r, $id, $r->validated());
+        } catch (HttpExceptionInterface $e) {
+            if ($e->getStatusCode() !== 409) {
+                throw $e;
+            }
+
+            return redirect()->route('platform.tenants.show', $id)
+                ->withInput()
+                ->withErrors(['subscription' => $e->getMessage() ?: 'The subscription conflicts with the current tenant state.']);
+        }
 
         return redirect()->route('platform.tenants.show', $id)->with('status', 'Subscription assignment recorded. No payment collected.');
     }

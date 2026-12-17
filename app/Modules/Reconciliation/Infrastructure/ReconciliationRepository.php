@@ -76,6 +76,6 @@ final class ReconciliationRepository
 
     public function vendorJobs(object $w)
     {
-        return $this->q($w, 'job_orders')->where('vendor_id', $w->vendor_id)->whereIn('id',$this->q($w,'managed_job_workflows')->select('job_id'))->whereIn('status',['approved', 'accepted', 'in_progress', 'partially_received', 'completed', 'closed']);
+        return $this->q($w, 'job_orders')->where('vendor_id', $w->vendor_id)->whereIn('id', $this->q($w, 'managed_job_workflows')->select('job_id'))->whereIn('status', ['approved', 'accepted', 'in_progress', 'partially_received', 'completed', 'closed']);
     }
 }

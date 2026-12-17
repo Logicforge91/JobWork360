@@ -121,15 +121,15 @@ final class PaymentProjection
             $p = $this->q($w, 'vendor_payments')->where('id', $a->payment_id)->first() ?? abort(409);
             abort_unless($this->sameAccount($p, $invoice), 409);
             if ($p->reversal_of_id !== null) {
-                $original = $this->q($w,'vendor_payments')->where('id',$p->reversal_of_id)->first() ?? abort(409);
-                $view = $this->original($w,$original);
-                abort_unless($this->same($view['reversal']?->id,$p->id) && $a->reversal_of_id !== null,409);
+                $original = $this->q($w, 'vendor_payments')->where('id', $p->reversal_of_id)->first() ?? abort(409);
+                $view = $this->original($w, $original);
+                abort_unless($this->same($view['reversal']?->id, $p->id) && $a->reversal_of_id !== null, 409);
 
                 continue;
             }
-            $view = $this->original($w,$p);
+            $view = $this->original($w, $p);
             if (! $view['reversal']) {
-                $total = M::add($total,(string) $a->amount);
+                $total = M::add($total, (string) $a->amount);
             }
         }
 

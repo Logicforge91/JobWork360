@@ -310,17 +310,17 @@ final class BillingController
 
     public function export(Request $r)
     {
-        $w = $this->read($r,'fin-01.listInvoices');
+        $w = $this->read($r, 'fin-01.listInvoices');
         $vendor = $this->vendor($r);
 
-        return response()->streamDownload(function () use ($w,$vendor) {
-            $f = fopen('php://output','w');
-            fputcsv($f,['invoice_id', 'reference', 'date', 'status', 'gross_INR', 'credits_INR', 'paid_INR', 'outstanding_INR'],',','"','');
-            foreach ($this->repo->invoices($w,$vendor)->orderBy('id')->cursor() as $i) {
-                $b = $this->service->balances($w,$i);
-                $ref = preg_match('/^[\s\x00-\x1f]*[=+\-@]/u',$i->invoice_ref) ? "'".$i->invoice_ref : $i->invoice_ref;
-                fputcsv($f,[$i->id, $ref, $i->invoice_date, $i->status, $b['gross'], $b['credited'], $b['paid'], $b['outstanding']],',','"','');
+        return response()->streamDownload(function () use ($w, $vendor) {
+            $f = fopen('php://output', 'w');
+            fputcsv($f, ['invoice_id', 'reference', 'date', 'status', 'gross_INR', 'credits_INR', 'paid_INR', 'outstanding_INR'], ',', '"', '');
+            foreach ($this->repo->invoices($w, $vendor)->orderBy('id')->cursor() as $i) {
+                $b = $this->service->balances($w, $i);
+                $ref = preg_match('/^[\s\x00-\x1f]*[=+\-@]/u', $i->invoice_ref) ? "'".$i->invoice_ref : $i->invoice_ref;
+                fputcsv($f, [$i->id, $ref, $i->invoice_date, $i->status, $b['gross'], $b['credited'], $b['paid'], $b['outstanding']], ',', '"', '');
             }fclose($f);
-        },'vendor-billing-register.csv',['Content-Type' => 'text/csv; charset=UTF-8', 'Cache-Control' => 'no-store']);
+        }, 'vendor-billing-register.csv', ['Content-Type' => 'text/csv; charset=UTF-8', 'Cache-Control' => 'no-store']);
     }
 }

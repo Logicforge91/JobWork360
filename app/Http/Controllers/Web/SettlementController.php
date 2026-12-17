@@ -242,15 +242,15 @@ final class SettlementController
         [$e,$p] = $this->ids($r, $w);
         $this->service->proposeSchedule($r, $w, $e, $p, $r->validate($this->reason() + ['invoice_id' => ['required', S::ID], 'due_on' => 'required|date_format:Y-m-d']));
 
-        return redirect()->route('settlement.schedules',$this->args($r,$w))->with('status','Due-date proposal recorded.');
+        return redirect()->route('settlement.schedules', $this->args($r, $w))->with('status', 'Due-date proposal recorded.');
     }
 
     public function reviewSchedule(Request $r)
     {
         $w = $this->read($r);
-        [$e,$p] = $this->ids($r,$w);
-        $this->service->reviewSchedule($r,$w,$e,$p,$this->id($r,'id'),$r->validate($this->decision()));
+        [$e,$p] = $this->ids($r, $w);
+        $this->service->reviewSchedule($r, $w, $e, $p, $this->id($r, 'id'), $r->validate($this->decision()));
 
-        return redirect()->route('settlement.schedules',$this->args($r,$w))->with('status','Due-date proposal reviewed.');
+        return redirect()->route('settlement.schedules', $this->args($r, $w))->with('status','Due-date proposal reviewed.');
     }
 }

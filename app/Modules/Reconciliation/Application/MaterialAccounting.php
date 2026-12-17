@@ -28,7 +28,7 @@ final class MaterialAccounting
             $n = self::add($n, self::units($v));
         }
 
-return $n;
+        return $n;
     }
 
     public static function signed(int $n): string
