@@ -23,7 +23,7 @@ return new class extends Migration {
    $base($t);$t->unsignedBigInteger('created_by');$t->string('name',120);$t->string('subject',160);$t->text('body');
    $t->unique(['tenant_id','id'],'mnt_tid');$t->unique(['tenant_id','name'],'mnt_name');$fk($t,'mnt',['created_by'=>'tenant_memberships']);
   });
-  Schema::create('managed_notification_rules',function(Blueprint $t)use($base,$fk){
+  if(!Schema::hasTable('managed_notification_rules')) Schema::create('managed_notification_rules',function(Blueprint $t)use($base,$fk){
    $base($t);$t->unsignedBigInteger('rule_id');$t->unsignedBigInteger('site_id');$t->unsignedBigInteger('template_id');$t->unsignedBigInteger('created_by');
    $t->string('audience',24);$t->unsignedSmallInteger('threshold');$t->unsignedInteger('row_version')->default(1);
    $t->unsignedBigInteger('scan_after_id')->default(0);$t->dateTime('next_scan_at',6)->nullable();$t->string('last_error',48)->nullable();
