@@ -23,6 +23,7 @@ return new class extends Migration
             $table->longText('before_json')->nullable();
             $table->longText('after_json')->nullable();
             $table->timestamps();
+            $table->unique(['tenant_id', 'id'], 'notification_deliveries_tenant_id');
             $table->foreign('tenant_id')->references('id')->on('tenants')->restrictOnDelete();
             $table->foreign('actor_user_id')->references('id')->on('users')->restrictOnDelete();
             $table->foreign('membership_id')->references('id')->on('tenant_memberships')->restrictOnDelete();
