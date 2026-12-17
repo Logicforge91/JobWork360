@@ -5,6 +5,12 @@ use App\Http\Controllers\Web\HomeController;
 use App\Http\Controllers\Web\MarketingController;
 use Illuminate\Support\Facades\Route;
 
+Route::get('/language/{locale}', function (string $locale) {
+    abort_unless(in_array($locale, ['en', 'kn', 'hi'], true), 404);
+    session(['locale' => $locale]);
+    return back();
+})->whereIn('locale', ['en', 'kn', 'hi'])->name('language.switch');
+
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/features', [MarketingController::class, 'features'])->name('features');
 Route::get('/features/{slug}', [MarketingController::class, 'feature'])->name('features.show');
@@ -51,6 +57,9 @@ Route::middleware('jw.access')->group(function () {
                 Route::get('/workspace/{tenantSlug}', [WorkspaceController::class, 'show'])->name('workspace.show');
                 Route::get('/account/sessions', [WorkspaceController::class, 'sessions'])->name('sessions.index');
                 Route::post('/account/sessions/{id}/revoke', [WorkspaceController::class, 'revoke'])->whereNumber('id')->name('sessions.revoke')->block();
+                Route::get('/account', [AuthController::class, 'account'])->name('account');
+                Route::post('/account/profile', [AuthController::class, 'updateAccount'])->name('account.profile')->block();
+                Route::post('/account/password', [AuthController::class, 'updatePassword'])->name('account.password')->block();
             });
         });
     });

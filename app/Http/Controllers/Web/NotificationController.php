@@ -64,6 +64,16 @@ final class NotificationController
         return $this->page($r, $w, 'inbox', compact('items', 'before', 'unread', 'email'));
     }
 
+    public function poll(Request $r)
+    {
+        $w = $this->w($r, 'rpt-02.listMyNotifications');
+        $q = $this->repo->q($w->tenant_id, 'managed_notification_messages as m')
+            ->join('notification_deliveries as d', fn ($j) => $j->on('d.tenant_id', '=', 'm.tenant_id')->on('d.id', '=', 'm.delivery_id'))
+            ->where('d.recipient_id', $w->membership_id)->where('d.channel', 'in_app')->where('d.status', 'delivered')->whereNull('m.read_at');
+        if ($this->vendor($r)) $q->where('m.vendor_membership_id', $w->vendor_membership_id); else $q->whereNull('m.vendor_membership_id');
+        return response()->json(['unread' => $q->count()], 200, ['Cache-Control' => 'no-store, private']);
+    }
+
     public function read(Request $r)
     {
         $w = $this->w($r, 'rpt-02.listMyNotifications');

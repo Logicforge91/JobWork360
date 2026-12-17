@@ -181,6 +181,9 @@ select {
 .topbar .user-menu[open] summary { border-color: #d6e3ed; }
 .topbar .user-menu summary::after { content: none; }
 .topbar .user-menu-panel { min-width: 210px; margin-top: 2px; }
+.topbar { position: relative; }
+.command-trigger { position: absolute; left: 50%; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 12px; min-height: 38px; padding: 0 12px; border: 1px solid #dbe5ee; border-radius: 10px; background: #f8fafc; color: #60788c; cursor: pointer; font-size: 12px; }
+.command-trigger kbd { padding: 2px 6px; border: 1px solid #cbd8e3; border-radius: 5px; background: #fff; color: #52687b; font: 11px/1.2 ui-monospace, SFMono-Regular, Consolas, monospace; }
 .topbar .user-menu-panel::before { content: 'ACCOUNT'; display: block; padding: 5px 10px 8px; color: #7890a3; font-size: 10px; font-weight: 800; letter-spacing: .12em; }
 @media (max-width: 700px) {
     .topbar { min-height: 68px; padding-inline: 14px; }
@@ -726,6 +729,16 @@ summary {
     }
 }
 
+.sidebar-collapse { position: absolute; top: 78px; right: -13px; z-index: 5; width: 26px; height: 26px; border: 1px solid #5e8eae; border-radius: 50%; background: #f5f9fc; color: #153b58; cursor: pointer; font-size: 20px; line-height: 20px; box-shadow: 0 4px 12px rgb(16 42 67 / 18%); }
+.sidebar-collapse:hover { background: #dff2ff; }
+.sidebar-collapsed { grid-template-columns: 82px minmax(0, 1fr) !important; }
+.sidebar-collapsed .sidebar { padding-inline: 10px; }
+.sidebar-collapsed .brand { justify-content: center; padding-inline: 0; }
+.sidebar-collapsed .sidebar nav a { justify-content: center; padding-inline: 8px; font-size: 0; }
+.sidebar-collapsed .sidebar nav a::before { content: attr(data-short); font-size: 15px; font-weight: 800; }
+.sidebar-collapsed .brand > span:last-child, .sidebar-collapsed .nav-label, .sidebar-collapsed .sidebar-foot { display: none; }
+@media (max-width: 800px) { .sidebar-collapse { display: none; } .sidebar-collapsed { grid-template-columns: 1fr !important; } }
+
 /* Platform control plane refresh */
 .platform-body {
     background: #f6f8fb;
@@ -847,6 +860,28 @@ summary {
     .platform-body .page-intro { margin-bottom: 24px; }
 }
 
+html[data-theme="dark"] body { background: #0f1d2b; color: #e7eef5; }
+html[data-theme="dark"] .topbar { background: rgb(15 29 43 / 94%); border-color: #33485d; color: #e7eef5; }
+html[data-theme="dark"] .main, html[data-theme="dark"] .workspace { background: #0f1d2b; }
+html[data-theme="dark"] .panel, html[data-theme="dark"] .metric, html[data-theme="dark"] .jw-card { background: #182a3c; border-color: #33485d; color: #e7eef5; }
+html[data-theme="dark"] h1, html[data-theme="dark"] h2, html[data-theme="dark"] h3, html[data-theme="dark"] strong { color: #f4f8fb; }
+html[data-theme="dark"] .muted, html[data-theme="dark"] .crumb, html[data-theme="dark"] .jw-card__label { color: #a9bfd0; }
+html[data-theme="dark"] input, html[data-theme="dark"] select, html[data-theme="dark"] textarea { background: #182a3c; border-color: #456078; color: #e7eef5; }
+html[data-theme="dark"] th { background: #20364a; color: #c1d4e1; }
+html[data-theme="dark"] td { border-color: #33485d; }
+html[data-theme="dark"] .button.subtle, html[data-theme="dark"] .theme-toggle, html[data-theme="dark"] .nav-toggle { background: #182a3c; border-color: #456078; color: #e7eef5; }
+
+@media (max-width: 800px) {
+    .vendor-hero, .mfg-hero { padding: 20px; border-radius: 16px; }
+    .vendor-hero h2, .mfg-hero h2 { font-size: clamp(24px, 8vw, 34px); line-height: 1.08; }
+    .vendor-hero .button, .mfg-hero .button { width: 100%; justify-content: center; margin: 4px 0; }
+    .metric-grid, .mfg-metrics { gap: 10px; }
+    .metric { min-height: 112px; padding: 16px; }
+    .job-fields, .form-grid { grid-template-columns: 1fr !important; }
+    .table-wrap { margin-inline: -4px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .table-wrap table { min-width: 620px; }
+}
+
 /* Final shell contract for layouts that load platform.css without app.css. */
 @media (min-width: 801px) {
     .shell { display: grid !important; grid-template-columns: 272px minmax(0, 1fr) !important; min-height: 100vh; }
@@ -854,3 +889,17 @@ summary {
     .workspace { min-width: 0; width: 100%; }
     .main { width: 100%; min-width: 0; }
 }
+
+/* Shared bento widgets for layouts that only load platform.css. */
+.jw-bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; }
+.jw-bento > * { min-width: 0; }
+.jw-span-3 { grid-column: span 3; }
+.jw-span-4 { grid-column: span 4; }
+.jw-span-6 { grid-column: span 6; }
+.jw-span-8 { grid-column: span 8; }
+.jw-span-12 { grid-column: span 12; }
+.jw-card { background: #fff; border: 1px solid #dbe5ee; border-radius: 16px; padding: 24px; box-shadow: 0 10px 28px rgb(20 43 64 / 7%); }
+.jw-card__label { color: #60788c; font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.jw-card__value { display: block; margin-top: 8px; color: #142b40; font-size: 36px; font-weight: 800; letter-spacing: -.04em; }
+@media (max-width: 900px) { .jw-span-3, .jw-span-4, .jw-span-6, .jw-span-8 { grid-column: span 6; } }
+@media (max-width: 600px) { .jw-bento { grid-template-columns: 1fr; } .jw-span-3, .jw-span-4, .jw-span-6, .jw-span-8, .jw-span-12 { grid-column: span 1; } }

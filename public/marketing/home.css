@@ -680,6 +680,107 @@ h1 span {
     }
 }
 
+/* Home benefits: outcome-led cards with the same visual language as product features. */
+.benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+.benefit-card {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 22px;
+    background: #fff;
+    transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.benefit-card:hover {
+    transform: translateY(-3px);
+    border-color: #9eb6cc;
+    box-shadow: 0 10px 28px #17324d12;
+}
+.benefit-card h3 {
+    font-size: 19px;
+    margin: 15px 0 8px;
+}
+.benefit-card p {
+    font-size: 14px;
+    line-height: 1.7;
+}
+.industry-hero p { max-width: 760px; }
+.industry-cards .feature-card { min-height: 250px; }
+.industry-proof { display: grid; gap: 12px; align-self: center; }
+.industry-proof > div { display: flex; align-items: center; gap: 16px; padding: 18px; border: 1px solid var(--line); border-radius: 12px; background: #fff; color: var(--navy); font-weight: 700; }
+.industry-proof strong { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 9px; background: #eaf2fb; color: var(--blue); font-size: 13px; }
+.industry-detail { align-items: stretch; }
+.industry-outcome { background: linear-gradient(145deg, #f2f8fc, #fff); }
+.industry-detail-grid .feature-card { min-height: 190px; }
+.pricing-hero p { max-width: 720px; }
+.pricing-toggle { display: inline-flex; gap: 4px; margin-top: 24px; padding: 4px; border: 1px solid var(--line); border-radius: 999px; background: #fff; }
+.pricing-toggle button { border: 0; border-radius: 999px; padding: 9px 14px; background: transparent; color: var(--muted); font: inherit; font-size: 13px; font-weight: 750; cursor: pointer; }
+.pricing-toggle button.is-active { background: var(--navy); color: #fff; }
+.pricing-toggle button span { margin-left: 4px; color: var(--green); font-size: 10px; }
+.pricing-toggle button.is-active span { color: #bde8d1; }
+.pricing-grid { align-items: stretch; }
+.plan-card { position: relative; }
+.plan-card.is-recommended { border-color: #8ab5d3; box-shadow: 0 12px 30px #175aa81a; }
+.plan-badge { position: absolute; top: -12px; right: 18px; padding: 5px 10px; border-radius: 999px; background: var(--blue); color: #fff; font-size: 11px; font-weight: 800; }
+.pricing-comparison { margin-top: 76px; }
+.pricing-comparison .table-wrap { background: #fff; }
+.pricing-comparison table { width: 100%; border-collapse: collapse; text-align: left; }
+.pricing-comparison th, .pricing-comparison td { padding: 15px 16px; border-bottom: 1px solid var(--line); }
+.pricing-comparison th { color: var(--navy); font-size: 13px; background: #f5f8fb; }
+.pricing-comparison td { color: var(--muted); font-size: 13px; }
+.pricing-comparison td:not(:first-child), .pricing-comparison th:not(:first-child) { text-align: center; }
+.comparison-check { color: var(--green); font-size: 18px; font-weight: 800; }
+.comparison-dash { color: #a7b8c8; }
+/* Final responsive alignment layer. */
+@media (max-width: 800px) {
+    .container { width: min(100% - 32px, 680px); }
+    .header-inner { min-height: 68px; padding-block: 12px; }
+    .header-actions { margin-left: auto; }
+    .header-actions .text-link { display: none; }
+    .hero, .page-hero { padding-block: 48px; }
+    .hero-grid, .industry-grid, .detail-grid, .two-col, .faq-grid { grid-template-columns: 1fr; }
+    .hero-visual { width: 100%; }
+    .actions { align-items: stretch; }
+    .actions .button { flex: 1 1 190px; }
+    .feature-grid, .benefits-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .workflow-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+    .container { width: calc(100% - 28px); }
+    .site-nav { gap: 12px; }
+    .site-nav a { font-size: 13px; }
+    h1 { font-size: clamp(38px, 12vw, 54px); }
+    .actions, .actions .button { width: 100%; }
+    .actions .button { flex-basis: 100%; }
+    .metric-grid, .feature-grid, .benefits-grid, .workflow-grid, .footer-grid { grid-template-columns: 1fr; }
+    .preview-title { align-items: flex-start; flex-direction: column; }
+    .status-pill { align-self: flex-start; }
+    .final-card { padding: 24px; }
+    .final-card .button { width: 100%; }
+    .pricing-toggle { width: 100%; justify-content: space-between; }
+    .pricing-toggle button { flex: 1; }
+    .pricing-comparison table { min-width: 560px; }
+}
+.enquiry-hero p { max-width: 720px; }
+.enquiry-layout { align-items: start; }
+.enquiry-layout > aside { padding: 18px 0; }
+.enquiry-layout > aside h2 { max-width: 520px; margin: 12px 0; font-size: clamp(30px, 4vw, 44px); }
+.enquiry-layout > aside > p { max-width: 500px; line-height: 1.7; }
+.enquiry-card { box-shadow: 0 16px 40px #17324d12; }
+.form-kicker { color: var(--blue); font-size: 11px; font-weight: 800; letter-spacing: .12em; }
+.form-intro { margin-top: -4px; font-size: 13px; }
+.enquiry-steps { display: grid; gap: 10px; margin: 28px 0; max-width: 420px; }
+.enquiry-steps > div { display: flex; align-items: center; gap: 12px; color: var(--navy); font-size: 14px; font-weight: 700; }
+.enquiry-steps strong { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; background: #eaf2fb; color: var(--blue); font-size: 11px; }
+.enquiry-card .button { width: 100%; }
+@media (max-width: 700px) { .industry-cards .feature-card { min-height: 0; } }
+@media (max-width: 800px) {
+    .benefits-grid { grid-template-columns: 1fr; }
+}
+
 /* Public website extension */
 .header-inner {
     gap: 14px;

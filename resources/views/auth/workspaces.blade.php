@@ -2,7 +2,8 @@
 @section ('title','Your workspaces')
 @section ('heading','Select a workspace')
 @section ('content')
-    <p class="auth-subtitle">Hello, {{ auth()->user()->name }}. Only active, authorised workspaces appear here.</p>
+    <p class="auth-subtitle">Hello, {{ auth()->user()->name }}. Choose the workspace you are authorised to open.</p>
+    <div class="security-callout"><strong>Access is protected</strong><span>Email verification, MFA and workspace permissions are checked before entry.</span></div>
     <div class="workspace-list">
         @if ($platformAccess ?? false)
             <a class="workspace-tile" href="{{ route('platform.dashboard') }}"

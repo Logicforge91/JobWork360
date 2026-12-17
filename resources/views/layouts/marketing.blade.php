@@ -21,5 +21,6 @@
     @include ('partials.marketing-header')
     <main id="main">@yield ('content')</main>
     @include ('partials.marketing-footer')
+    @stack('scripts')
 </body>
 </html>

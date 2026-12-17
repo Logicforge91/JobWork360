@@ -9,6 +9,7 @@ Route::prefix('workspace/{tenantSlug}/manufacturer')->name('manufacturer.')->mid
     Route::get('/warehouses', [C::class, 'warehouses'])->name('warehouses');
     Route::get('/settings', [C::class, 'settings'])->name('settings');
     Route::get('/notifications', [C::class, 'notifications'])->middleware('jw.manufacturer:notifications')->name('notifications');
+    Route::get('/approvals', [C::class, 'approvals'])->name('approvals');
     Route::middleware('jw.manufacturer:owner')->group(function () {
         Route::get('/company', [C::class, 'company'])->name('company');
         Route::get('/{kind}/create', [C::class, 'create'])->whereIn('kind', ['entities', 'sites', 'warehouses'])->name('create');

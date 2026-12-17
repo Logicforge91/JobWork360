@@ -13,10 +13,10 @@
             >Incoming material</a
         >
     </section>
-    <div class="metric-grid">
+    <div class="jw-bento" aria-label="Vendor metrics">
         @foreach ($metrics as $name=>$value)
-            <article class="metric">
-                <span>{{ $name }}</span><strong>{{ $value }}</strong
+            <article class="metric jw-card jw-span-3">
+                <span class="jw-card__label">{{ $name }}</span><strong class="jw-card__value">{{ $value }}</strong
                 ><small>Authorised vendor records</small>
             </article>
         @endforeach

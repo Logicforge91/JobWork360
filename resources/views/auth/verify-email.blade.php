@@ -2,7 +2,8 @@
 @section ('title','Verify email')
 @section ('heading','Verify your email')
 @section ('content')
-    <p class="auth-subtitle">Check the inbox for <strong>{{ auth()->user()->email }}</strong>. Open the verification link and confirm while signed in. The link expires in one hour.</p>
+    <div class="security-callout"><strong>Step 1 · Confirm your work email</strong><span>The verification link expires in one hour.</span></div>
+    <p class="auth-subtitle">Check the inbox for <strong>{{ auth()->user()->email }}</strong>. Open the verification link and confirm while signed in.</p>
     <form
         method="POST"
         action="{{ route('verification.send') }}"

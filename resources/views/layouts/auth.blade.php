@@ -12,11 +12,11 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/favicon.svg" />
     <link rel="stylesheet" href="/marketing/home.css" />
-    <link rel="stylesheet" href="/marketing/auth.css" />
     <link rel="stylesheet" href="/marketing/app.css" />
+    <link rel="stylesheet" href="/marketing/auth.css?v=20261218-modern-2" />
     <script src="/marketing/app.js" defer></script>
 </head>
-<body class="auth-body">
+<body class="auth-body auth-v2">
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="auth-header">
         <a class="brand" href="{{ route('home') }}"
@@ -46,6 +46,14 @@
         <section class="auth-main" aria-label="Account access">
             <div class="auth-panel">
                 <div class="auth-eyebrow">JOBWORK360 / ACCOUNT</div>
+                @if (request()->routeIs('login') || request()->routeIs('register'))
+                    <div class="auth-tabs" role="tablist" aria-label="Account access">
+                        <a href="{{ route('login') }}" class="{{ request()->routeIs('login') ? 'is-active' : '' }}" role="tab" aria-selected="{{ request()->routeIs('login') ? 'true' : 'false' }}">Login</a>
+                        @if (config('access.registration'))
+                            <a href="{{ route('register') }}" class="{{ request()->routeIs('register') ? 'is-active' : '' }}" role="tab" aria-selected="{{ request()->routeIs('register') ? 'true' : 'false' }}">Register</a>
+                        @endif
+                    </div>
+                @endif
                 <h2>@yield ('heading')</h2>
                 @if (session('status'))
                     <div class="auth-status" role="status">

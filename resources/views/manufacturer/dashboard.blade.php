@@ -32,11 +32,11 @@
                 @endforeach</select></label
         ><button class="button primary" type="submit">Apply filter</button>
     </form>
-    <div class="metric-grid mfg-metrics">
+    <div class="jw-bento mfg-metrics" aria-label="Manufacturing metrics">
         @foreach ($metrics as $label=>$value)
-            <div class="metric">
-                <span>{{ $label }}</span
-                ><strong>{{ number_format($value) }}</strong
+            <div class="metric jw-card jw-span-3">
+                <span class="jw-card__label">{{ $label }}</span
+                ><strong class="jw-card__value">{{ number_format($value) }}</strong
                 ><small>Current site scope</small>
             </div>
         @endforeach

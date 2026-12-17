@@ -2,6 +2,7 @@
 @section ('title','Multi-factor authentication')
 @section ('heading', $secret ? 'Set up two-step verification' : 'Verify your identity')
 @section ('content')
+    <div class="security-callout"><strong>{{ $secret ? 'Step 1 of 2 · Set up your authenticator' : 'Two-step verification' }}</strong><span>Your code protects every workspace and sensitive action.</span></div>
     @if ($secret)
         <p class="auth-subtitle">In your authenticator app, add a time-based account named JobWork360. Enter this setup key manually. Use SHA-1, six digits and a 30-second interval. Keep the key private.</p>
         <div class="auth-secret">

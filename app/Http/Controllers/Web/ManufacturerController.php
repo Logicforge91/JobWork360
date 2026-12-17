@@ -6,6 +6,8 @@ use App\Modules\Tenancy\Application\Services\ManufacturerWorkspace;
 use App\Modules\Tenancy\Application\Services\TeamCatalogue;
 use App\Modules\Tenancy\Infrastructure\Models\OrganisationRecord;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 
 final class ManufacturerController
 {
@@ -62,6 +64,19 @@ final class ManufacturerController
     public function notifications(Request $r)
     {
         return $this->page($r, 'notifications', ['items' => $this->service->notifications($this->w($r))]);
+    }
+
+    public function approvals(Request $r)
+    {
+        $w = $this->w($r);
+        $items = collect();
+        if (Schema::hasTable('job_orders')) {
+            $items = $items->merge(DB::table('job_orders')->where('tenant_id', $w->tenant_id)->where('status', 'submitted')->orderByDesc('updated_at')->limit(50)->get()->map(fn ($row) => (object) ['type' => 'Job order', 'reference' => 'JW-'.$row->id, 'status' => $row->status, 'created_at' => $row->updated_at, 'url' => route('jobs.show', [$w->slug, $row->id])]));
+        }
+        if (Schema::hasTable('managed_compliance_documents') && Schema::hasTable('managed_compliance_versions')) {
+            $items = $items->merge(DB::table('managed_compliance_versions as v')->join('managed_compliance_documents as d', 'd.id', '=', 'v.document_id')->where('v.tenant_id', $w->tenant_id)->where('v.status', 'pending')->orderByDesc('v.created_at')->limit(50)->get(['v.id','v.version','v.created_at','d.title'])->map(fn ($row) => (object) ['type' => 'Compliance document', 'reference' => $row->title.' v'.$row->version, 'status' => 'pending review', 'created_at' => $row->created_at, 'url' => route('compliance.show', [$w->slug, $row->id])]));
+        }
+        return $this->page($r, 'approvals', ['items' => $items->sortByDesc('created_at')->values()]);
     }
 
     public function settings(Request $r)

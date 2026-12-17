@@ -147,6 +147,20 @@
             </ol>
         </div>
     </section>
+    <section id="benefits" class="section">
+        <div class="container industry-grid">
+            <div class="section-heading">
+                <div class="eyebrow">03 / Business benefits</div>
+                <h2>Less chasing. More control.</h2>
+                <p>Give your operations team a calmer way to manage the work that happens outside the four walls of the plant.</p>
+            </div>
+            <div class="benefits-grid">
+                <article class="benefit-card"><span class="feature-icon">01</span><h3>See the whole picture</h3><p>Keep every job, vendor, quantity and exception visible from one shared workspace.</p></article>
+                <article class="benefit-card"><span class="feature-icon">02</span><h3>Act before delays grow</h3><p>Surface pending inspections, shortages and overdue actions while there is still time to respond.</p></article>
+                <article class="benefit-card"><span class="feature-icon">03</span><h3>Close with confidence</h3><p>Finish each job with traceable documents, reconciled quantities and evidence ready for review.</p></article>
+            </div>
+        </div>
+    </section>
     <section id="industries" class="section industry-grid container">
         <div class="section-heading">
             <div class="eyebrow">03 / Who it is for</div>

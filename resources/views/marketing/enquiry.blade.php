@@ -1,30 +1,36 @@
 @extends ('layouts.marketing')
 @section ('title', ($kind === 'demo' ? 'Request demo' : 'Contact').' | JobWork360')
 @section ('content')
-    <section class="page-hero">
+    <section class="page-hero enquiry-hero">
         <div class="container">
-            <div class="eyebrow">Pilot discovery</div>
+            <div class="eyebrow"><span class="status-dot"></span> Pilot discovery</div>
             <h1>
                 {{ $kind === 'demo' ? 'Request a demo.' : 'Start a conversation.' }}
             </h1>
-            <p>Explore how job-work coordination could fit your manufacturing workflow. This preview does not send messages or book demos.</p>
+            <p>Tell us how work moves through your plant and partner network. We’ll use your notes to shape the right conversation.</p>
         </div>
     </section>
-    <section class="section detail-grid container">
+    <section class="section detail-grid container enquiry-layout">
         <aside>
-            <h2>What to discuss</h2>
+            <div class="eyebrow">{{ $kind === 'demo' ? 'What the session covers' : 'Start with context' }}</div>
+            <h2>{{ $kind === 'demo' ? 'A focused conversation about your operation.' : 'The more context, the better.' }}</h2>
+            <p>Share a few details and we can keep the discussion grounded in your actual job-work flow.</p>
             <ul class="check-list">
                 <li>Current job-work and vendor processes</li>
                 <li>Material tracking and quality challenges</li>
                 <li>Pilot workflow and proposed requirements</li>
             </ul>
                 <p class="notice">Enquiry collection is not enabled for this deployment.</p>
+            <div class="enquiry-steps"><div><strong>01</strong><span>Send your context</span></div><div><strong>02</strong><span>Review the workflow</span></div><div><strong>03</strong><span>Decide on next steps</span></div></div>
+            <p class="fine-print">Your information is used for this development preview only.</p>
             <a class="text-link" href="{{ route('privacy') }}"
                 >Read development privacy notice →</a
             >
         </aside>
         <div class="feature-card enquiry-card">
-            <h2>{{ $kind === 'demo' ? 'Demo enquiry' : 'Contact enquiry' }}</h2>
+            <div class="form-kicker">{{ $kind === 'demo' ? 'DEMO REQUEST' : 'GENERAL ENQUIRY' }}</div>
+            <h2>{{ $kind === 'demo' ? 'Book a discovery session' : 'Send an enquiry' }}</h2>
+            <p class="form-intro">Fields marked with * are required.</p>
             @if (session('enquiry_saved'))
                 <p role="status" class="notice">{{ session('enquiry_saved') }}</p>
             @endif
@@ -115,7 +121,7 @@
                     type="submit"
                     @disabled (!$enabled)
                 >
-                        Submit enquiry
+                        {{ $kind === 'demo' ? 'Request demo' : 'Send enquiry' }} <span aria-hidden="true">&rarr;</span>
                 </button>
             </form>
         </div>

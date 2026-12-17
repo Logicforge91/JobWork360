@@ -255,6 +255,33 @@ final class AuthController
         return $codes ? view('auth.recovery', ['codes' => $codes]) : redirect()->route('workspaces');
     }
 
+    public function account(Request $r)
+    {
+        return view('auth.account');
+    }
+
+    public function updateAccount(Request $r)
+    {
+        $input = $r->validate(['name' => 'required|string|max:160']);
+        $r->user()->forceFill(['name' => trim($input['name'])])->save();
+
+        return back()->with('status', 'Profile updated.');
+    }
+
+    public function updatePassword(Request $r)
+    {
+        $input = $r->validate([
+            'current_password' => 'required|string|max:72',
+            'password' => $this->passwordRules(),
+            'password_confirmation' => 'required|string',
+        ]);
+        abort_unless(Hash::check($input['current_password'], (string) $r->user()->password_hash), 422, 'Current password is incorrect.');
+        $r->user()->forceFill(['password_hash' => Hash::make($input['password']), 'auth_version' => ((int) $r->user()->auth_version) + 1])->save();
+        $this->sessions->end($r);
+
+        return redirect()->route('login')->with('status', 'Password changed. Sign in again and complete MFA.');
+    }
+
     public function logout(Request $r)
     {
         $this->sessions->end($r);
