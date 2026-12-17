@@ -28,7 +28,7 @@ final class JobController
 
     private function lineRules(): array
     {
-        return ['item_id' => ['required', S::ID], 'quantity' => ['required', 'regex:'.Q::PATTERN], 'billing_basis' => 'required|in:'.implode(',', array_keys(config('reference.jobs.billing_basis')))];
+        return ['item_id' => ['required', S::ID], 'quantity' => ['required', 'regex:'.Q::PATTERN], 'billing_basis' => 'required|in:accepted,processed,dispatched'];
     }
 
     private function version(): array
@@ -39,7 +39,7 @@ final class JobController
     public function index(Request $r)
     {
         $w = $this->service->authorize($r, 'job-01.listJobs');
-        $i = $r->validate(['status' => 'nullable|in:'.implode(',', array_keys(config('reference.jobs.statuses'))), 'site_id' => ['nullable', S::ID], 'q' => ['nullable', S::ID]]);
+        $i = $r->validate(['status' => 'nullable|in:draft,submitted,approved,rejected,accepted,in_progress,partially_received,completed,closed,cancelled', 'site_id' => ['nullable', S::ID], 'q' => ['nullable', S::ID]]);
         $q = $this->repo->orders($w);
         foreach (['status', 'site_id', 'q'] as $k) {
             if (! empty($i[$k])) {
@@ -47,11 +47,11 @@ final class JobController
             }
         }$items = $q->orderByDesc('id')->paginate(25)->withQueryString();
         $counts = [];
-        foreach (array_keys(config('reference.jobs.statuses')) as $state) {
+        foreach (['draft', 'submitted', 'approved', 'accepted', 'in_progress', 'closed'] as $state) {
             $counts[$state] = $this->repo->orders($w)->where('status', $state)->count();
         }
 
-        return $this->page($r, 'index', ['items' => $items, 'counts' => $counts, 'choices' => $this->repo->choices($w)]);
+return $this->page($r, 'index', ['items' => $items, 'counts' => $counts, 'choices' => $this->repo->choices($w)]);
     }
 
     public function create(Request $r)
@@ -114,7 +114,7 @@ final class JobController
             $rules += array_diff_key($this->lineRules(), ['item_id' => true]);
         }
 
-        return $this->done($w, $this->service->line($r, $w, $id, $r->validate($rules)), 'Draft lines updated.');
+return $this->done($w, $this->service->line($r, $w, $id, $r->validate($rules)), 'Draft lines updated.');
     }
 
     public function transition(Request $r, string $tenantSlug, string $id, string $action)
@@ -156,16 +156,16 @@ final class JobController
         $i = $r->validate(['revision_id' => ['required', S::ID], 'decision' => 'required|in:accept,reject,propose_date', 'reason' => 'required_unless:decision,accept|nullable|string|max:500', 'proposed_due_date' => 'required_if:decision,propose_date|exclude_unless:decision,propose_date|date_format:Y-m-d|after_or_equal:today|before_or_equal:9999-12-31']);
         $this->service->decision($r, $w, $id, $i);
 
-        return back()->with('status', 'Decision sent for manufacturer review.');
+        return back()->with('status','Decision sent for manufacturer review.');
     }
 
-    public function vendorProgress(Request $r, string $tenantSlug, string $vendorId, string $id)
+    public function vendorProgress(Request $r,string $tenantSlug,string $vendorId,string $id)
     {
-        abort_unless(S::enabled(), 404);
+        abort_unless(S::enabled(),404);
         $w = $r->attributes->get('vendorWorkspace');
         $i = $r->validate(['revision_id' => ['required', S::ID], 'stage' => 'required|in:started,processing,ready_for_return,delayed', 'estimated_completion' => 'nullable|date_format:Y-m-d|after_or_equal:today|before_or_equal:9999-12-31', 'note' => 'required|string|max:500']);
-        $this->service->progress($r, $w, $id, $i);
+        $this->service->progress($r,$w,$id,$i);
 
-        return back()->with('status', 'Progress recorded; stock is unchanged.');
+        return back()->with('status','Progress recorded; stock is unchanged.');
     }
 }

@@ -14,6 +14,9 @@
 @if($owner||$grants->contains('tenant.'.$permission))<a href="{{ route('receipts.'.$route,$workspace->slug) }}" @if(request()->routeIs('receipts.'.$route)) aria-current="page" @endif>{{ $label }}</a>@endif
 @endforeach
 @endif
+@if(\App\Modules\Reconciliation\Application\ReconciliationService::enabled()&&($owner||$grants->contains('tenant.rec-03.getJobReconciliation')))
+<a href="{{ route('reconciliation.index',$workspace->slug) }}" @if(request()->routeIs('reconciliation.*')) aria-current="page" @endif>Material reconciliation</a>
+@endif
 @if(config('inventory.enabled'))
 <p class="nav-label">INVENTORY</p>
 @foreach(['index'=>['mas-02.listItems','Material master'],'units'=>['mas-02.listUnits','Units of measure'],'batches'=>['mas-02.listBatchs','Batches'],'conversions'=>['mas-02.listItemUnits','Conversions'],'locations'=>['mas-02.listStockLocations','Stock locations'],'balances'=>['mas-02.listStockBalances','Inventory balances'],'ledger'=>['rcv-04.listStockMovements','Stock ledger'],'low'=>['mas-02.listStockBalances','Low stock'],'postForm'=>['mas-02.postOpeningStock','Post stock']] as $route=>[$permission,$label])
