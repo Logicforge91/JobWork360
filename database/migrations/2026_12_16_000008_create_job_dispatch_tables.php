@@ -39,9 +39,11 @@ return new class extends Migration
             $table->id();
             $table->unsignedBigInteger('tenant_id');
             $table->unsignedBigInteger('job_id');
+            $table->unsignedBigInteger('item_id')->nullable();
             $table->timestamps();
             $table->foreign('tenant_id')->references('id')->on('tenants')->restrictOnDelete();
             $table->foreign('job_id')->references('id')->on('job_orders')->restrictOnDelete();
+            $table->foreign('item_id')->references('id')->on('items')->restrictOnDelete();
         });
 
         Schema::create('job_revision_lines', function (Blueprint $table) {
@@ -49,6 +51,7 @@ return new class extends Migration
             $table->unsignedBigInteger('tenant_id');
             $table->unsignedBigInteger('job_line_id');
             $table->unsignedBigInteger('revision_id');
+            $table->unsignedBigInteger('output_item_id')->nullable();
             $table->unsignedBigInteger('uom_id');
             $table->string('description_snapshot', 500);
             $table->decimal('quantity', 20, 6);
@@ -56,6 +59,7 @@ return new class extends Migration
             $table->foreign('tenant_id')->references('id')->on('tenants')->restrictOnDelete();
             $table->foreign('job_line_id')->references('id')->on('job_lines')->restrictOnDelete();
             $table->foreign('revision_id')->references('id')->on('job_revisions')->restrictOnDelete();
+            $table->foreign('output_item_id')->references('id')->on('items')->restrictOnDelete();
             $table->foreign('uom_id')->references('id')->on('uoms')->restrictOnDelete();
         });
 
