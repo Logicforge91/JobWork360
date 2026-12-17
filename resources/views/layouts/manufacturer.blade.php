@@ -9,6 +9,11 @@
 @if(\App\Modules\Dispatch\Application\DispatchService::enabled()&&($owner||$grants->contains('tenant.dsp-01.listDispatchs')))
 <a href="{{ route('dispatch.index',$workspace->slug) }}" @if(request()->routeIs('dispatch.*')) aria-current="page" @endif>Material dispatch</a>
 @endif
+@if(\App\Modules\Receipts\Application\ReceiptService::enabled())
+@foreach(['index'=>['rcv-01.listReceipts','Material receipts & QC'],'requests'=>['job-04.listReturnRequests','Return requests'],'templates'=>['qc-01.listQcTemplates','QC templates'],'hold'=>['rcv-03.listInspectionHold','QC hold balances']] as $route=>[$permission,$label])
+@if($owner||$grants->contains('tenant.'.$permission))<a href="{{ route('receipts.'.$route,$workspace->slug) }}" @if(request()->routeIs('receipts.'.$route)) aria-current="page" @endif>{{ $label }}</a>@endif
+@endforeach
+@endif
 @if(config('inventory.enabled'))
 <p class="nav-label">INVENTORY</p>
 @foreach(['index'=>['mas-02.listItems','Material master'],'units'=>['mas-02.listUnits','Units of measure'],'batches'=>['mas-02.listBatchs','Batches'],'conversions'=>['mas-02.listItemUnits','Conversions'],'locations'=>['mas-02.listStockLocations','Stock locations'],'balances'=>['mas-02.listStockBalances','Inventory balances'],'ledger'=>['rcv-04.listStockMovements','Stock ledger'],'low'=>['mas-02.listStockBalances','Low stock'],'postForm'=>['mas-02.postOpeningStock','Post stock']] as $route=>[$permission,$label])

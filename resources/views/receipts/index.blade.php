@@ -1,0 +1,10 @@
+@extends('layouts.manufacturer')
+@section('title','Material receipts & quality')
+@section('description','Receive confirmed subcontractor returns, inspect material and post controlled quality decisions.')
+@section('content')
+@php($can=fn($p)=>\App\Modules\Jobs\Application\JobService::can($grants,$p))
+<nav class="vm-nav">@if($can('job-04.listReturnRequests'))<a href="{{ route('receipts.requests',$workspace->slug) }}">Return requests</a>@endif @if($can('qc-01.listQcTemplates'))<a href="{{ route('receipts.templates',$workspace->slug) }}">QC templates & defects</a>@endif @if($can('rcv-03.listInspectionHold'))<a href="{{ route('receipts.hold',$workspace->slug) }}">Hold balances</a>@endif</nav>
+<div class="job-kpis">@foreach($counts as $label=>$count)<article class="panel"><span>{{ ucfirst($label) }}</span><h2>{{ $count }}</h2></article>@endforeach</div>
+<section class="panel"><form method="get" class="job-form"><label>Status<select name="status"><option value="">All</option>@foreach(array_keys($counts) as $s)<option @selected(request('status')===$s)>{{ $s }}</option>@endforeach</select></label><label>Job ID<input name="job_id" value="{{ request('job_id') }}"></label><button class="button primary">Filter</button></form>
+<div class="table-wrap"><table><thead><tr><th>Receipt</th><th>Job</th><th>Warehouse</th><th>Status</th><th>Received on</th></tr></thead><tbody>@forelse($items as $row)<tr><td>@if($can('rcv-01.getReceipt'))<a href="{{ route('receipts.show',[$workspace->slug,$row->id]) }}">RCV-{{ $row->id }}</a>@else RCV-{{ $row->id }} @endif</td><td>{{ $row->job_id }}</td><td>{{ $row->warehouse_id }}</td><td>{{ $row->status }}</td><td>{{ $row->received_on??'—' }}</td></tr>@empty<tr><td colspan="5">No receipts in this scope.</td></tr>@endforelse</tbody></table></div>{{ $items->links() }}</section>
+@endsection

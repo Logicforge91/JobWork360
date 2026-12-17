@@ -1,0 +1,3 @@
+<label>Base quantity<input name="quantity" inputmode="decimal" required value="{{ old('quantity',$line->base_quantity??'') }}"></label>
+<label>Condition<select name="condition_code" required>@foreach(['finished','semi_finished','unprocessed','damaged'] as $condition)<option value="{{ $condition }}" @selected(old('condition_code',$line->condition_code??'')===$condition)>{{ str_replace('_',' ',$condition) }}</option>@endforeach</select></label>
+<label>External reference<input name="external_ref" maxlength="120" value="{{ old('external_ref',$receipt->external_ref??'') }}"></label>
