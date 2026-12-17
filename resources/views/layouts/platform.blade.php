@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>@yield('title') | JobWork360 Platform</title><link rel="stylesheet" href="/marketing/platform.css"><script defer src="/marketing/platform.js"></script></head>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/logo-mark.svg">
 <body class="platform-body"><a class="skip-link" href="#main">Skip to content</a>
 @php($platformGrants = app(\App\Modules\Tenancy\Application\Services\PlatformAccess::class)->grants(auth()->id()))
 <div class="shell"><aside class="sidebar" id="platform-nav"><a class="brand" href="{{ route('platform.dashboard') }}"><span class="brand-mark">JW.</span><span>JobWork360<small>PLATFORM CONTROL</small></span></a><nav aria-label="Platform navigation"><p class="nav-label">WORKSPACE</p>

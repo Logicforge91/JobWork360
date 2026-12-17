@@ -222,7 +222,7 @@ final class AuthController
         $input = $r->validate(['code' => 'required|string|max:32']);
         $codes = [];
         $demoMfa = app()->environment('local', 'testing')
-            && $r->user()->email === 'platform-admin@jobwork360.test'
+            && str_ends_with((string) $r->user()->email, '@jobwork360.test')
             && filled(config('access.demo_mfa_code'))
             && hash_equals((string) config('access.demo_mfa_code'), (string) $input['code']);
         if ($demoMfa) {
