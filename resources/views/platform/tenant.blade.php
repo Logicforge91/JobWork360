@@ -34,7 +34,7 @@
         <section class="panel">
             <h2>Workspace access</h2>
             <p class="muted">Suspension blocks manufacturer workspace selection. It does not delete company data or alter historical subscriptions.</p>
-            @if ($grants->contains('tenant.manage')&&in_array($tenant->status,['active','suspended'],true))
+            @if ($grants->contains('tenant.manage')&&in_array($tenant->status,config('reference.platform.tenant_access_statuses'),true))
                 <form
                     class="stack"
                     method="post"
@@ -101,13 +101,11 @@
                                 @endforeach</select></label
                         ><label
                             >Status<select name="status">
-                                <option value="trial">Trial</option>
-                                <option
-                                    value="active"
-                                    @selected (old('status')==='active')
-                                >
-                                    Active
-                                </option>
+                                @foreach (config('reference.platform.subscription_statuses') as $status => $label)
+                                    <option value="{{ $status }}" @selected (old('status', 'trial') === $status)>
+                                        {{ $label }}
+                                    </option>
+                                @endforeach
                             </select></label
                         ><label
                             >Start UTC<input

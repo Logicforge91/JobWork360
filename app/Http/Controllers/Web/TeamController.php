@@ -114,7 +114,7 @@ final class TeamController
 
     public function updateMember(Request $r, string $tenantSlug, string $id)
     {
-        $this->service->updateMember($r, $this->w($r), $id, $r->validate($this->base() + ['version' => 'required|integer|min:1', 'status' => 'required|in:active,suspended', 'role_ids' => 'required|array|min:1|max:30', 'role_ids.*' => array_merge($this->ids(), ['distinct']), 'site_ids' => 'required|array|min:1|max:50', 'site_ids.*' => array_merge($this->ids(), ['distinct'])]));
+        $this->service->updateMember($r, $this->w($r), $id, $r->validate($this->base() + ['version' => 'required|integer|min:1', 'status' => 'required|in:'.implode(',', array_keys(config('reference.team.member_statuses'))), 'role_ids' => 'required|array|min:1|max:30', 'role_ids.*' => array_merge($this->ids(), ['distinct']), 'site_ids' => 'required|array|min:1|max:50', 'site_ids.*' => array_merge($this->ids(), ['distinct'])]));
 
         return back()->with('status', 'Membership and site grants updated.');
     }

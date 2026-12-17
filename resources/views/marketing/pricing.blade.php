@@ -15,7 +15,7 @@
                     <h2>{{ $plan['name'] }}</h2>
                     <p>{{ $plan['summary'] }}</p>
                     <div class="price">
-                        ₹{{ $plan['price'] }}<small>/month</small>
+                        {{ $plan['currency_symbol'] ?? $plan['currency'] ?? '' }}{{ $plan['price'] }}<small>/month</small>
                     </div>
                     <ul class="check-list">
                         @foreach ($plan['items'] as $entry)

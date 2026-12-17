@@ -25,7 +25,7 @@
             <dd>{{ $vendor->profile_version }}</dd>
         </dl>
     </section>
-    @if (\App\Modules\Tenancy\Application\Services\VendorMasterService::allowed($grants,'tenant.mas-01.suspendVendor')&&in_array($vendor->status,['active','suspended']))
+    @if (\App\Modules\Tenancy\Application\Services\VendorMasterService::allowed($grants,'tenant.mas-01.suspendVendor')&&in_array($vendor->status,config('reference.vendor_master.transition_statuses'),true))
         <section class="panel">
             <h2>Vendor status</h2>
             <p>Suspension blocks vendor portal access and revokes outstanding invitations. Reactivation restores eligible existing memberships, not revoked invitations.</p>

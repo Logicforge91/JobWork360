@@ -92,7 +92,7 @@ final class InventoryController
     public function unit(Request $r)
     {
         $w = $this->w($r, 'mas-02.createUnit');
-        $this->service->unit($r, $w, $r->validate(['code' => 'required|alpha_dash:ascii|max:32', 'name' => 'required|string|max:160', 'dimension' => 'required|in:count,mass,length,area,volume,time', 'precision_digits' => 'required|integer|min:0|max:6']));
+        $this->service->unit($r, $w, $r->validate(['code' => 'required|alpha_dash:ascii|max:32', 'name' => 'required|string|max:160', 'dimension' => 'required|in:'.implode(',', array_keys(config('reference.inventory.dimensions'))), 'precision_digits' => 'required|integer|min:0|max:6']));
 
         return $this->done('Unit created.');
     }
@@ -177,7 +177,7 @@ final class InventoryController
 
     public function post(Request $r)
     {
-        $i = $r->validate(['type' => 'required|in:opening,transfer,adjust_in,adjust_out', 'location_id' => 'required|regex:/^[1-9][0-9]{0,18}$/D', 'destination_id' => 'required_if:type,transfer|exclude_unless:type,transfer|regex:/^[1-9][0-9]{0,18}$/D', 'batch_id' => 'required|regex:/^[1-9][0-9]{0,18}$/D', 'quantity' => ['required', 'regex:'.Q::PATTERN], 'reason' => 'required|string|max:500', 'confirm' => 'accepted']);
+        $i = $r->validate(['type' => 'required|in:'.implode(',', array_keys(config('reference.inventory.posting_types'))), 'location_id' => 'required|regex:/^[1-9][0-9]{0,18}$/D', 'destination_id' => 'required_if:type,transfer|exclude_unless:type,transfer|regex:/^[1-9][0-9]{0,18}$/D', 'batch_id' => 'required|regex:/^[1-9][0-9]{0,18}$/D', 'quantity' => ['required', 'regex:'.Q::PATTERN], 'reason' => 'required|string|max:500', 'confirm' => 'accepted']);
         $w = $this->w($r, $i['type'] === 'opening' ? 'mas-02.postOpeningStock' : S::OWNER);
         $id = $this->service->post($r, $w, $i);
 

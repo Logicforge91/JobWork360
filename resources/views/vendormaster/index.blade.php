@@ -28,9 +28,9 @@
             ><label
                 >Status<select name="status">
                     <option value="">All statuses</option>
-                    @foreach (['active','suspended','inactive'] as $s)
-                        <option @selected (request('status')===$s)>
-                            {{ $s }}
+                    @foreach (config('reference.vendor_master.statuses') as $s => $label)
+                        <option value="{{ $s }}" @selected (request('status')===$s)>
+                            {{ $label }}
                         </option>
                     @endforeach</select></label
             ><button class="button">Search</button>

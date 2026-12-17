@@ -13,8 +13,8 @@
                 @include ('vendormaster.partials.key')
                 <label
                     >Type<select name="document_type">
-                        @foreach (['gst_registration','quality_certificate','agreement','insurance','other'] as $type)
-                            <option>{{ $type }}</option>
+                        @foreach (config('reference.vendor_master.document_types') as $type => $label)
+                            <option value="{{ $type }}">{{ $label }}</option>
                         @endforeach</select></label
                 ><label
                     >Reference number<input

@@ -29,8 +29,8 @@
                             maxlength="160" /></label
                     ><label
                         >Dimension<select name="dimension">
-                            @foreach (['count','mass','length','area','volume','time'] as $d)
-                                <option>{{ $d }}</option>
+                            @foreach (config('reference.inventory.dimensions') as $d => $label)
+                                <option value="{{ $d }}">{{ $label }}</option>
                             @endforeach</select></label
                     ><label
                         >Precision digits<input

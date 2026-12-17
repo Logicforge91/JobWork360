@@ -68,12 +68,15 @@
                 />
                 <label for="interest">Plan interest</label
                 ><select id="interest" name="interest">
-                    @foreach (['general'=>'General enquiry','starter'=>'Starter','professional'=>'Professional','enterprise'=>'Enterprise'] as $value => $label)
+                    <option value="general" @selected (old('interest', $interest) === 'general')>
+                        General enquiry
+                    </option>
+                    @foreach ($plans as $value => $plan)
                         <option
                             value="{{ $value }}"
                             @selected (old('interest', $interest) === $value)
                         >
-                            {{ $label }}
+                            {{ $plan['name'] }}
                         </option>
                     @endforeach
                 </select>

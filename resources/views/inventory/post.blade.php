@@ -12,16 +12,13 @@
             action="{{ route('inventory.post.store',$workspace->slug) }}"
         >
             @include ('inventory.key')
-            <label
-                >Transaction type<select name="type">
-                    <option value="opening">
-                        Opening stock (once per lot/location)
-                    </option>
-                    @if ($owner)
-                        <option value="transfer">Same-site transfer</option>
-                        <option value="adjust_in">Positive adjustment</option>
-                        <option value="adjust_out">Negative adjustment</option>
-                    @endif</select></label
+                <label
+                    >Transaction type<select name="type">
+                        @foreach (config('reference.inventory.posting_types') as $type => $label)
+                            @if ($type === 'opening' || $owner)
+                                <option value="{{ $type }}">{{ $label }}</option>
+                            @endif
+                        @endforeach</select></label
             ><label
                 >Physical location<select name="location_id" required>
                     <option value="">Select</option>

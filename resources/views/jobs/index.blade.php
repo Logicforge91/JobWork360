@@ -44,9 +44,9 @@
             ><label
                 >Status<select name="status">
                     <option value="">All statuses</option>
-                    @foreach (['draft','submitted','approved','rejected','accepted','in_progress','cancelled'] as $state)
-                        <option @selected (request('status')===$state)>
-                            {{ $state }}
+                    @foreach (config('reference.jobs.statuses') as $state => $label)
+                        <option value="{{ $state }}" @selected (request('status')===$state)>
+                            {{ $label }}
                         </option>
                     @endforeach</select></label
             ><button class="button">Filter</button>

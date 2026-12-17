@@ -35,7 +35,7 @@
                         type="number"
                         min="0"
                         max="1000000"
-                        value="1000"
+                        value="{{ $calculator['sent'] }}"
                         required
                     /><label for="accepted">Accepted units</label
                     ><input
@@ -43,7 +43,7 @@
                         type="number"
                         min="0"
                         max="1000000"
-                        value="900"
+                        value="{{ $calculator['accepted'] }}"
                         required
                     /><label for="rejected">Rejected units returned</label
                     ><input
@@ -51,7 +51,7 @@
                         type="number"
                         min="0"
                         max="1000000"
-                        value="50"
+                        value="{{ $calculator['rejected'] }}"
                         required
                     /><label for="rate">Processing rate (₹, whole rupees)</label
                     ><input
@@ -59,7 +59,7 @@
                         type="number"
                         min="0"
                         max="100000"
-                        value="25"
+                        value="{{ $calculator['rate'] }}"
                         required
                     /><button type="submit" class="button button-primary">
                         Calculate

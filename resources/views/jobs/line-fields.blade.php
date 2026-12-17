@@ -23,12 +23,12 @@
     /></label>
     <label
         >Billing basis<select name="billing_basis" required>
-            @foreach (['dispatched','processed','accepted'] as $basis)
+            @foreach (config('reference.jobs.billing_basis') as $basis => $label)
                 <option
                     value="{{ $basis }}"
                     @selected (old('billing_basis',$line->billing_basis??'dispatched')===$basis)
                 >
-                    {{ ucfirst($basis) }}
+                    {{ $label }}
                 </option>
             @endforeach</select
     ></label>

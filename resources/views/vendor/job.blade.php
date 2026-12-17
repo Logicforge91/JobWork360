@@ -57,15 +57,9 @@
                             value="{{ $rev->id }}"
                         /><label
                             >Decision<select name="decision">
-                                <option value="accept">
-                                    Accept assignment
-                                </option>
-                                <option value="reject">
-                                    Decline assignment
-                                </option>
-                                <option value="propose_date">
-                                    Propose a new due date
-                                </option>
+                                @foreach (config('reference.jobs.decisions') as $decision => $label)
+                                    <option value="{{ $decision }}">{{ $label }}</option>
+                                @endforeach
                             </select></label
                         ><label
                             >Proposed due date (only for date proposals)<input
@@ -101,8 +95,8 @@
                         value="{{ $rev->id }}"
                     /><label
                         >Stage<select name="stage">
-                            @foreach (['started','processing','ready_for_return','delayed'] as $stage)
-                                <option>{{ $stage }}</option>
+                            @foreach (config('reference.jobs.progress_stages') as $stage => $label)
+                                <option value="{{ $stage }}">{{ $label }}</option>
                             @endforeach</select></label
                     ><label
                         >Estimated completion<input

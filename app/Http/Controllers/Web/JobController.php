@@ -28,7 +28,7 @@ final class JobController
 
     private function lineRules(): array
     {
-        return ['item_id' => ['required', S::ID], 'quantity' => ['required', 'regex:'.Q::PATTERN], 'billing_basis' => 'required|in:accepted,processed,dispatched'];
+        return ['item_id' => ['required', S::ID], 'quantity' => ['required', 'regex:'.Q::PATTERN], 'billing_basis' => 'required|in:'.implode(',', array_keys(config('reference.jobs.billing_basis')))];
     }
 
     private function version(): array
@@ -39,7 +39,7 @@ final class JobController
     public function index(Request $r)
     {
         $w = $this->service->authorize($r, 'job-01.listJobs');
-        $i = $r->validate(['status' => 'nullable|in:draft,submitted,approved,rejected,accepted,in_progress,cancelled', 'site_id' => ['nullable', S::ID], 'q' => ['nullable', S::ID]]);
+        $i = $r->validate(['status' => 'nullable|in:'.implode(',', array_keys(config('reference.jobs.statuses'))), 'site_id' => ['nullable', S::ID], 'q' => ['nullable', S::ID]]);
         $q = $this->repo->orders($w);
         foreach (['status', 'site_id', 'q'] as $k) {
             if (! empty($i[$k])) {
@@ -47,7 +47,7 @@ final class JobController
             }
         }$items = $q->orderByDesc('id')->paginate(25)->withQueryString();
         $counts = [];
-        foreach (['draft', 'submitted', 'approved', 'accepted', 'in_progress'] as $state) {
+        foreach (array_keys(config('reference.jobs.statuses')) as $state) {
             $counts[$state] = $this->repo->orders($w)->where('status', $state)->count();
         }
 

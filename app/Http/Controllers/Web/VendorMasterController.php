@@ -23,7 +23,7 @@ final class VendorMasterController
 
     private function filters(Request $r): array
     {
-        return $r->validate(['q' => 'nullable|string|max:100', 'status' => 'nullable|in:active,suspended,inactive']);
+        return $r->validate(['q' => 'nullable|string|max:100', 'status' => 'nullable|in:'.implode(',', array_keys(config('reference.vendor_master.statuses')))]);
     }
 
     private function detail(object $w, string $id, string $msg)
@@ -83,7 +83,7 @@ final class VendorMasterController
     public function status(Request $r, string $tenantSlug, string $id)
     {
         $w = $this->w($r, 'mas-01.suspendVendor');
-        $this->service->status($r, $w, $id, $r->validate(['version' => 'required|integer|min:1', 'status' => 'required|in:active,suspended', 'reason' => 'required|string|max:500']));
+        $this->service->status($r, $w, $id, $r->validate(['version' => 'required|integer|min:1', 'status' => 'required|in:'.implode(',', config('reference.vendor_master.transition_statuses')), 'reason' => 'required|string|max:500']));
 
         return back()->with('status', 'Vendor status updated.');
     }
@@ -128,7 +128,7 @@ final class VendorMasterController
     public function capability(Request $r, string $tenantSlug, string $id)
     {
         $w = $this->w($r, 'mas-01.addCapability');
-        $this->service->capability($r, $w, $id, $r->validate(['process_id' => 'required|regex:/^[1-9][0-9]{0,18}$/D', 'status' => 'required|in:active,inactive', 'notes' => 'nullable|string|max:1000']));
+        $this->service->capability($r, $w, $id, $r->validate(['process_id' => 'required|regex:/^[1-9][0-9]{0,18}$/D', 'status' => 'required|in:'.implode(',', array_keys(config('reference.vendor_master.capability_statuses'))), 'notes' => 'nullable|string|max:1000']));
 
         return back()->with('status', 'Capability saved.');
     }
@@ -143,14 +143,14 @@ final class VendorMasterController
     public function rate(Request $r, string $tenantSlug, string $id)
     {
         $w = $this->w($r, 'mas-03.createRate');
-        $this->service->rate($r, $w, $id, $r->validate(['item_id' => 'required|regex:/^[1-9][0-9]{0,18}$/D', 'process_id' => 'required|regex:/^[1-9][0-9]{0,18}$/D', 'uom_id' => 'required|regex:/^[1-9][0-9]{0,18}$/D', 'billing_basis' => 'required|in:accepted,processed,dispatched', 'unit_rate' => ['required', 'regex:/^(0|[1-9][0-9]{0,11})(\.[0-9]{1,8})?$/D'], 'effective_from' => 'required|date_format:Y-m-d|after_or_equal:1000-01-01|before_or_equal:9999-12-30', 'effective_to' => 'nullable|date_format:Y-m-d|after:effective_from|before_or_equal:9999-12-31']));
+        $this->service->rate($r, $w, $id, $r->validate(['item_id' => 'required|regex:/^[1-9][0-9]{0,18}$/D', 'process_id' => 'required|regex:/^[1-9][0-9]{0,18}$/D', 'uom_id' => 'required|regex:/^[1-9][0-9]{0,18}$/D', 'billing_basis' => 'required|in:'.implode(',', array_keys(config('reference.jobs.billing_basis'))), 'unit_rate' => ['required', 'regex:/^(0|[1-9][0-9]{0,11})(\.[0-9]{1,8})?$/D'], 'effective_from' => 'required|date_format:Y-m-d|after_or_equal:1000-01-01|before_or_equal:9999-12-30', 'effective_to' => 'nullable|date_format:Y-m-d|after:effective_from|before_or_equal:9999-12-31']));
 
         return back()->with('status', 'Rate draft created.');
     }
 
     public function transition(Request $r, string $tenantSlug, string $id, string $rate)
     {
-        $i = $r->validate(['action' => 'required|in:submit,approve,reject', 'reason' => 'required|string|max:500']);
+        $i = $r->validate(['action' => 'required|in:'.implode(',', array_keys(config('reference.vendor_master.rate_actions'))), 'reason' => 'required|string|max:500']);
         $w = $this->w($r, 'mas-03.'.$i['action'].'Rate');
         $this->service->transitionRate($r, $w, $id, $rate, $i);
 
@@ -176,7 +176,7 @@ final class VendorMasterController
     public function document(Request $r, string $tenantSlug, string $id)
     {
         $w = $this->w($r, 'mas-01.updateVendor');
-        $i = $r->validate(['document_type' => 'required|in:gst_registration,quality_certificate,agreement,insurance,other', 'reference' => 'required|string|max:160', 'issued_on' => 'nullable|date_format:Y-m-d|after_or_equal:1000-01-01|before_or_equal:9999-12-31', 'expires_on' => 'nullable|date_format:Y-m-d|after_or_equal:1000-01-01|before_or_equal:9999-12-31']);
+        $i = $r->validate(['document_type' => 'required|in:'.implode(',', array_keys(config('reference.vendor_master.document_types'))), 'reference' => 'required|string|max:160', 'issued_on' => 'nullable|date_format:Y-m-d|after_or_equal:1000-01-01|before_or_equal:9999-12-31', 'expires_on' => 'nullable|date_format:Y-m-d|after_or_equal:1000-01-01|before_or_equal:9999-12-31']);
         if (! empty($i['issued_on']) && ! empty($i['expires_on']) && $i['expires_on'] < $i['issued_on']) {
             throw ValidationException::withMessages(['expires_on' => 'Expiry must not precede issue.']);
         }$this->service->document($r, $w, $id, $i);

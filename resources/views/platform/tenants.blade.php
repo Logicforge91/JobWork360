@@ -18,9 +18,9 @@
         ><label
             >Status<select name="status">
                 <option value="">All statuses</option>
-                @foreach (['active','suspended','provisioning'] as $s)
+                @foreach (config('reference.platform.tenant_statuses') as $s => $label)
                     <option value="{{ $s }}" @selected (request('status')===$s)>
-                        {{ ucfirst($s) }}
+                        {{ $label }}
                     </option>
                 @endforeach</select></label
         ><button class="button primary" type="submit">Filter</button

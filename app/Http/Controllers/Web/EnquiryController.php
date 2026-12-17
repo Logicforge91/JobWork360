@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Web;
 
 use App\Http\Requests\MarketingEnquiryRequest;
+use App\Models\MarketingContent;
 use App\Models\MarketingEnquiry;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
@@ -11,22 +12,23 @@ use Illuminate\Support\Arr;
 
 final class EnquiryController
 {
-    public function contact(): View
+    public function contact(MarketingContent $catalogue): View
     {
-        return $this->form('contact', 'general');
+        return $this->form('contact', 'general', $catalogue->plans());
     }
 
-    public function demo(Request $request): View
+    public function demo(Request $request, MarketingContent $catalogue): View
     {
         $plan = $request->query('plan');
+        $plans = $catalogue->plans();
 
-        return $this->form('demo', in_array($plan, ['starter', 'professional', 'enterprise'], true) ? $plan : 'general');
+        return $this->form('demo', is_string($plan) && array_key_exists($plan, $plans) ? $plan : 'general', $plans);
     }
 
-    private function form(string $kind, string $interest): View
+    private function form(string $kind, string $interest, array $plans): View
     {
         return view('marketing.enquiry', ['kind' => $kind, 'interest' => $interest,
-            'enabled' => app()->environment('local', 'testing') && config('marketing.capture_test_enquiries')]);
+            'plans' => $plans, 'enabled' => app()->environment('local', 'testing') && config('marketing.capture_test_enquiries')]);
     }
 
     public function storeContact(MarketingEnquiryRequest $request): RedirectResponse

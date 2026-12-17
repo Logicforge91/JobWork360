@@ -5,7 +5,7 @@
     <section class="panel">
         <h2>{{ $member->name }}</h2>
         <p>{{ $member->email }} · {{ $member->status }}</p>
-        @if ((string)$member->id===(string)$workspace->membership_id || in_array($ownerId,$roleIds,true) || $member->revoked_at || !in_array($member->status,['active','suspended'],true))
+        @if ((string)$member->id===(string)$workspace->membership_id || in_array($ownerId,$roleIds,true) || $member->revoked_at || !in_array($member->status,array_keys(config('reference.team.member_statuses')),true))
             <p>This membership is protected or requires a reviewed recovery process.</p>
         @else
             <form
@@ -20,18 +20,11 @@
                     value="{{ $member->access_version }}"
                 /><label
                     >Membership status<select name="status">
-                        <option
-                            value="active"
-                            @selected (old('status',$member->status)==='active')
-                        >
-                            Active
-                        </option>
-                        <option
-                            value="suspended"
-                            @selected (old('status',$member->status)==='suspended')
-                        >
-                            Suspended
-                        </option>
+                        @foreach (config('reference.team.member_statuses') as $status => $label)
+                            <option value="{{ $status }}" @selected (old('status',$member->status)===$status)>
+                                {{ $label }}
+                            </option>
+                        @endforeach
                     </select></label
                 >
                 <fieldset>
