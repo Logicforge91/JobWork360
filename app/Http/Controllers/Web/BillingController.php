@@ -103,11 +103,16 @@ final class BillingController
                 $pq->where('status', 'approved');
             }$notes = $nq->get();
             $payments = $pq->get();
+            $canonicalPayments = $this->repo->payments($w, $invoice)->get()->map(function ($a) use ($w, $invoice) {
+                $p = $this->repo->q($w, 'vendor_payments')->where('id', $a->payment_id)->where('vendor_id', $invoice->vendor_id)->where('legal_entity_id', $invoice->legal_entity_id)->where('currency', 'INR')->first() ?? abort(409);
+
+                return (object) ['external_ref' => $p->external_ref, 'paid_on' => $p->paid_on, 'amount' => $a->amount, 'reversal_of_id' => $a->reversal_of_id];
+            });
             $balance = $this->service->balances($w, $invoice);
             $tax = json_decode($marker->tax_snapshot, true);
             $party = json_decode($marker->party_snapshot, true);
 
-            return compact('invoice', 'marker', 'job', 'lines', 'matches', 'eligibles', 'approvals', 'notes', 'payments', 'balance', 'tax', 'party');
+            return compact('invoice', 'marker', 'job', 'lines', 'matches', 'eligibles', 'approvals', 'notes', 'payments', 'canonicalPayments', 'balance', 'tax', 'party');
         });
 
         return $this->page($r, $w, 'show', $data);

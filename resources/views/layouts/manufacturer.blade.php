@@ -24,6 +24,9 @@
 @endforeach
 @if($owner)<a href="{{ route('billing.grants',$workspace->slug) }}">Vendor billing access</a>@endif
 @endif
+@if(\App\Modules\Settlement\Application\SettlementService::enabled()&&($owner||$grants->contains('tenant.fin-06.listSettlements')))
+<a href="{{ route('settlement.index',$workspace->slug) }}" @if(request()->routeIs('settlement.*')) aria-current="page" @endif>Financial settlement</a>
+@endif
 @if(config('inventory.enabled'))
 <p class="nav-label">INVENTORY</p>
 @foreach(['index'=>['mas-02.listItems','Material master'],'units'=>['mas-02.listUnits','Units of measure'],'batches'=>['mas-02.listBatchs','Batches'],'conversions'=>['mas-02.listItemUnits','Conversions'],'locations'=>['mas-02.listStockLocations','Stock locations'],'balances'=>['mas-02.listStockBalances','Inventory balances'],'ledger'=>['rcv-04.listStockMovements','Stock ledger'],'low'=>['mas-02.listStockBalances','Low stock'],'postForm'=>['mas-02.postOpeningStock','Post stock']] as $route=>[$permission,$label])
