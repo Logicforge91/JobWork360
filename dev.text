@@ -1,6 +1,157 @@
+JOBWORK360 - DEMO LOGIN CREDENTIALS
+=================================================================
+Login URL: http://127.0.0.1:8000/login
+Authenticator Code: 123456
+Total roles: 30 (3 platform, 23 workspace, 4 vendor)
+
+PLATFORM USERS (3)
+-----------------------------------------------------------------
+Role: Super Admin
+Email: platform-admin@jobwork360.test
+Password: JobWork360-Fake-2026!
+
+Role: Platform Viewer
+Email: platformviewer@jobwork360.test
+Password: JwDemo@2026!
+
+Role: Billing Operator
+Email: billingoperator@jobwork360.test
+Password: JwDemo@2026!
+
+WORKSPACE USERS (23)
+-----------------------------------------------------------------
+Role: Manufacturer
+Email: manufacturer@jobwork360.test
+Password: JwDemo@2026!
+
+Role: Plant Manager
+Email: plantmanager@jobwork360.test
+Password: JwDemo@2026!
+
+Role: Production
+Email: production@jobwork360.test
+Password: JwDemo@2026!
+
+Role: Purchase
+Email: purchase@jobwork360.test
+Password: JwDemo@2026!
+
+Role: Vendor Manager
+Email: vendormanager@jobwork360.test
+Password: JwDemo@2026!
+
+Role: Inventory
+Email: inventory@jobwork360.test
+Password: JwDemo@2026!
+
+Role: Storekeeper
+Email: storekeeper@jobwork360.test
+Password: JwDemo@2026!
+
+Role: Coordinator
+Email: coordinator@jobwork360.test
+Password: JwDemo@2026!
+
+Role: Dispatch
+Email: dispatch@jobwork360.test
+Password: JwDemo@2026!
+
+Role: Receipt
+Email: receipt@jobwork360.test
+Password: JwDemo@2026!
+
+Role: QC
+Email: qc@jobwork360.test
+Password: JwDemo@2026!
+
+Role: QC Manager
+Email: qcmanager@jobwork360.test
+Password: JwDemo@2026!
+
+Role: Reconciliation
+Email: reconciliation@jobwork360.test
+Password: JwDemo@2026!
+
+Role: Accountant
+Email: accountant@jobwork360.test
+Password: JwDemo@2026!
+
+Role: Finance
+Email: finance@jobwork360.test
+Password: JwDemo@2026!
+
+Role: Payment
+Email: payment@jobwork360.test
+Password: JwDemo@2026!
+
+Role: GST
+Email: gst@jobwork360.test
+Password: JwDemo@2026!
+
+Role: Compliance
+Email: compliance@jobwork360.test
+Password: JwDemo@2026!
+
+Role: Documents
+Email: documents@jobwork360.test
+Password: JwDemo@2026!
+
+Role: MIS
+Email: mis@jobwork360.test
+Password: JwDemo@2026!
+
+Role: Auditor
+Email: auditor@jobwork360.test
+Password: JwDemo@2026!
+
+Role: Integration
+Email: integration@jobwork360.test
+Password: JwDemo@2026!
+
+Role: Employee
+Email: employee@jobwork360.test
+Password: JwDemo@2026!
+
+VENDOR USERS (4)
+-----------------------------------------------------------------
+Role: Vendor Admin
+Email: vendoradmin@jobwork360.test
+Password: JwDemo@2026!
+
+Role: Vendor Supervisor
+Email: vendorsupervisor@jobwork360.test
+Password: JwDemo@2026!
+
+Role: Vendor Operator
+Email: vendoroperator@jobwork360.test
+Password: JwDemo@2026!
+
+Role: Vendor Accountant
+Email: vendoraccounts@jobwork360.test
+Password: JwDemo@2026!
+
+VEND-DEMO
+
+LARAVEL DEVELOPMENT COMMANDS
+-----------------------------------------------------------------
+Check formatting:
 vendor/bin/pint --test --no-cache app bootstrap/app.php config database routes tests
 
+Fix formatting:
 vendor/bin/pint --format agent app bootstrap/app.php config database routes tests
 
+Clear cache:
+php artisan optimize:clear
 
-17
+Reset database and seed:
+php artisan migrate:fresh --seed
+
+Drop database tables:
+php artisan db:wipe
+
+Run tests:
+php artisan test
+
+Start application:
+php artisan serve
+

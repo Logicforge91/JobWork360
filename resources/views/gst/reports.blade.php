@@ -1,0 +1,4 @@
+@extends('layouts.manufacturer')
+@section('title','GST preparation reports')
+@section('description','Tenant-scoped preparation records for the selected period; not statutory return output.')
+@section('content')<section class="panel"><form class="filters" method="get"><label>From<input type="date" name="from" value="{{ $from }}"></label><label>To<input type="date" name="to" value="{{ $to }}"></label><button class="button primary">Filter</button></form><div class="table-wrap"><table><thead><tr><th>Reference</th><th>Kind</th><th>Effective</th><th>Status</th></tr></thead><tbody>@forelse($records as $record)<tr><td>{{ $record->reference }}</td><td>{{ $record->kind }}</td><td>{{ $record->effective_on }}</td><td>{{ $record->status }}</td></tr>@empty<tr><td colspan="4">No GST preparation records for this period.</td></tr>@endforelse</tbody></table></div>{{ $records->links() }}</section>@endsection

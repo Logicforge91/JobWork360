@@ -18,7 +18,12 @@ final class VendorPortalController
 
     private function page(Request $r, string $view, array $data = [])
     {
-        return view('vendor.'.$view, $data + ['workspace' => $this->w($r)]);
+        $workspace = $this->w($r);
+
+        return view('vendor.'.$view, $data + [
+            'workspace' => $workspace,
+            'scope' => [$workspace->slug, $workspace->vendor_id],
+        ]);
     }
 
     public function dashboard(Request $r)

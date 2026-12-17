@@ -28,15 +28,6 @@ final class MarketingContent
         return array_values($this->section('faqs'));
     }
 
-    public function calculator(): array
-    {
-        $calculator = $this->section('calculator')['reconcile'] ?? null;
-
-        abort_if($calculator === null, 500, 'Marketing calculator content is missing.');
-
-        return $calculator;
-    }
-
     public function plans(): array
     {
         $plans = $this->databasePlans();

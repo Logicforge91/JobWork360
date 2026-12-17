@@ -2,7 +2,12 @@
 @php($owner=$grants->contains(\App\Modules\Tenancy\Application\Services\TeamCatalogue::OWNER))
 <div class="shell"><aside class="sidebar" id="platform-nav"><a class="brand" href="{{ route('manufacturer.dashboard',$workspace->slug) }}"><span class="brand-mark">JW.</span><span>JobWork360<small>MANUFACTURER</small></span></a><nav aria-label="Manufacturer navigation"><p class="nav-label">OPERATIONS</p>
 @foreach([['dashboard','Overview'],['sites','Manufacturing sites'],['warehouses','Warehouses']] as [$link,$label])<a href="{{ route('manufacturer.'.$link,$workspace->slug) }}" @if(request()->routeIs('manufacturer.'.$link)) aria-current="page" @endif>{{ $label }}</a>@endforeach
-@if($grants->contains('tenant.rpt-02.listMyNotifications'))<a href="{{ route('manufacturer.notifications',$workspace->slug) }}" @if(request()->routeIs('manufacturer.notifications')) aria-current="page" @endif>Notifications</a>@endif
+@if(\App\Modules\Notifications\Application\NotificationCatalog::enabled())
+@if($owner||$grants->contains('tenant.rpt-02.listMyNotifications'))<a href="{{ route('notify.inbox',$workspace->slug) }}" @if(request()->routeIs('notify.inbox')) aria-current="page" @endif>Notifications</a>@endif
+@if($owner||$grants->contains('tenant.rpt-02.listReminders'))<a href="{{ route('notify.rules',$workspace->slug) }}" @if(request()->routeIs('notify.rules')) aria-current="page" @endif>Automation rules</a>@endif
+@if($owner||$grants->contains('tenant.rpt-06.manageTemplates'))<a href="{{ route('notify.templates',$workspace->slug) }}" @if(request()->routeIs('notify.templates')) aria-current="page" @endif>Notification templates</a>@endif
+@if($owner||$grants->contains('tenant.rpt-02.listNotificationDeliveries'))<a href="{{ route('notify.deliveries',$workspace->slug) }}" @if(request()->routeIs('notify.deliveries')) aria-current="page" @endif>Delivery history</a>@endif
+@elseif($grants->contains('tenant.rpt-02.listMyNotifications'))<a href="{{ route('manufacturer.notifications',$workspace->slug) }}" @if(request()->routeIs('manufacturer.notifications')) aria-current="page" @endif>Notifications</a>@endif
 @if(\App\Modules\Jobs\Application\JobService::enabled()&&($owner||$grants->contains('tenant.job-01.listJobs')))
 <a href="{{ route('jobs.index',$workspace->slug) }}" @if(request()->routeIs('jobs.*')) aria-current="page" @endif>Job orders</a>
 @endif

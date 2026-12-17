@@ -15,7 +15,6 @@
     <link rel="stylesheet" href="/marketing/home.css" />
     <link rel="stylesheet" href="/marketing/app.css" />
     <script src="/marketing/app.js" defer></script>
-    <script type="module" src="/marketing/site.js" defer></script>
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>

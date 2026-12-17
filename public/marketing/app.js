@@ -2,6 +2,34 @@
 
 document.documentElement.classList.add("js");
 
+const setupThemeToggle = () => {
+    const root = document.documentElement;
+    const saved = localStorage.getItem("jw-theme");
+    if (saved === "light" || saved === "dark") root.dataset.theme = saved;
+
+    const topbar = document.querySelector(".topbar");
+    if (!topbar || topbar.querySelector(".theme-toggle")) return;
+
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "theme-toggle";
+    button.setAttribute("aria-label", "Toggle colour theme");
+
+    const update = () => {
+        const dark = root.dataset.theme === "dark";
+        button.innerHTML = `${dark ? "☀" : "◐"}<span>${dark ? "Light" : "Dark"}</span>`;
+        button.setAttribute("aria-pressed", String(dark));
+    };
+
+    button.addEventListener("click", () => {
+        root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+        localStorage.setItem("jw-theme", root.dataset.theme);
+        update();
+    });
+    topbar.prepend(button);
+    update();
+};
+
 const isCompactViewport = () => window.matchMedia("(max-width: 800px)").matches;
 
 const setupWorkspaceNavigation = () => {
@@ -155,6 +183,74 @@ const setupForms = () => {
     window.addEventListener("pageshow", resetForms);
 };
 
+const setupFeedback = () => {
+    const firstInvalid = document.querySelector("input:invalid, select:invalid, textarea:invalid");
+    if (firstInvalid && document.querySelector(".notice.error")) {
+        firstInvalid.focus({ preventScroll: true });
+    }
+
+    for (const notice of document.querySelectorAll(".notice.success")) {
+        window.setTimeout(() => {
+            notice.style.opacity = "0";
+            notice.style.transition = "opacity 180ms ease";
+            window.setTimeout(() => notice.remove(), 200);
+        }, 6500);
+    }
+};
+
+const setupCommandPalette = () => {
+    const links = [...document.querySelectorAll(".sidebar nav a")]
+        .filter((link) => link.href && link.textContent.trim())
+        .map((link) => ({ href: link.href, label: link.textContent.trim() }));
+    if (!links.length) return;
+
+    const shell = document.createElement("div");
+    shell.className = "command-palette";
+    shell.hidden = true;
+    shell.innerHTML = `<div class="command-dialog" role="dialog" aria-modal="true" aria-label="Quick navigation">
+        <input class="command-search" type="search" placeholder="Jump to a page…" autocomplete="off" aria-label="Search pages">
+        <div class="command-results" role="listbox"></div>
+    </div>`;
+    document.body.append(shell);
+
+    const input = shell.querySelector(".command-search");
+    const results = shell.querySelector(".command-results");
+    let selected = 0;
+
+    const render = () => {
+        const query = input.value.trim().toLowerCase();
+        const filtered = links.filter((item) => item.label.toLowerCase().includes(query)).slice(0, 12);
+        selected = Math.min(selected, Math.max(0, filtered.length - 1));
+        results.innerHTML = filtered.length
+            ? filtered.map((item, index) => `<button class="command-result" type="button" role="option" aria-selected="${index === selected}" data-href="${item.href}"><span>${item.label}</span><small>Open</small></button>`).join("")
+            : '<div class="command-empty">No matching pages</div>';
+        results.querySelectorAll(".command-result").forEach((button) => button.addEventListener("click", () => { window.location.href = button.dataset.href; }));
+    };
+
+    const close = () => { shell.hidden = true; document.body.classList.remove("nav-open"); };
+    const open = () => { shell.hidden = false; input.value = ""; selected = 0; render(); input.focus(); };
+
+    document.addEventListener("keydown", (event) => {
+        if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") { event.preventDefault(); open(); }
+        if (shell.hidden) return;
+        if (event.key === "Escape") close();
+        if (event.key === "ArrowDown" || event.key === "ArrowUp") { event.preventDefault(); selected += event.key === "ArrowDown" ? 1 : -1; const count = results.querySelectorAll(".command-result").length; if (count) selected = (selected + count) % count; render(); }
+        if (event.key === "Enter") results.querySelector(`[aria-selected="true"]`)?.click();
+    });
+    input.addEventListener("input", render);
+    shell.addEventListener("click", (event) => { if (event.target === shell) close(); });
+};
+
+setupThemeToggle();
 setupWorkspaceNavigation();
 setupPublicNavigation();
 setupForms();
+setupFeedback();
+setupCommandPalette();
+document.addEventListener("click", (event) => {
+    const link = event.target.closest("a[href]");
+    if (!link || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (link.target === "_blank" || link.origin !== window.location.origin || link.hash) return;
+    document.body.classList.add("is-navigating");
+});
+window.addEventListener("pageshow", () => document.body.classList.remove("is-navigating"));

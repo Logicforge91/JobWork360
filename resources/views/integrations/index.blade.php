@@ -1,0 +1,7 @@
+@extends('layouts.manufacturer')
+@section('title','API integrations')
+@section('description','Create short-lived, tenant-scoped integration tokens. Copy a token immediately after creation.')
+@section('content')
+<section class="panel"><h2>Create integration token</h2><form method="post" action="{{ route('integrations.tokens.create',$w->slug) }}" class="form-grid">@csrf<label>Name<input name="name" maxlength="80" required placeholder="ERP read access"></label><label>Ability<select name="ability"><option value="read">Read jobs</option><option value="ingest">Ingest references</option></select></label><button class="button primary">Create 24-hour token</button></form>@if(session('plain_token'))<div class="notice success"><strong>Copy this token now:</strong><pre>{{ session('plain_token') }}</pre></div>@endif</section>
+<section class="panel"><h2>Active tokens</h2><div class="table-wrap"><table><thead><tr><th>Name</th><th>Ability</th><th>Expires</th><th>Action</th></tr></thead><tbody>@forelse($tokens as $token)<tr><td>{{ $token->name }}</td><td>{{ implode(', ',json_decode($token->abilities,true)?:[]) }}</td><td>{{ $token->expires_at }}</td><td><form method="post" action="{{ route('integrations.tokens.revoke',[$w->slug,$token->id]) }}">@csrf<button class="button danger">Revoke</button></form></td></tr>@empty<tr><td colspan="4">No active integration tokens.</td></tr>@endforelse</tbody></table></div>{{ $tokens->links() }}</section>
+@endsection

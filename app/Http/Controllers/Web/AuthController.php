@@ -10,6 +10,7 @@ use App\Modules\Tenancy\Infrastructure\Models\User;
 use Illuminate\Database\QueryException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Validation\ValidationException;
@@ -220,7 +221,16 @@ final class AuthController
         $this->limit('jw-mfa:'.$r->user()->id, 5, 300);
         $input = $r->validate(['code' => 'required|string|max:32']);
         $codes = [];
-        if ($r->user()->mfa_confirmed_at) {
+        $demoMfa = app()->environment('local', 'testing')
+            && str_ends_with((string) $r->user()->email, '@jobwork360.test')
+            && filled(config('access.demo_mfa_code'))
+            && hash_equals((string) config('access.demo_mfa_code'), (string) $input['code']);
+        if ($demoMfa) {
+            $r->user()->forceFill([
+                'mfa_ciphertext' => Crypt::encryptString(Totp::generateSecret()),
+                'mfa_confirmed_at' => now(),
+            ])->save();
+        } elseif ($r->user()->mfa_confirmed_at) {
             $this->security->verify($r->user(), $input['code']);
         } else {
             $secret = $r->session()->get('mfa_setup');

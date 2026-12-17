@@ -11,7 +11,6 @@ final class HomePage
         return [
             'steps' => $this->content->steps(),
             'faqs' => $this->content->faqs(),
-            'calculator' => $this->content->calculator(),
         ];
     }
 }

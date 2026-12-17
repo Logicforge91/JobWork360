@@ -18,7 +18,7 @@
                 <li>Material tracking and quality challenges</li>
                 <li>Pilot workflow and proposed requirements</li>
             </ul>
-            <p class="notice">Use fictitious sample data only. Real enquiry collection is not enabled for a public service.</p>
+                <p class="notice">Enquiry collection is not enabled for this deployment.</p>
             <a class="text-link" href="{{ route('privacy') }}"
                 >Read development privacy notice →</a
             >
@@ -56,7 +56,7 @@
                     required
                     placeholder="Example Engineering"
                 />
-                <label for="email">Sample email *</label
+                    <label for="email">Business email *</label
                 ><input
                     id="email"
                     name="email"
@@ -64,7 +64,7 @@
                     maxlength="254"
                     value="{{ old('email') }}"
                     required
-                    placeholder="test@example.com"
+                        placeholder="name@company.in"
                 />
                 <label for="interest">Plan interest</label
                 ><select id="interest" name="interest">
@@ -115,7 +115,7 @@
                     type="submit"
                     @disabled (!$enabled)
                 >
-                    Submit test enquiry
+                        Submit enquiry
                 </button>
             </form>
         </div>

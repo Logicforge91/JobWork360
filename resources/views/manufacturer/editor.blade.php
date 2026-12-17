@@ -66,7 +66,7 @@
                     >GSTIN (optional)<input
                         name="gstin"
                         maxlength="15"
-                        value="{{ old('gstin',$record?->gstin) }}"
+                        value="{{ old('gstin', $record && property_exists($record, 'gstin') ? $record->gstin : null) }}"
                     /><small
                         >Format check only; no GST registry verification.</small
                     ></label

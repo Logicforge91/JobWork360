@@ -25,7 +25,14 @@ final class TeamController
 
     private function page(Request $r, string $name, array $data = [])
     {
-        return view('team.'.$name, $data + ['workspace' => $this->w($r), 'grants' => $r->attributes->get('teamGrants'), 'groups' => $this->catalogue->groups()]);
+        $grants = $r->attributes->get('teamGrants');
+
+        return view('team.'.$name, $data + [
+            'workspace' => $this->w($r),
+            'grants' => $grants,
+            'owner' => $grants->contains(TeamCatalogue::OWNER),
+            'groups' => $this->catalogue->groups(),
+        ]);
     }
 
     private function base(): array

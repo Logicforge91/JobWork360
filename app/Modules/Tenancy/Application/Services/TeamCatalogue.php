@@ -23,7 +23,16 @@ final class TeamCatalogue
 
     public function seed(): void
     {
-        $entries = $this->assignable()->all() + [self::WORKSPACE => 'View authorised workspace', self::OWNER => 'Manage tenant team (protected owner grant)'];
+        $entries = $this->assignable()->all() + [
+            self::WORKSPACE => 'View authorised workspace', self::OWNER => 'Manage tenant team (protected owner grant)',
+            'tenant.doc-01.view' => 'View compliance documents', 'tenant.doc-01.upload' => 'Upload compliance documents',
+            'tenant.doc-01.review' => 'Review compliance documents', 'tenant.doc-01.download' => 'Download compliance documents',
+            'tenant.doc-01.audit' => 'View compliance document audit history',
+            'tenant.gst-01.view' => 'View GST preparation', 'tenant.gst-01.prepare' => 'Prepare GST records',
+            'tenant.gst-01.review' => 'Review GST records', 'tenant.gst-01.reports' => 'View GST reports',
+            'tenant.api-01.read' => 'Read integration API data', 'tenant.api-01.ingest' => 'Ingest integration references',
+            'tenant.api-01.manage' => 'Manage integration credentials',
+        ];
         foreach ($entries as $code => $label) {
             DB::table('permissions')->insertOrIgnore(['code' => $code, 'description' => mb_substr($label, 0, 255)]);
         }

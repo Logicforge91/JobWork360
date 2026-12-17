@@ -34,6 +34,6 @@
     </div>
     <div class="footer-bottom container">
         <span>© {{ date('Y') }} JobWork360</span
-        ><span>Product concepts and sample data are illustrative.</span>
+        ><span>Operational data appears after a verified workspace is connected.</span>
     </div>
 </footer>

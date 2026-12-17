@@ -47,6 +47,6 @@ final class EnquiryController
             'kind' => $kind, 'consented_at' => now(),
         ]);
 
-        return redirect()->route($kind)->with('enquiry_saved', 'Test enquiry saved locally. No message was sent and no demo has been booked.');
+        return redirect()->route($kind)->with('enquiry_saved', 'Enquiry saved locally. No message was sent and no demo has been booked.');
     }
 }
