@@ -71,7 +71,7 @@ Artisan::command('jw:platform-user {email}', function () {
             $this->error($error);
         }
 
-return 1;
+        return 1;
     }
     if (! $this->confirm('Create an unverified identity without tenant or platform permissions?')) {
         return 1;

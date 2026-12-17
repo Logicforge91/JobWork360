@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers\Web;
 
+use App\Modules\Jobs\Application\JobService;
 use App\Modules\Tenancy\Application\Services\VendorWorkspace;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 final class VendorPortalController
 {
@@ -31,7 +33,13 @@ final class VendorPortalController
 
     public function job(Request $r, string $tenantSlug, string $vendorId, string $id)
     {
-        return $this->page($r, 'job', $this->service->job($this->w($r), $id));
+        $w = $this->w($r);
+        $data = $this->service->job($w, $id);
+        $managed = JobService::enabled() && in_array($data['job']->status, ['approved', 'accepted', 'in_progress'], true) && DB::table('managed_job_workflows')->where('tenant_id', $w->tenant_id)->where('job_id', $id)->exists();
+        $decisions = $managed ? DB::table('vendor_job_decisions')->where('tenant_id', $w->tenant_id)->where('revision_id', $data['rev']->id)->get(['decision', 'review_status', 'proposed_due_date']) : collect();
+        $progress = $managed ? DB::table('job_progress_events')->where('tenant_id', $w->tenant_id)->where('job_id', $id)->orderByDesc('id')->limit(50)->get(['stage', 'event_at', 'estimated_completion', 'note']) : collect();
+
+        return $this->page($r, 'job', $data + compact('managed', 'decisions', 'progress'));
     }
 
     public function dispatches(Request $r)
@@ -58,6 +66,6 @@ final class VendorPortalController
 
     public function notifications(Request $r)
     {
-        return $this->page($r,'notifications',['items' => $this->service->notifications($this->w($r))]);
+        return $this->page($r, 'notifications', ['items' => $this->service->notifications($this->w($r))]);
     }
 }

@@ -13,6 +13,8 @@ final class PlatformActionRequest extends FormRequest
 
     public function rules(): array
     {
-        return ['request_key' => 'required|uuid', 'reason' => 'required|string|min:8|max:500', 'status' => 'required|in:active,suspended|different:expected_status', 'expected_status' => 'required|in:active,suspended'];
+        $statuses = implode(',', config('reference.platform.tenant_access_statuses'));
+
+        return ['request_key' => 'required|uuid', 'reason' => 'required|string|min:8|max:500', 'status' => 'required|in:'.$statuses.'|different:expected_status', 'expected_status' => 'required|in:'.$statuses];
     }
 }

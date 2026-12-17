@@ -65,7 +65,7 @@ final class PlatformReadRepository
             'expiring' => (clone $effective)->where('s.end_at', '<=', $now->copy()->addDays(30))->count(),
             // Use exact DECIMAL arithmetic and group by currency. Not collected revenue.
             'nominalMonthly' => (clone $active)->join('plans as p', 'p.id', '=', 's.plan_id')->selectRaw('p.currency, SUM(p.monthly_price) as amount')->groupBy('p.currency')->get(),
-            'recentTenants' => DB::table('tenants')->select('id','slug','legal_name','status','created_at')->orderByDesc('id')->limit(6)->get(),
+            'recentTenants' => DB::table('tenants')->select('id', 'slug', 'legal_name', 'status', 'created_at')->orderByDesc('id')->limit(6)->get(),
         ];
     }
 }

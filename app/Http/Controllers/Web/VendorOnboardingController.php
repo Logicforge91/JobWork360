@@ -96,14 +96,14 @@ final class VendorOnboardingController
         } catch (TransportExceptionInterface) {
         }
 
-return redirect()->route('verification.notice')->with('status', 'Verify email, complete MFA, then reopen the invitation.');
+        return redirect()->route('verification.notice')->with('status', 'Verify email, complete MFA, then reopen the invitation.');
     }
 
     public function accept(Request $r, string $tenantSlug, string $token)
     {
-        abort_unless(config('vendorportal.enabled'),404);
-        $id = $this->service->accept($r,$tenantSlug,$token);
+        abort_unless(config('vendorportal.enabled'), 404);
+        $id = $this->service->accept($r, $tenantSlug, $token);
 
-        return redirect()->route('vendor.dashboard',[$tenantSlug, $id])->with('status','Vendor workspace activated.');
+        return redirect()->route('vendor.dashboard', [$tenantSlug, $id])->with('status', 'Vendor workspace activated.');
     }
 }

@@ -114,7 +114,7 @@ final class TeamController
 
     public function updateMember(Request $r, string $tenantSlug, string $id)
     {
-        $this->service->updateMember($r, $this->w($r), $id, $r->validate($this->base() + ['version' => 'required|integer|min:1', 'status' => 'required|in:active,suspended', 'role_ids' => 'required|array|min:1|max:30', 'role_ids.*' => array_merge($this->ids(), ['distinct']), 'site_ids' => 'required|array|min:1|max:50', 'site_ids.*' => array_merge($this->ids(), ['distinct'])]));
+        $this->service->updateMember($r, $this->w($r), $id, $r->validate($this->base() + ['version' => 'required|integer|min:1', 'status' => 'required|in:'.implode(',', array_keys(config('reference.team.member_statuses'))), 'role_ids' => 'required|array|min:1|max:30', 'role_ids.*' => array_merge($this->ids(), ['distinct']), 'site_ids' => 'required|array|min:1|max:50', 'site_ids.*' => array_merge($this->ids(), ['distinct'])]));
 
         return back()->with('status', 'Membership and site grants updated.');
     }
@@ -183,14 +183,14 @@ final class TeamController
         } catch (TransportExceptionInterface) { /* user can request another link */
         }
 
-        return redirect()->route('verification.notice')->with('status','Verify your email and complete MFA, then reopen the original invitation to accept the workspace.');
+        return redirect()->route('verification.notice')->with('status', 'Verify your email and complete MFA, then reopen the original invitation to accept the workspace.');
     }
 
-    public function accept(Request $r,string $tenantSlug,string $token)
+    public function accept(Request $r, string $tenantSlug, string $token)
     {
-        abort_unless(config('team.enabled'),404);
-        $this->service->accept($r,$tenantSlug,$token);
+        abort_unless(config('team.enabled'), 404);
+        $this->service->accept($r, $tenantSlug, $token);
 
-        return redirect()->route('team.overview',['tenantSlug' => $tenantSlug])->with('status','Workspace invitation accepted.');
+        return redirect()->route('team.overview', ['tenantSlug' => $tenantSlug])->with('status', 'Workspace invitation accepted.');
     }
 }

@@ -2,6 +2,7 @@
 
 namespace App\Modules\Tenancy\Application\Services;
 
+use App\Modules\Inventory\Domain\Quantity;
 use App\Modules\Tenancy\Infrastructure\Models\VendorReceiptReport;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -88,6 +89,18 @@ final class VendorWorkspace
             abort_if($a->report_status !== null, 409, 'A report already exists. Contact the manufacturer for corrections.');
             abort_if(DB::table('dispatch_acknowledgements')->where('tenant_id', $w->tenant_id)->where('dispatch_allocation_id', $id)->exists(), 409, 'Allocation already acknowledged in the stock system.');
             $qty = $input['quantity'];
+            // Managed allocations use exact pilot precision and recent MFA; old report-only workflow is unchanged.
+            if (config('dispatch.enabled') && DB::table('managed_dispatch_workflows')->where('tenant_id', $w->tenant_id)->where('dispatch_id', $a->dispatch_id)->exists()) {
+                abort_unless(time() - (int) $r->session()->get('mfa_verified_at', 0) <= config('dispatch.write_mfa_minutes') * 60, 403, 'Complete MFA again.');
+                $raw = DB::table('dispatch_allocations')->where('tenant_id', $w->tenant_id)->where('id', $id)->value('item_snapshot');
+                $snapshot = json_decode($raw, true, 512, JSON_THROW_ON_ERROR);
+                try {
+                    Quantity::units($qty, (int) $snapshot['precision']);
+                } catch (\InvalidArgumentException $e) {
+                    throw ValidationException::withMessages(['quantity' => $e->getMessage()]);
+                }
+            }
+
             $fraction = explode('.', $qty, 2)[1] ?? '';
             if (strlen(rtrim($fraction, '0')) > (int) $a->precision_digits) {
                 throw ValidationException::withMessages(['quantity' => 'Quantity exceeds the unit precision.']);

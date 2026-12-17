@@ -116,7 +116,7 @@ final class PlatformAdministration
             $sub = DB::table('subscriptions')->where('tenant_id', $tenantId)->where('id', $id)->lockForUpdate()->first();
             abort_unless($sub, 404);
             abort_unless(in_array($sub->status, ['active', 'trial'], true) && Carbon::parse($sub->end_at)->isFuture(), 409, 'Only current or future assignments can be suspended.');
-            DB::table('subscriptions')->where('tenant_id',$tenantId)->where('id',$id)->update(['status' => 'suspended', 'updated_at' => now()]);
+            DB::table('subscriptions')->where('tenant_id', $tenantId)->where('id', $id)->update(['status' => 'suspended', 'updated_at' => now()]);
 
             return [$id, $tenantId, ['subscription_id' => $id, 'from' => $sub->status, 'to' => 'suspended']];
         });

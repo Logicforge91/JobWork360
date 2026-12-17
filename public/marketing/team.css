@@ -1,1 +1,62 @@
-.team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px}.team-tile{display:grid;gap:4px;border:1px solid var(--line);padding:14px;border-radius:8px}.team-tile span,.permission small{color:var(--muted);font-size:12px}.metric .team-small{font-size:24px}.permission-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:10px;padding-top:16px}.permission{display:flex;align-items:flex-start;gap:10px;padding:10px;border:1px solid var(--line);border-radius:8px;font-weight:500;overflow-wrap:anywhere}.permission input{width:18px;height:18px;flex:none;margin:2px 0;accent-color:var(--blue)}.permission small{display:block;margin-top:4px}fieldset{border:1px solid var(--line);border-radius:8px;padding:12px;min-width:0}legend{font-weight:700}fieldset .permission{margin:5px 0}.stack .panel{margin:0}
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+    gap: 12px;
+}
+.team-tile {
+    display: grid;
+    gap: 4px;
+    border: 1px solid var(--line);
+    padding: 14px;
+    border-radius: 8px;
+}
+.team-tile span,
+.permission small {
+    color: var(--muted);
+    font-size: 12px;
+}
+.metric .team-small {
+    font-size: 24px;
+}
+.permission-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+    gap: 10px;
+    padding-top: 16px;
+}
+.permission {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+.permission input {
+    width: 18px;
+    height: 18px;
+    flex: none;
+    margin: 2px 0;
+    accent-color: var(--blue);
+}
+.permission small {
+    display: block;
+    margin-top: 4px;
+}
+fieldset {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 12px;
+    min-width: 0;
+}
+legend {
+    font-weight: 700;
+}
+fieldset .permission {
+    margin: 5px 0;
+}
+.stack .panel {
+    margin: 0;
+}

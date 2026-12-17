@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Models\MarketingContent;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -17,7 +18,7 @@ final class MarketingEnquiryRequest extends FormRequest
         return [
             'company' => ['required', 'string', 'max:120'],
             'email' => ['required', 'email:rfc', 'max:254'],
-            'interest' => ['nullable', Rule::in(['starter', 'professional', 'enterprise', 'general'])],
+            'interest' => ['nullable', Rule::in(array_merge(['general'], array_keys(app(MarketingContent::class)->plans())))],
             'message' => ['nullable', 'string', 'max:1000'],
             'consent' => ['accepted'],
             'website' => ['prohibited'], // honeypot (empty field permitted)
