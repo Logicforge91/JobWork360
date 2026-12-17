@@ -739,6 +739,14 @@ body.nav-open {
     }
 }
 
+/* Final shell contract: prevent legacy overrides from collapsing desktop layouts. */
+@media (min-width: 801px) {
+    .shell { display: grid !important; grid-template-columns: 272px minmax(0, 1fr) !important; min-height: 100vh; }
+    .sidebar { position: sticky !important; inset: auto !important; width: auto !important; height: 100vh !important; max-height: 100vh !important; transform: none !important; }
+    .workspace { min-width: 0; width: 100%; }
+    .main { width: 100%; min-width: 0; }
+}
+
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;

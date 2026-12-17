@@ -846,3 +846,11 @@ summary {
     .platform-body .main { padding: 24px 16px; }
     .platform-body .page-intro { margin-bottom: 24px; }
 }
+
+/* Final shell contract for layouts that load platform.css without app.css. */
+@media (min-width: 801px) {
+    .shell { display: grid !important; grid-template-columns: 272px minmax(0, 1fr) !important; min-height: 100vh; }
+    .sidebar { position: sticky !important; width: auto !important; height: 100vh !important; max-height: 100vh !important; transform: none !important; }
+    .workspace { min-width: 0; width: 100%; }
+    .main { width: 100%; min-width: 0; }
+}

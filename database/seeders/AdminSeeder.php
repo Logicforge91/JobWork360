@@ -88,7 +88,14 @@ final class AdminSeeder extends Seeder
 
         $catalogue = app(TeamCatalogue::class);
         $catalogue->seed();
-        $permissions = DB::table('permissions')->pluck('id', 'code');
+        // Demo roles share the complete operational catalogue, but the protected
+        // owner grant must remain exclusive to the provisioned workspace owner.
+        $permissions = DB::table('permissions')->where('code', '!=', TeamCatalogue::OWNER)->pluck('id', 'code');
+        $ownerPermissionId = DB::table('permissions')->where('code', TeamCatalogue::OWNER)->value('id');
+        $ownerRoleId = DB::table('roles')->where('tenant_id', $tenant->id)->where('name', 'Workspace owner')->value('id');
+        if ($ownerRoleId && $ownerPermissionId) {
+            DB::table('role_permissions')->insertOrIgnore(['tenant_id' => $tenant->id, 'role_id' => $ownerRoleId, 'permission_id' => $ownerPermissionId, 'created_at' => now(), 'updated_at' => now()]);
+        }
 
         $accounts = [
             ['manufacturer@jobwork360.test', 'Manufacturer Admin', 'Manufacturer Admin'],
@@ -134,6 +141,9 @@ final class AdminSeeder extends Seeder
             $roleId = DB::table('roles')->where('tenant_id', $tenant->id)->where('name', $roleName)->value('id');
             if (! $roleId) {
                 $roleId = DB::table('roles')->insertGetId(['tenant_id' => $tenant->id, 'name' => $roleName, 'status' => 'active', 'created_at' => now(), 'updated_at' => now()]);
+            }
+            if ($ownerPermissionId) {
+                DB::table('role_permissions')->where('tenant_id', $tenant->id)->where('role_id', $roleId)->where('permission_id', $ownerPermissionId)->delete();
             }
             foreach ($permissions as $permissionId) {
                 DB::table('role_permissions')->insertOrIgnore(['tenant_id' => $tenant->id, 'role_id' => $roleId, 'permission_id' => $permissionId, 'created_at' => now(), 'updated_at' => now()]);
