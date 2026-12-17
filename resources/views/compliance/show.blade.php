@@ -1,0 +1,8 @@
+@extends('layouts.manufacturer')
+@section('title','Document versions')
+@section('description','Every uploaded version remains traceable; approvals require independent review.')
+@section('content')
+<section class="panel"><a href="{{ route('compliance.index',$workspace->slug) }}">Back to register</a><h2>{{ $d->title }}</h2>
+@if($can('upload'))<form method="post" enctype="multipart/form-data" action="{{ route('compliance.upload',[$workspace->slug,$d->id]) }}" class="stack">@csrf<label>PDF file<input type="file" name="file" accept="application/pdf" required></label><label>Expiry date<input type="date" name="expires_on"></label><button class="button primary">Upload version</button></form>@endif
+<div class="table-wrap"><table><thead><tr><th>Version</th><th>Status</th><th>Expiry</th><th>Review</th></tr></thead><tbody>@forelse($versions as $v)<tr><td>{{ $v->version }}</td><td><span class="status" data-status="{{ $v->status }}">{{ $v->status }}</span></td><td>{{ $v->expires_on ?: 'Not specified' }}</td><td>@if($can('review') && $v->status === 'pending')<form method="post" action="{{ route('compliance.review',[$workspace->slug,$d->id,$v->id]) }}" class="stack">@csrf<label>Decision<select name="decision"><option value="approved">Approve</option><option value="rejected">Reject</option></select></label><input name="reason" required maxlength="500" placeholder="Review reason"><label><input type="checkbox" name="confirm" value="1" required> Independent review confirmed</label><button class="button">Record review</button></form>@else — @endif</td></tr>@empty<tr><td colspan="4">No versions uploaded.</td></tr>@endforelse</tbody></table></div>{{ $versions->links() }}</section>
+@endsection

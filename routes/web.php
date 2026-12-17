@@ -69,3 +69,6 @@ require __DIR__.'/billing.php';
 require __DIR__.'/settlement.php';
 require __DIR__.'/mis.php';
 require __DIR__.'/notifications.php';
+require __DIR__.'/documents.php';
+require __DIR__.'/gst.php';
+require __DIR__.'/integrations.php';
