@@ -22,7 +22,7 @@ final class PlatformController
 
     public function tenants(Request $r)
     {
-        $data = $r->validate(['q' => 'nullable|string|max:100', 'status' => 'nullable|in:active,suspended,provisioning']);
+        $data = $r->validate(['q' => 'nullable|string|max:100', 'status' => 'nullable|in:'.implode(',', array_keys(config('reference.platform.tenant_statuses')))]);
 
         return view('platform.tenants', ['tenants' => $this->read->tenants($data['q'] ?? '', $data['status'] ?? '')]);
     }
@@ -99,6 +99,6 @@ final class PlatformController
 
     public function settings(Request $r, PlatformAccess $access)
     {
-        return view('platform.settings',['grants' => $access->grants($r->user()->id)]);
+        return view('platform.settings', ['grants' => $access->grants($r->user()->id)]);
     }
 }

@@ -42,6 +42,6 @@ final class WorkspaceController
         $changed = DB::table('auth_sessions')->where('user_id', $r->user()->id)->where('id', $id)->where('session_hash', '!=', hash('sha256', $r->session()->getId()))->whereNull('revoked_at')->update(['revoked_at' => now(), 'updated_at' => now()]);
         abort_unless($changed === 1, 404);
 
-        return back()->with('status','Session revoked.');
+        return back()->with('status', 'Session revoked.');
     }
 }

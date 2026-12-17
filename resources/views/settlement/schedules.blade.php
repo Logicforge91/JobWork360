@@ -1,0 +1,10 @@
+@extends('layouts.manufacturer')
+@section('title','Payment schedules')
+@section('description',$party->display_name.' · '.$entity->legal_name)
+@section('content')
+@include('settlement.nav')
+@if($can('fin-06.manageSchedules'))
+<section class="panel"><h2>Propose invoice due date</h2><p>One current due date per invoice; a later approved version supersedes the prior one. It is not a bank instruction or an instalment schedule.</p><form class="job-form" method="post" action="{{ route('settlement.proposeSchedule',$args) }}">@include('billing.fields')<label>Invoice<select name="invoice_id" required><option value="">Select invoice</option>@foreach($invoices as $row)@if(\App\Modules\Billing\Application\DecimalMoney::cmp($row['balance']['outstanding'],'0')>0)<option value="{{ $row['invoice']->id }}">{{ $row['invoice']->invoice_ref }} · INR {{ $row['balance']['outstanding'] }}</option>@endif @endforeach</select></label><label>Due date<input name="due_on" required type="date"></label>@include('billing.reason')<button class="button primary">Propose due date</button></form></section>
+@endif
+<section class="panel"><h2>Due-date version history</h2><div class="table-wrap"><table><thead><tr><th>Invoice</th><th>Version</th><th>Due date</th><th>Status</th><th>Evidence</th><th>Review</th></tr></thead><tbody>@foreach($items as $s)<tr><td>{{ $s->invoice_id }}</td><td>{{ $s->version }}</td><td>{{ $s->due_on }}</td><td>{{ $s->status }}</td><td>{{ $s->reason }}</td><td>@if($s->status==='proposed'&&(string)$s->created_by!==(string)$workspace->membership_id&&$can('fin-06.approveSchedules'))<form class="job-form" method="post" action="{{ route('settlement.reviewSchedule',array_merge($args,[$s->id])) }}">@include('billing.fields',['version'=>$s->row_version])<select name="decision" aria-label="Decision"><option value="approve">Approve</option><option value="reject">Reject</option></select>@include('billing.reason')<button class="button">Review</button></form>@endif</td></tr>@endforeach</tbody></table></div>{{ $items->links() }}</section>
+@endsection

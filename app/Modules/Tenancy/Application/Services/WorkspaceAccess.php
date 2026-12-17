@@ -35,6 +35,6 @@ final class WorkspaceAccess
     public function sites(object $workspace): Collection
     {
         return DB::table('membership_sites as ms')->join('sites as s', fn ($j) => $j->on('s.id', '=', 'ms.site_id')->on('s.tenant_id', '=', 'ms.tenant_id'))
-            ->where('ms.tenant_id', $workspace->tenant_id)->where('ms.membership_id',$workspace->membership_id)->where('s.status','active')->select('s.id','s.name','s.code')->get();
+            ->where('ms.tenant_id', $workspace->tenant_id)->where('ms.membership_id', $workspace->membership_id)->where('s.status', 'active')->select('s.id', 's.name', 's.code')->get();
     }
 }

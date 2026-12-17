@@ -1,0 +1,2 @@
+<label>Reason and evidence reference<textarea name="reason" required maxlength="500" placeholder="Explain physical verification and supporting record"></textarea></label>
+<label class="job-check"><input type="checkbox" name="confirm" value="1" required> Confirm this action</label>

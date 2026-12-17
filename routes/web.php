@@ -21,7 +21,6 @@ Route::get('/demo', [EnquiryController::class, 'demo'])->name('demo');
 Route::post('/contact', [EnquiryController::class, 'storeContact'])->middleware('throttle:5,1')->name('contact.store');
 Route::post('/demo', [EnquiryController::class, 'storeDemo'])->middleware('throttle:5,1')->name('demo.store');
 // Vue engineering preview stays at /engineering and /plan/*.
-require __DIR__.'/platform.php';
 
 use App\Http\Controllers\Web\AuthController;
 use App\Http\Controllers\Web\WorkspaceController;
@@ -56,9 +55,16 @@ Route::middleware('jw.access')->group(function () {
         });
     });
 });
-
+require __DIR__.'/platform.php';
 require __DIR__.'/team.php';
-
 require __DIR__.'/manufacturer.php';
 require __DIR__.'/vendor.php';
 require __DIR__.'/vendormaster.php';
+require __DIR__.'/inventory.php';
+require __DIR__.'/jobs.php';
+require __DIR__.'/dispatch.php';
+require __DIR__.'/receipts.php';
+require __DIR__.'/reconciliation.php';
+require __DIR__.'/billing.php';
+require __DIR__.'/settlement.php';
+require __DIR__.'/mis.php';

@@ -1,0 +1,6 @@
+vendor/bin/pint --test --no-cache app bootstrap/app.php config database routes tests
+
+vendor/bin/pint --format agent app bootstrap/app.php config database routes tests
+
+
+17

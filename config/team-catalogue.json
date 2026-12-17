@@ -180,7 +180,16 @@
     "tenant.fin-04.listPaymentAllocations": "List payment allocations",
     "tenant.fin-04.allocatePayment": "Allocate payment",
     "tenant.fin-04.reversePayment": "Reverse payment",
-    "tenant.fin-03.rejectInvoice": "Reject invoice"
+    "tenant.fin-03.rejectInvoice": "Reject invoice",
+    "tenant.fin-05.listTaxRules": "List billing tax rules",
+    "tenant.fin-05.manageTaxRules": "Propose billing tax rule",
+    "tenant.fin-05.approveTaxRules": "Approve billing tax rule",
+    "tenant.fin-06.listSettlements": "View vendor settlement accounts and statements",
+    "tenant.fin-06.approveReversal": "Independently approve payment reversal",
+    "tenant.fin-06.proposeReconciliation": "Propose external payment reconciliation",
+    "tenant.fin-06.approveReconciliation": "Independently approve payment reconciliation",
+    "tenant.fin-06.manageSchedules": "Propose invoice due date",
+    "tenant.fin-06.approveSchedules": "Independently review invoice due date"
   },
   "RPT": {
     "tenant.rpt-01.getDashboard": "Get dashboard",
@@ -207,7 +216,14 @@
     "tenant.rpt-04.listExports": "List exports",
     "tenant.rpt-04.getExport": "Get export",
     "tenant.rpt-04.downloadExport": "Download export",
-    "tenant.rpt-04.retryExport": "Retry export"
+    "tenant.rpt-04.retryExport": "Retry export",
+    "tenant.rpt-05.operations": "Run managed job and vendor performance reports",
+    "tenant.rpt-05.inventory": "Run current stock and batch age report",
+    "tenant.rpt-05.quality": "Run QC and reconciled material reports",
+    "tenant.rpt-05.finance": "Run site payable and estimated margin reports",
+    "tenant.rpt-05.manageSchedules": "Manage private scheduled MIS snapshots",
+    "tenant.rpt-05.manageCostInputs": "Propose job management cost assumptions",
+    "tenant.rpt-05.approveCostInputs": "Independently review job cost assumptions"
   },
   "CMP": {
     "tenant.cmp-01.listComplianceRules": "List compliance rules",

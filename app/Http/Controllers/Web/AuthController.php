@@ -30,7 +30,7 @@ final class AuthController
             $r->merge(['email' => strtolower(trim($r->input('email')))]);
         }
 
-return $r->validate(['email' => 'required|email:rfc|max:255'])['email'];
+        return $r->validate(['email' => 'required|email:rfc|max:255'])['email'];
     }
 
     private function limit(string $key, int $attempts, int $seconds): void
@@ -120,7 +120,7 @@ return $r->validate(['email' => 'required|email:rfc|max:255'])['email'];
             $this->sendVerificationSafely($r->user());
         }
 
-return back()->with('status', 'If delivery is available, a verification link will arrive shortly.');
+        return back()->with('status', 'If delivery is available, a verification link will arrive shortly.');
     }
 
     public function confirmEmailForm(Request $r, string $id, string $hash)
@@ -242,7 +242,7 @@ return back()->with('status', 'If delivery is available, a verification link wil
     {
         $codes = $r->session()->pull('recovery_display', []);
 
-        return $codes ? view('auth.recovery',['codes' => $codes]) : redirect()->route('workspaces');
+        return $codes ? view('auth.recovery', ['codes' => $codes]) : redirect()->route('workspaces');
     }
 
     public function logout(Request $r)

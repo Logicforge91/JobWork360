@@ -1,0 +1,8 @@
+@extends('layouts.manufacturer')
+@section('title','Material reconciliation')
+@section('description','Review issued materials, outstanding custody, quality outcomes and job closure.')
+@section('content')
+<div class="job-kpis">@foreach($counts as $state=>$count)<article class="panel"><span>{{ str_replace('_',' ',ucfirst($state)) }}</span><h2>{{ $count }}</h2></article>@endforeach</div>
+<section class="panel"><form class="job-form" method="get"><label>Job ID<input name="job_id" value="{{ request('job_id') }}" inputmode="numeric"></label><label>Vendor ID<input name="vendor_id" value="{{ request('vendor_id') }}" inputmode="numeric"></label><label>Status<select name="status"><option value="">All</option>@foreach(array_keys($counts) as $s)<option value="{{ $s }}" @selected(request('status')===$s)>{{ str_replace('_',' ',$s) }}</option>@endforeach</select></label><button class="button primary">Filter jobs</button></form>
+<div class="table-wrap"><table><thead><tr><th>Job</th><th>Site ID</th><th>Vendor ID</th><th>Status</th><th>Closed on</th><th>Action</th></tr></thead><tbody>@forelse($items as $job)<tr><td>JOB-{{ $job->id }}</td><td>{{ $job->site_id }}</td><td>{{ $job->vendor_id }}</td><td>{{ str_replace('_',' ',$job->status) }}</td><td>{{ $job->closed_at??'—' }}</td><td><a href="{{ route('reconciliation.show',[$workspace->slug,$job->id]) }}">Reconcile</a></td></tr>@empty<tr><td colspan="6">No matching managed jobs in your assigned sites.</td></tr>@endforelse</tbody></table></div>{{ $items->links() }}</section>
+@endsection
