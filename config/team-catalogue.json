@@ -183,7 +183,13 @@
     "tenant.fin-03.rejectInvoice": "Reject invoice",
     "tenant.fin-05.listTaxRules": "List billing tax rules",
     "tenant.fin-05.manageTaxRules": "Propose billing tax rule",
-    "tenant.fin-05.approveTaxRules": "Approve billing tax rule"
+    "tenant.fin-05.approveTaxRules": "Approve billing tax rule",
+    "tenant.fin-06.listSettlements": "View vendor settlement accounts and statements",
+    "tenant.fin-06.approveReversal": "Independently approve payment reversal",
+    "tenant.fin-06.proposeReconciliation": "Propose external payment reconciliation",
+    "tenant.fin-06.approveReconciliation": "Independently approve payment reconciliation",
+    "tenant.fin-06.manageSchedules": "Propose invoice due date",
+    "tenant.fin-06.approveSchedules": "Independently review invoice due date"
   },
   "RPT": {
     "tenant.rpt-01.getDashboard": "Get dashboard",

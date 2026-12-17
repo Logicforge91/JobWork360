@@ -6,6 +6,8 @@ use App\Modules\Billing\Infrastructure\BillingRepository as Repo;
 use App\Modules\Inventory\Domain\Quantity as Q;
 use App\Modules\Jobs\Application\JobService;
 use App\Modules\Reconciliation\Application\ReconciliationService;
+use App\Modules\Settlement\Application\PaymentProjection;
+use App\Modules\Settlement\Application\SettlementService;
 use App\Modules\Tenancy\Application\Services\SessionRegistry;
 use App\Modules\Tenancy\Application\Services\TeamCatalogue;
 use App\Modules\Tenancy\Application\Services\VendorWorkspace;
@@ -547,11 +549,7 @@ return $rows;
                 abort_if($c->reversal_of_id !== null, 409);
                 $credited = DecimalMoney::add($credited, DecimalMoney::add((string) $c->net_amount, (string) $c->tax_amount));
             }
-            foreach ($this->repo->payments($w, $invoice)->get() as $a) {
-                $p = $this->q($w, 'vendor_payments')->where('id', $a->payment_id)->where('vendor_id', $invoice->vendor_id)->where('legal_entity_id', $invoice->legal_entity_id)->where('currency', 'INR')->where('status', 'posted')->first() ?? abort(409);
-                abort_if($p->reversal_of_id !== null || $a->reversal_of_id !== null || DecimalMoney::cmp((string) $p->amount, (string) $a->amount) !== 0, 409);
-                $paid = DecimalMoney::add($paid, (string) $a->amount);
-            }
+            $paid = app(PaymentProjection::class)->invoicePaid($w, $invoice);
             $outstanding = DecimalMoney::sub(DecimalMoney::sub($gross, $credited), $paid);
         }
 
@@ -606,7 +604,7 @@ return $rows;
         });
     }
 
-    private function paymentCheck(object $w,object $invoice,string $ref,string $amount): void
+    private function paymentCheck(object $w, object $invoice, string $ref, string $amount): void
     {
         abort_unless($invoice->status === 'approved' && DecimalMoney::cmp($amount,'0.00') > 0 && DecimalMoney::cmp($amount,$this->balances($w,$invoice)['outstanding']) <= 0,422,'Payment exceeds payable balance.');
         abort_if($this->q($w,'vendor_payments')->where('vendor_id',$invoice->vendor_id)->where('legal_entity_id',$invoice->legal_entity_id)->where('external_ref',$ref)->exists(),409,'Duplicate external reference.');
@@ -615,6 +613,7 @@ return $rows;
     public function proposePayment(Request $r,object $w,string $id,array $i): string
     {
         return $this->write($r,$w,false,['fin-01.getInvoice', 'fin-04.recordExternalPayment'],'payment.propose.'.$id,$i,fn ($w) => $this->invoiceScope($w,$id),function ($w,$ctx) use ($r,$id,$i) {
+            abort_if(SettlementService::enabled(),409,'Use the settlement module.');
             $this->guard($ctx['invoice'],$i['version'],['approved']);
             $ref = $this->reference($i['reference']);
             $amount = DecimalMoney::money($i['amount']);
@@ -636,6 +635,7 @@ return $rows;
             abort_if($this->same($p->created_by,$w->membership_id),403,'Independent reviewer required.');
             $fields = ['status' => 'rejected', 'reviewed_by' => $w->membership_id, 'review_reason' => $i['reason']];
             if ($i['decision'] === 'approve') {
+                abort_if(SettlementService::enabled(),409,'Reject pending legacy proposal and use settlement.');
                 $this->paymentCheck($w,$invoice,$p->reference,(string) $p->amount);
                 $this->policy($w,(string) $p->amount);
                 $pid = $this->insert($w,'vendor_payments',['vendor_id' => $invoice->vendor_id, 'legal_entity_id' => $invoice->legal_entity_id, 'external_ref' => $p->reference, 'paid_on' => $p->paid_on, 'currency' => 'INR', 'amount' => $p->amount, 'recorded_by' => $p->created_by, 'reason' => $p->reason, 'status' => 'posted']);

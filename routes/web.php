@@ -66,3 +66,4 @@ require __DIR__.'/dispatch.php';
 require __DIR__.'/receipts.php';
 require __DIR__.'/reconciliation.php';
 require __DIR__.'/billing.php';
+require __DIR__.'/settlement.php';
