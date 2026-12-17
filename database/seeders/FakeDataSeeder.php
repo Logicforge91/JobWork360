@@ -19,6 +19,7 @@ final class FakeDataSeeder extends Seeder
         }
 
         $this->plans();
+        $this->platformUsers();
 
         foreach ([
             ['owner@apex-precision.test', 'Apex Precision Components', 'Apex Precision Owner'],
@@ -66,6 +67,33 @@ final class FakeDataSeeder extends Seeder
                     'updated_at' => now(),
                     'created_at' => now(),
                 ],
+            );
+        }
+    }
+
+    private function platformUsers(): void
+    {
+        foreach ([
+            ['platform-admin@jobwork360.test', 'Platform Super Admin', 'super_admin'],
+            ['billing-operator@jobwork360.test', 'Billing Operator', 'billing_operator'],
+            ['platform-viewer@jobwork360.test', 'Platform Viewer', 'platform_viewer'],
+        ] as [$email, $name, $role]) {
+            $user = User::query()->where('email', $email)->first();
+            if (! $user) {
+                $hash = Hash::make(self::PASSWORD);
+                $user = User::forceCreate([
+                    'email' => $email,
+                    'name' => $name,
+                    'password' => $hash,
+                    'password_hash' => $hash,
+                    'status' => 'active',
+                    'auth_version' => 1,
+                ]);
+            }
+            $user->forceFill(['email_verified_at' => now(), 'status' => 'active'])->save();
+            DB::table('platform_admins')->updateOrInsert(
+                ['user_id' => $user->id],
+                ['role_code' => $role, 'status' => 'active', 'revoked_at' => null, 'updated_at' => now(), 'created_at' => now()],
             );
         }
     }
