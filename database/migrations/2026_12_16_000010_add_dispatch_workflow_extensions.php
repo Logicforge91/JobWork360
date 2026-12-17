@@ -8,7 +8,7 @@ return new class extends Migration
 {
     public function up(): void
     {
-        foreach (['managed_job_workflows', 'dispatches', 'dispatch_allocations', 'dispatch_acknowledgements', 'stock_balances', 'stock_reservations', 'stock_events', 'stock_movements', 'custody_balances', 'document_numbers', 'document_sequences', 'discrepancies', 'vendor_receipt_reports'] as $t) {
+        foreach (['managed_job_workflows', 'dispatches', 'dispatch_allocations', 'dispatch_acknowledgements', 'stock_balances', 'stock_reservations', 'stock_events', 'stock_movements', 'custody_balances', 'document_numbers', 'document_sequences', 'discrepancies'] as $t) {
             if (! Schema::hasTable($t)) {
                 throw new RuntimeException('Missing dispatch prerequisite: '.$t);
             }
