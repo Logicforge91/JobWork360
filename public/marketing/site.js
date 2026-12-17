@@ -1,14 +1,4 @@
 (() => {
-  const toggle = document.querySelector('.menu-toggle');
-  const nav = document.querySelector('#main-nav');
-  if (toggle && nav) {
-    toggle.hidden = false;
-    document.documentElement.classList.add('js');
-    const setOpen = (open) => { toggle.setAttribute('aria-expanded', String(open)); nav.classList.toggle('is-open', open); };
-    toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
-    nav.addEventListener('click', e => { if (e.target.closest('a')) setOpen(false); });
-    document.addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('is-open')) { setOpen(false); toggle.focus(); } });
-  }
   const form = document.querySelector('#reconcile-calculator');
   if (form) form.addEventListener('submit', e => {
     e.preventDefault();

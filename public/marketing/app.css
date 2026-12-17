@@ -1,0 +1,248 @@
+/* Shared application polish: interaction states, responsive workspace navigation,
+   and consistent form/table behavior across authenticated workspaces. */
+:root {
+    --focus-ring: #bd7b13;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    text-rendering: optimizeLegibility;
+}
+
+:where(a, button, input, select, textarea, summary):focus-visible {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 3px;
+}
+
+:where(button, input, select, textarea) {
+    font: inherit;
+}
+
+:where(button, a.button, summary) {
+    -webkit-tap-highlight-color: transparent;
+}
+
+:where(button, a.button):disabled,
+:where(button, a.button)[aria-disabled='true'] {
+    cursor: not-allowed;
+    opacity: .62;
+}
+
+:where(input, select, textarea) {
+    accent-color: var(--blue, #175aa8);
+}
+
+:where(input, select, textarea)::placeholder {
+    color: #718395;
+    opacity: 1;
+}
+
+:where(input, select, textarea)[aria-invalid='true'] {
+    border-color: #a4262c;
+    box-shadow: 0 0 0 3px #a4262c1c;
+}
+
+:where(label) small {
+    color: var(--muted, #52687b);
+    font-size: .86em;
+    font-weight: 400;
+}
+
+:where(input[type='checkbox'], input[type='radio']) {
+    min-height: 1.1rem;
+    width: 1.1rem;
+}
+
+fieldset {
+    min-width: 0;
+}
+
+.panel,
+.metric,
+.feature-card,
+.mfg-tile,
+.workspace-tile {
+    transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+
+.panel:focus-within,
+.mfg-tile:focus-visible,
+.workspace-tile:focus-visible {
+    border-color: #9eb6cc;
+    box-shadow: 0 6px 24px #17324d12;
+}
+
+.table-wrap {
+    border: 1px solid var(--line, #d7e0e8);
+    border-radius: 10px;
+    background: var(--white, #fff);
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scrollbar-color: #a7b8c8 transparent;
+}
+
+.table-wrap table {
+    min-width: 640px;
+}
+
+.table-wrap th:first-child,
+.table-wrap td:first-child {
+    padding-left: 14px;
+}
+
+.table-wrap th:last-child,
+.table-wrap td:last-child {
+    padding-right: 14px;
+}
+
+.table-wrap tbody tr:hover {
+    background: #f8fafc;
+}
+
+.notice {
+    overflow-wrap: anywhere;
+}
+
+.notice + .notice {
+    margin-top: -4px;
+}
+
+.footer,
+.auth-footer {
+    overflow-wrap: anywhere;
+}
+
+/* Workspace navigation becomes a focusable drawer on smaller screens. */
+.nav-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 35;
+    border: 0;
+    background: #10283d80;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .18s ease, visibility .18s ease;
+}
+
+body.nav-open {
+    overflow: hidden;
+}
+
+@media (max-width: 800px) {
+    .shell {
+        display: block;
+    }
+
+    .sidebar {
+        position: fixed;
+        inset: 0 auto 0 0;
+        z-index: 40;
+        width: min(320px, 86vw);
+        height: 100dvh;
+        max-height: none;
+        transform: translateX(-105%);
+        box-shadow: 12px 0 35px #10283d26;
+        transition: transform .2s ease;
+    }
+
+    .sidebar.expanded {
+        transform: translateX(0);
+    }
+
+    .sidebar nav {
+        display: block !important;
+        overflow-y: auto;
+        flex: 1;
+        min-height: 0;
+    }
+
+    .sidebar .nav-label,
+    .sidebar-foot {
+        display: block;
+    }
+
+    .sidebar .brand {
+        flex: none;
+    }
+
+    .workspace {
+        min-height: 100vh;
+    }
+
+    .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+    }
+
+    .nav-toggle {
+        display: inline-flex !important;
+        flex: none;
+    }
+
+    .crumb {
+        display: block;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .user {
+        margin-left: auto;
+    }
+
+    body.nav-open .nav-backdrop {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .page-intro {
+        align-items: flex-start;
+    }
+}
+
+@media (min-width: 801px) {
+    .nav-backdrop {
+        display: none;
+    }
+}
+
+@media (max-width: 560px) {
+    .topbar {
+        gap: 8px;
+    }
+
+    .topbar .user-name {
+        display: none;
+    }
+
+    .main {
+        padding-inline: 14px;
+    }
+
+    .panel {
+        border-radius: 10px;
+    }
+
+    .table-wrap table {
+        min-width: 560px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
