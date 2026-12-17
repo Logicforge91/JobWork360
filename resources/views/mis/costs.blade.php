@@ -1,0 +1,13 @@
+@extends('layouts.manufacturer')
+@section('title','Job profitability assumptions')
+@section('description','Independently reviewed management estimates, not actual sales or accounting records.')
+@section('content')
+@include('mis.nav')
+<section class="panel"><form class="job-form" method="get"><label>Site<select name="site_id" required><option value="">Select site</option>@foreach($sites as $s)<option value="{{ $s->id }}" @selected((string)$siteId===(string)$s->id)>{{ $s->name }}</option>@endforeach</select></label><button class="button">Open estimates</button></form></section>
+@if($siteId)
+@if($can('rpt-05.manageCostInputs'))
+<section class="panel"><h2>Propose estimates (INR, excluding tax)</h2><form class="job-form" method="post" action="{{ route('mis.proposeCost',$scope) }}">@include('billing.fields')<input type="hidden" name="site_id" value="{{ $siteId }}"><label>Closed job<select name="job_id" required><option value="">Choose job</option>@foreach($jobs as $j)<option value="{{ $j->id }}">JOB-{{ $j->id }}</option>@endforeach</select></label><label>Estimated net revenue<input name="revenue_net" required inputmode="decimal"></label><label>Other estimated net costs (exclude vendor net cost)<input name="other_cost_net" required inputmode="decimal"></label>@include('billing.reason')<button class="button primary">Propose estimates</button></form><p>Latest 100 closed jobs shown; independently reviewed evidence required.</p></section>
+@endif
+<section class="panel"><h2>Assumptions history</h2><div class="table-wrap"><table><thead><tr><th>Job</th><th>Version</th><th>Revenue</th><th>Other cost</th><th>Status</th><th>Evidence</th><th>Review</th></tr></thead><tbody>@foreach($items as $e)<tr><td>{{ $e->job_id }}</td><td>{{ $e->version }}</td><td>{{ $e->revenue_net }}</td><td>{{ $e->other_cost_net }}</td><td>{{ $e->status }}</td><td>{{ $e->reason }}</td><td>@if($e->status==='proposed'&&(string)$e->created_by!==(string)$workspace->membership_id&&$can('rpt-05.approveCostInputs'))<form class="job-form" method="post" action="{{ route('mis.reviewCost',[$workspace->slug,$e->id]) }}">@include('billing.fields',['version'=>$e->row_version])<input type="hidden" name="site_id" value="{{ $siteId }}"><select name="decision" aria-label="Decision"><option value="approve">Approve</option><option value="reject">Reject</option></select>@include('billing.reason')<button class="button">Review</button></form>@endif</td></tr>@endforeach</tbody></table></div>{{ $items->links() }}</section>
+@endif
+@endsection
