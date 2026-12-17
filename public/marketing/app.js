@@ -241,12 +241,35 @@ const setupCommandPalette = () => {
     shell.addEventListener("click", (event) => { if (event.target === shell) close(); });
 };
 
+const setupUserMenus = () => {
+    document.querySelectorAll(".topbar .user").forEach((user) => {
+        const form = user.querySelector(":scope > form");
+        if (!form || user.querySelector(".user-menu")) return;
+        const menu = document.createElement("details");
+        menu.className = "user-menu";
+        const summary = document.createElement("summary");
+        const name = user.querySelector(".user-name")?.cloneNode(true);
+        summary.append(user.querySelector(".avatar")?.cloneNode(true) || document.createTextNode("Account"));
+        if (name) summary.append(name);
+        summary.append(document.createTextNode("⌄"));
+        const panel = document.createElement("div");
+        panel.className = "user-menu-panel";
+        form.classList.add("user-menu-form");
+        panel.append(form);
+        menu.append(summary, panel);
+        user.querySelector(".avatar")?.remove();
+        user.querySelector(".user-name")?.remove();
+        user.append(menu);
+    });
+};
+
 setupThemeToggle();
 setupWorkspaceNavigation();
 setupPublicNavigation();
 setupForms();
 setupFeedback();
 setupCommandPalette();
+setupUserMenus();
 document.addEventListener("click", (event) => {
     const link = event.target.closest("a[href]");
     if (!link || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;

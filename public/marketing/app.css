@@ -387,14 +387,17 @@ body:not(.auth-body) {
 }
 
 .shell {
-    grid-template-columns: 276px minmax(0, 1fr);
+    grid-template-columns: 248px minmax(0, 1fr);
 }
 
 .sidebar {
     background: linear-gradient(180deg, #102d49 0%, #0b2035 100%);
     border-right: 1px solid #244865;
     padding: 26px 14px 18px;
+    scrollbar-width: none;
 }
+
+.sidebar::-webkit-scrollbar { display: none; width: 0; height: 0; }
 
 .brand {
     gap: 13px;
@@ -438,7 +441,50 @@ body:not(.auth-body) {
     background: rgb(255 255 255 / 92%);
     box-shadow: 0 1px 0 #dce5ee;
     backdrop-filter: blur(16px);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
 }
+
+.topbar .theme-toggle,
+.topbar .nav-toggle { justify-self: start; }
+.topbar .crumb { justify-self: center; white-space: nowrap; }
+.topbar .user { justify-self: end; }
+
+.user-menu {
+    position: relative;
+}
+
+.user-menu summary {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 5px 8px;
+    border-radius: 12px;
+    cursor: pointer;
+    list-style: none;
+}
+
+.user-menu summary::-webkit-details-marker { display: none; }
+.user-menu summary:hover { background: #f1f5f9; }
+.user-menu[open] summary { background: #eaf2f8; }
+.user-menu .user-menu-panel {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    z-index: 80;
+    min-width: 180px;
+    padding: 8px;
+    border: 1px solid var(--jw-border, #d9e2ec);
+    border-radius: 14px;
+    background: var(--jw-surface, #fff);
+    box-shadow: 0 16px 36px rgb(16 42 67 / 16%);
+}
+
+.user-menu-panel form { margin: 0; }
+.user-menu-panel button { width: 100%; justify-content: flex-start; }
+
+html[data-theme="dark"] .user-menu summary:hover,
+html[data-theme="dark"] .user-menu[open] summary { background: #20364a; }
 
 .main {
     max-width: 1560px;
@@ -505,7 +551,7 @@ th {
 
 @media (max-width: 800px) {
     .shell { display: block; }
-    .topbar { min-height: 70px; padding-inline: 16px; }
+    .topbar { min-height: 70px; padding-inline: 16px; grid-template-columns: auto minmax(0, 1fr) auto; }
     .main { padding: 24px 16px; }
     .page-intro { align-items: stretch; flex-direction: column; margin-bottom: 24px; }
     .page-intro .button { width: 100%; }

@@ -5,7 +5,7 @@
     <div class="auth-status">
         Identity verified · MFA completed · Workspace permission granted
     </div>
-    <p class="auth-subtitle">This is the access foundation, not the manufacturing dashboard. Operational modules and subscriptions remain disabled.</p>
+    <p class="auth-subtitle">Your verified workspace is ready. Choose an authorised site or continue to the available operational modules.</p>
     <h3>Authorised sites</h3>
     <div class="workspace-list">
         @forelse ($sites as $site)
