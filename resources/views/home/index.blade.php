@@ -30,6 +30,7 @@
             </div>
             <div
                 class="hero-visual"
+                role="img"
                 aria-label="Workspace activity preview"
             >
                 <div class="preview-header">

@@ -115,6 +115,7 @@ html {
 body {
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
 }
 
 /* 2026 workspace polish: calmer surfaces, stronger hierarchy and touch-sized controls. */
@@ -146,6 +147,26 @@ body {
 
 .page-intro h1 {
     text-wrap: balance;
+}
+
+.page-intro > div:first-child {
+    min-width: 0;
+}
+
+.page-actions > * {
+    max-width: 100%;
+}
+
+.panel-heading {
+    flex-wrap: wrap;
+}
+
+.panel-heading > * {
+    min-width: 0;
+}
+
+.panel-heading a {
+    white-space: normal;
 }
 
 .panel,
@@ -292,6 +313,7 @@ fieldset {
     border-radius: 10px;
     background: var(--white, #fff);
     overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
     overscroll-behavior-inline: contain;
     scrollbar-color: #a7b8c8 transparent;
 }
@@ -468,21 +490,30 @@ body:not(.auth-body) {
     background: rgb(255 255 255 / 92%);
     box-shadow: 0 1px 0 #dce5ee;
     backdrop-filter: blur(16px);
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    display: flex;
+    align-items: center;
+    gap: 12px;
 }
 
 .topbar .theme-toggle,
-.topbar .nav-toggle { justify-self: start; }
+.topbar .nav-toggle {
+    flex: 0 0 auto;
+}
+
 .topbar .crumb {
-    justify-self: center;
+    flex: 1 1 auto;
     min-width: 0;
     max-width: min(42vw, 32rem);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+    text-align: center;
 }
-.topbar .user { justify-self: end; }
+
+.topbar .user {
+    flex: 0 0 auto;
+    margin-left: auto;
+}
 
 .user-menu {
     position: relative;
@@ -681,6 +712,77 @@ html[data-theme="dark"] textarea {
     overflow-wrap: anywhere;
 }
 
+/* Laravel's default paginator uses utility classes that are not loaded by the
+   public/marketing layouts. Keep those links readable and touch-friendly. */
+nav[role="navigation"][aria-label*="Pagination"],
+.pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-top: 18px;
+    color: var(--muted, #52687b);
+    font-size: 13px;
+}
+
+nav[role="navigation"][aria-label*="Pagination"] > div,
+.pagination > div {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+}
+
+nav[role="navigation"][aria-label*="Pagination"] p,
+.pagination p {
+    margin: 0;
+}
+
+nav[role="navigation"][aria-label*="Pagination"] a,
+nav[role="navigation"][aria-label*="Pagination"] span[aria-current],
+nav[role="navigation"][aria-label*="Pagination"] span[aria-disabled],
+.pagination a,
+.pagination span[aria-current],
+.pagination span[aria-disabled] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 40px;
+    min-height: 40px;
+    padding: 7px 11px;
+    border: 1px solid var(--line, #d7e0e8);
+    border-radius: 8px;
+    background: var(--white, #fff);
+    color: var(--text, #192f43);
+    text-decoration: none;
+}
+
+nav[role="navigation"][aria-label*="Pagination"] a:hover,
+.pagination a:hover {
+    border-color: var(--blue, #175aa8);
+    color: var(--blue, #175aa8);
+}
+
+nav[role="navigation"][aria-label*="Pagination"] span[aria-current],
+.pagination span[aria-current] {
+    border-color: var(--blue, #175aa8);
+    background: var(--blue, #175aa8);
+    color: #fff;
+}
+
+nav[role="navigation"][aria-label*="Pagination"] span[aria-disabled],
+.pagination span[aria-disabled] {
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+
+nav[role="navigation"][aria-label*="Pagination"] svg,
+.pagination svg {
+    width: 18px;
+    height: 18px;
+}
+
 /* Workspace navigation becomes a focusable drawer on smaller screens. */
 .nav-backdrop {
     position: fixed;
@@ -785,6 +887,15 @@ body.nav-open {
     }
 
     .topbar .user-name {
+        display: none;
+    }
+
+    .theme-toggle {
+        min-width: 38px;
+        padding-inline: 8px;
+    }
+
+    .theme-toggle span {
         display: none;
     }
 

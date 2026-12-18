@@ -4,7 +4,12 @@ document.documentElement.classList.add("js");
 
 const setupThemeToggle = () => {
     const root = document.documentElement;
-    const saved = localStorage.getItem("jw-theme");
+    let saved = null;
+    try {
+        saved = localStorage.getItem("jw-theme");
+    } catch {
+        // Storage can be disabled by privacy settings; the default theme still works.
+    }
     if (saved === "light" || saved === "dark") root.dataset.theme = saved;
 
     const topbar = document.querySelector(".topbar");
@@ -23,7 +28,11 @@ const setupThemeToggle = () => {
 
     button.addEventListener("click", () => {
         root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
-        localStorage.setItem("jw-theme", root.dataset.theme);
+        try {
+            localStorage.setItem("jw-theme", root.dataset.theme);
+        } catch {
+            // Keep the current page usable even when persistence is unavailable.
+        }
         update();
     });
     topbar.prepend(button);
@@ -54,7 +63,15 @@ const setupWorkspaceNavigation = () => {
         nav.classList.toggle("expanded", open);
         document.body.classList.toggle("nav-open", open);
         toggle.setAttribute("aria-expanded", String(open));
+        toggle.setAttribute(
+            "aria-label",
+            open ? "Close workspace navigation" : "Open workspace navigation",
+        );
         backdrop.setAttribute("aria-hidden", String(!open));
+        nav.setAttribute(
+            "aria-hidden",
+            String(isCompactViewport() && !open),
+        );
 
         if (open && isCompactViewport()) {
             nav.querySelector("a")?.focus({ preventScroll: true });
@@ -95,6 +112,8 @@ const setupWorkspaceNavigation = () => {
     window.addEventListener("resize", () => {
         if (!isCompactViewport()) setOpen(false);
     });
+
+    setOpen(false);
 };
 
 const setupPublicNavigation = () => {
@@ -106,7 +125,15 @@ const setupPublicNavigation = () => {
 
     const setOpen = (open, restoreFocus = false) => {
         toggle.setAttribute("aria-expanded", String(open));
+        toggle.setAttribute(
+            "aria-label",
+            open ? "Close navigation" : "Open navigation",
+        );
         nav.classList.toggle("is-open", open);
+        nav.setAttribute(
+            "aria-hidden",
+            String(window.matchMedia("(max-width: 800px)").matches && !open),
+        );
         if (!open && restoreFocus) toggle.focus({ preventScroll: true });
     };
 
@@ -126,6 +153,21 @@ const setupPublicNavigation = () => {
             setOpen(false, true);
         }
     });
+
+    document.addEventListener("click", (event) => {
+        if (!nav.classList.contains("is-open")) return;
+        if (!nav.contains(event.target) && !toggle.contains(event.target)) {
+            setOpen(false);
+        }
+    });
+
+    window.addEventListener("resize", () => {
+        if (window.matchMedia("(min-width: 801px)").matches) {
+            setOpen(false);
+        }
+    });
+
+    setOpen(false);
 };
 
 const markFormSubmitting = (form) => {
