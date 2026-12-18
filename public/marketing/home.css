@@ -749,6 +749,9 @@ h1 span {
     padding-top: 20px;
     align-self: flex-start;
 }
+.feature-card > .button {
+    margin-top: auto;
+}
 .two-col,
 .detail-grid {
     display: grid;

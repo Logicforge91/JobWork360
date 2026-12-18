@@ -503,7 +503,7 @@ body:not(.auth-body) {
 .topbar .crumb {
     flex: 1 1 auto;
     min-width: 0;
-    max-width: min(42vw, 32rem);
+    max-width: none;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -661,7 +661,7 @@ th {
 
 @media (max-width: 800px) {
     .shell { display: block; }
-    .topbar { min-height: 70px; padding-inline: 16px; grid-template-columns: auto minmax(0, 1fr) auto; }
+    .topbar { min-height: 70px; padding-inline: 16px; }
     .main { padding: 24px 16px; }
     .page-intro { align-items: stretch; flex-direction: column; margin-bottom: 24px; }
     .page-intro .button { width: 100%; }

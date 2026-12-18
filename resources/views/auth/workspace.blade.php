@@ -10,8 +10,10 @@
     <div class="workspace-list">
         @forelse ($sites as $site)
             <div class="workspace-tile">
-                <strong>{{ $site->name }}</strong
-                ><small>{{ $site->code }}</small>
+                <span
+                    ><strong>{{ $site->name }}</strong
+                    ><small>{{ $site->code }}</small></span
+                >
             </div>
         @empty
             <p>No active site grants.</p>

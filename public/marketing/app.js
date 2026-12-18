@@ -68,9 +68,12 @@ const setupWorkspaceNavigation = () => {
             open ? "Close workspace navigation" : "Open workspace navigation",
         );
         backdrop.setAttribute("aria-hidden", String(!open));
+        const drawerHidden = isCompactViewport() && !open;
+        sidebar.inert = drawerHidden;
+        sidebar.setAttribute("aria-hidden", String(drawerHidden));
         nav.setAttribute(
             "aria-hidden",
-            String(isCompactViewport() && !open),
+            String(drawerHidden),
         );
 
         if (open && isCompactViewport()) {
@@ -110,7 +113,9 @@ const setupWorkspaceNavigation = () => {
     });
 
     window.addEventListener("resize", () => {
-        if (!isCompactViewport()) setOpen(false);
+        if (!isCompactViewport() || toggle.getAttribute("aria-expanded") !== "true") {
+            setOpen(false);
+        }
     });
 
     setOpen(false);
