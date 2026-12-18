@@ -261,6 +261,17 @@ select {
     gap: 16px;
     margin-bottom: 25px;
 }
+.page-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    min-width: 0;
+}
+.page-actions > form {
+    margin: 0;
+}
 .eyebrow {
     margin: 0 0 7px;
     font-size: 10px;
@@ -684,6 +695,17 @@ summary {
     .page-intro {
         align-items: start;
         flex-direction: column;
+    }
+    .page-actions {
+        width: 100%;
+        justify-content: stretch;
+    }
+    .page-actions > .button,
+    .page-actions > form {
+        flex: 1 1 auto;
+    }
+    .page-actions > form .button {
+        width: 100%;
     }
     .main {
         padding: 16px;
