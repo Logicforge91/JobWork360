@@ -80,3 +80,14 @@
 .vm-nav .button {
     text-decoration: none;
 }
+
+@media (max-width: 640px) {
+    .vm-details {
+        grid-template-columns: 1fr;
+        gap: 0.3rem;
+    }
+
+    .vm-details dd {
+        margin-bottom: 0.7rem;
+    }
+}

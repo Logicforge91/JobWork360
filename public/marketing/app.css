@@ -447,7 +447,14 @@ body:not(.auth-body) {
 
 .topbar .theme-toggle,
 .topbar .nav-toggle { justify-self: start; }
-.topbar .crumb { justify-self: center; white-space: nowrap; }
+.topbar .crumb {
+    justify-self: center;
+    min-width: 0;
+    max-width: min(42vw, 32rem);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
 .topbar .user { justify-self: end; }
 
 .user-menu {
@@ -507,6 +514,34 @@ html[data-theme="dark"] .user-menu[open] summary { background: #20364a; }
 .error-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 24px 0; align-items: center; }
 .error-actions form { margin: 0; }
 .error-card > a:last-child { display: inline-block; margin-top: 4px; }
+
+.job-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 12px;
+    margin: 0 0 20px;
+}
+
+.job-actions > form.job-form {
+    display: flex;
+    flex: 1 1 32rem;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 12px;
+    min-width: 0;
+    margin: 0;
+}
+
+.job-actions > form.job-form label {
+    flex: 1 1 12rem;
+    min-width: 0;
+}
+
+.job-actions > form.job-form .button,
+.job-actions > .button {
+    flex: 0 1 auto;
+}
 
 .page-intro {
     margin-bottom: 34px;
@@ -758,5 +793,51 @@ body.nav-open {
         transition-duration: 0.01ms !important;
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
+    }
+}
+
+.copy-group {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.copy-tooltip {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 50%;
+    z-index: 10;
+    padding: 4px 10px;
+    transform: translateX(-50%);
+    border-radius: 6px;
+    background: var(--jw-navy, #17324d);
+    color: var(--jw-white, #fff);
+    font-size: 12px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.18s ease;
+}
+
+.copy-tooltip.visible {
+    opacity: 1;
+}
+
+@media (max-width: 800px) {
+    .job-actions {
+        align-items: stretch;
+    }
+
+    .job-actions > form.job-form,
+    .job-actions > .button {
+        flex-basis: 100%;
+        width: 100%;
+    }
+
+    .job-actions > form.job-form label,
+    .job-actions > form.job-form .button {
+        flex-basis: 100%;
+        width: 100%;
     }
 }

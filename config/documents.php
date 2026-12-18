@@ -3,6 +3,6 @@
 return [
     'enabled' => (bool) env('JW_DOCUMENTS_ENABLED', false),
     'downloads' => (bool) env('JW_DOCUMENTS_DOWNLOADS_ENABLED', false),
-    'root' => storage_path('app/private/compliance'),
-    'max_kb' => 5120,
+    'disk' => env('JW_DOCUMENTS_DISK', 'compliance'),
+    'max_kb' => (int) env('JW_DOCUMENTS_MAX_KB', 5120),
 ];

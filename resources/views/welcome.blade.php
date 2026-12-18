@@ -8,7 +8,7 @@
                 <h1>JobWork360</h1>
                 <p class="lead">Material traceability, quality, and reconciliation for manufacturing job-work.</p>
                 <div
-                    class="hero-actions d-flex flex-column flex-md-row align-items-center justify-content-center justify-content-md-start mt-4 gap-3"
+                    class="actions"
                 >
                     <a href="{{ route('demo') }}" class="button button-primary"
                         >Request a demo <span aria-hidden="true">→</span></a

@@ -110,4 +110,12 @@
         grid-template-columns: 1fr;
         gap: 5px;
     }
+    .mfg-chart-row {
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 8px 10px;
+    }
+    .mfg-chart-row progress {
+        grid-column: 1 / -1;
+        grid-row: 2;
+    }
 }

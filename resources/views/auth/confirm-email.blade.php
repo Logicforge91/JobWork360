@@ -27,8 +27,7 @@
         >
         <button
             type="button"
-            data-copy-email
-            data-email="{{ auth()->user()->email }}"
+            data-copy="{{ auth()->user()->email }}"
             aria-label="Copy email"
             class="copy-btn"
             style="

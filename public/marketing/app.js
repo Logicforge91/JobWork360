@@ -241,6 +241,39 @@ const setupCommandPalette = () => {
     shell.addEventListener("click", (event) => { if (event.target === shell) close(); });
 };
 
+const setupCopyToClipboard = () => {
+    for (const trigger of document.querySelectorAll("[data-copy]")) {
+        trigger.addEventListener("click", async () => {
+            const text = trigger.getAttribute("data-copy");
+            if (!text) return;
+
+            try {
+                if (navigator.clipboard?.writeText) {
+                    await navigator.clipboard.writeText(text);
+                } else {
+                    const helper = document.createElement("textarea");
+                    helper.value = text;
+                    helper.setAttribute("readonly", "");
+                    helper.style.position = "fixed";
+                    helper.style.opacity = "0";
+                    document.body.appendChild(helper);
+                    helper.select();
+                    document.execCommand("copy");
+                    helper.remove();
+                }
+            } catch {
+                return;
+            }
+
+            const tooltip = trigger.closest("[data-copy-group]")?.querySelector(".copy-tooltip");
+            tooltip?.classList.add("visible");
+            window.setTimeout(() => tooltip?.classList.remove("visible"), 1800);
+            trigger.setAttribute("aria-label", "Copied");
+            window.setTimeout(() => trigger.setAttribute("aria-label", "Copy email"), 1800);
+        });
+    }
+};
+
 const setupUserMenus = () => {
     // Some workspace layouts expose the logout form directly in the topbar.
     // Normalize those headers so every signed-in dashboard gets the same account menu.
@@ -281,6 +314,7 @@ setupPublicNavigation();
 setupForms();
 setupFeedback();
 setupCommandPalette();
+setupCopyToClipboard();
 setupUserMenus();
 document.addEventListener("click", (event) => {
     const link = event.target.closest("a[href]");
