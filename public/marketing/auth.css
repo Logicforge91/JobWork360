@@ -20,6 +20,10 @@
     display: flex;
     gap: 0.7rem;
     align-items: center;
+    min-width: 0;
+}
+.auth-header .brand span {
+    overflow-wrap: anywhere;
 }
 .auth-home,
 .auth-footer a,
@@ -243,6 +247,13 @@
     text-decoration: none;
     overflow-wrap: anywhere;
 }
+.workspace-tile > span {
+    min-width: 0;
+}
+.workspace-tile form {
+    flex: 0 0 auto;
+    margin: 0;
+}
 .workspace-tile small {
     display: block;
     font-size: 0.8rem;
@@ -296,6 +307,10 @@
     }
     .auth-home {
         font-size: 0.8rem;
+    }
+
+    .workspace-tile {
+        align-items: flex-start;
     }
 }
 @media (max-width: 360px) {

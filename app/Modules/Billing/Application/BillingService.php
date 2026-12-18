@@ -34,7 +34,8 @@ final class BillingService{
   try{return DB::transaction(function()use($r,$w,$vendor,$permissions,$operation,$i,$scope,$command){
    abort_unless(self::enabled()&&DB::table('tenants')->where('id',$w->tenant_id)->lockForUpdate()->first()?->status==='active',404);
    abort_unless($this->sessions->valid($r)&&$r->session()->get('mfa_passed')&&time()-(int)$r->session()->get('mfa_verified_at',0)<=config('billing.write_mfa_minutes')*60,403,'Complete MFA again.');
-   if($vendor){$fresh=$this->vendors->resolve($r->user()->id,$w->slug,(string)$w->vendor_id);abort_unless($this->same($fresh->vendor_membership_id,$w->vendor_membership_id)&&$this->repo->hasVendorGrant($fresh),403);}
+   if($vendor){$fresh=$this->vendors->resolve($r->user()->id,$w->slug,(string)$w->vendor_id);
+   abort_unless(\App\Modules\Tenancy\Application\Services\VendorRole::allows($fresh->portal_role,(string)$r->route()->getName()),403);abort_unless($this->same($fresh->vendor_membership_id,$w->vendor_membership_id)&&$this->repo->hasVendorGrant($fresh),403);}
    else{$fresh=$this->access->resolve($r->user()->id,$w->slug);$grants=$this->access->permissions($fresh->tenant_id,$fresh->membership_id);foreach($permissions as $p)abort_unless($p==='owner'?$grants->contains(TeamCatalogue::OWNER):JobService::can($grants,$p),403);}
    abort_unless($this->same($fresh->membership_id,$w->membership_id),403);
    $ctx=$scope($fresh);$key=$r->validate(['request_key'=>'required|uuid'])['request_key'];$op='billing.'.$operation;$hash=$this->hash($i);

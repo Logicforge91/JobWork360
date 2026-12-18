@@ -84,8 +84,8 @@ final class ReceiptRepository
         return $this->q($w, 'qc_rejections')->where('disposition_id', $disposition->id)->first();
     }
 
-    public function actions(object $w,object $rejection)
+    public function actions(object $w, object $rejection)
     {
-        return $this->q($w,'rework_orders')->where('rejection_id',$rejection->id)->whereIn('id',$this->q($w,'managed_qc_actions')->select('rework_id'));
+        return $this->q($w, 'rework_orders')->where('rejection_id', $rejection->id)->whereIn('id', $this->q($w, 'managed_qc_actions')->select('rework_id'));
     }
 }

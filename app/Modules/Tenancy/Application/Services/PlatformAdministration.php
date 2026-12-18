@@ -31,8 +31,15 @@ final class PlatformAdministration
                 }
                 [$ref,$tenant,$meta] = $write($data);
                 DB::table('platform_audit_events')->insert([
-                    'actor_user_id' => $r->user()->id, 'tenant_ref' => $tenant, 'action_code' => $action, 'correlation_id' => $key,
-                    'occurred_at' => now(), 'metadata_json' => json_encode($meta + ['reason' => $data['reason']], JSON_THROW_ON_ERROR),
+                    'tenant_id' => $tenant,
+                    'actor_user_id' => $r->user()->id,
+                    'action_code' => $action,
+                    'resource_type' => str_starts_with($action, 'tenant.') ? 'tenant' : 'platform',
+                    'resource_id' => (int) ($data['target_id'] ?? $tenant ?? 0),
+                    'correlation_id' => $key,
+                    'occurred_at' => now(),
+                    'reason' => $data['reason'] ?? null,
+                    'after_json' => json_encode($meta, JSON_THROW_ON_ERROR),
                 ]);
                 DB::table('platform_commands')->insert(['actor_user_id' => $r->user()->id, 'action_code' => $action, 'request_key' => $key, 'payload_hash' => $hash, 'result_ref' => (string) $ref, 'created_at' => now(), 'updated_at' => now()]);
 

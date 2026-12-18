@@ -30,16 +30,19 @@ final class ManufacturerWorkspace
         $warehouses=$this->q($w,'warehouses')->whereIn('site_id',$ids)->where('status','active')->count();
         $metrics=['Authorised sites'=>count($ids),'Active warehouses'=>$warehouses];
         $statuses=collect();
-        if($grants->contains('tenant.rpt-01.getDashboard')) {
-            if($grants->contains('tenant.job-01.listJobs')) {
+        if($grants->contains('tenant.rpt-01.getDashboard')||$grants->contains(TeamCatalogue::OWNER)) {
+            if($grants->contains('tenant.job-01.listJobs')||$grants->contains(TeamCatalogue::OWNER)) {
                 $jobs=$this->q($w,'job_orders')->whereIn('site_id',$ids);
                 $metrics['Job records']=(clone $jobs)->count();
                 $statuses=$jobs->select('status',DB::raw('COUNT(*) as total'))->groupBy('status')->orderBy('status')->get();
             }
             foreach(['dispatches'=>['tenant.dsp-01.listDispatchs','Dispatch records'],'material_receipts'=>['tenant.rcv-01.listReceipts','Receipt records']] as $table=>[$permission,$label]) {
-                if(!$grants->contains($permission)) continue;
+                if(!$grants->contains($permission)&&!$grants->contains(TeamCatalogue::OWNER)) continue;
                 $metrics[$label]=$this->q($w,$table)->whereIn('job_id',$this->q($w,'job_orders')->whereIn('site_id',$ids)->select('id'))->whereIn('warehouse_id',$this->q($w,'warehouses')->whereIn('site_id',$ids)->select('id'))->count();
             }
+        }
+        if($grants->contains('tenant.mas-02.listStockBalances')||$grants->contains(TeamCatalogue::OWNER)) {
+            $metrics['Stock balance records']=$this->q($w,'stock_balances')->whereIn('location_id',$this->q($w,'stock_locations')->whereIn('site_id',$ids)->select('id'))->count();
         }
         // Own organisation changes only. No audit payloads or other actors' data.
         $recent=$this->q($w,'audit_events')->where('membership_id',$w->membership_id)->where('action_code','like','manufacturer.%')->where(fn($q)=>$q->whereIn('site_id',$ids)->orWhereNull('site_id'))->select('action_code','occurred_at')->orderByDesc('id')->limit(8)->get();

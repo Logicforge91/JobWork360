@@ -436,6 +436,9 @@ h1 span {
     border-radius: 12px;
     padding: 24px;
     min-width: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
 }
 .feature-icon {
     display: inline-grid;
@@ -742,7 +745,12 @@ h1 span {
 }
 .card-link {
     display: inline-block;
-    margin-top: 20px;
+    margin-top: auto;
+    padding-top: 20px;
+    align-self: flex-start;
+}
+.feature-card > .button {
+    margin-top: auto;
 }
 .two-col,
 .detail-grid {

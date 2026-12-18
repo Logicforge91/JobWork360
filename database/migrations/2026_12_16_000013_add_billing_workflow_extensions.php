@@ -124,7 +124,7 @@ return new class extends Migration
             $t->unsignedInteger('row_version')->default(1);
             $t->unique(['tenant_id', 'id'], 'mbp_tid');
             $t->unique(['tenant_id', 'invoice_id', 'reference'], 'mbp_ref');
-            $fk($t,'mbp',['invoice_id' => 'vendor_invoices', 'created_by' => 'tenant_memberships', 'reviewed_by' => 'tenant_memberships', 'payment_id' => 'vendor_payments']);
+            $fk($t, 'mbp', ['invoice_id' => 'vendor_invoices', 'created_by' => 'tenant_memberships', 'reviewed_by' => 'tenant_memberships', 'payment_id' => 'vendor_payments']);
         });
     }
 

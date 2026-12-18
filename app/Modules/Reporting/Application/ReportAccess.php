@@ -61,8 +61,8 @@ final class ReportAccess
         $u = DB::table('users')->where('id', $m->user_id)->where('status', 'active')->whereNotNull('email_verified_at')->whereNotNull('mfa_confirmed_at')->first() ?? abort(403);
         $t = DB::table('tenants')->where('id', $slot->tenant_id)->where('status', 'active')->first() ?? abort(403);
         $w = $this->access->resolve($u->id, $t->slug);
-        abort_unless((string) $w->membership_id === (string) $slot->membership_id,403);
-        $this->assertPermission($w,'rpt-05.manageSchedules');
+        abort_unless((string) $w->membership_id === (string) $slot->membership_id, 403);
+        $this->assertPermission($w, 'rpt-05.manageSchedules');
 
         return $w;
     }

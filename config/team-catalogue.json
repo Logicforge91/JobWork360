@@ -240,10 +240,12 @@
     "tenant.cmp-01.previewChallanParticulars": "Preview challan particulars",
     "tenant.cmp-02.listComplianceMovements": "List compliance movements",
     "tenant.cmp-02.listComplianceReviews": "List compliance reviews",
-    "tenant.cmp-02.reviewComplianceMovement": "Review compliance movement",
+    "tenant.cmp-02.reviewComplianceMovement": "Review compliance movement"
+  },
+  "DOC": {
     "tenant.doc-01.view": "View compliance documents",
-    "tenant.doc-01.upload": "Upload compliance documents",
-    "tenant.doc-01.review": "Review compliance documents",
+    "tenant.doc-01.upload": "Create and upload compliance documents",
+    "tenant.doc-01.review": "Independently review document versions",
     "tenant.doc-01.download": "Download compliance documents",
     "tenant.doc-01.audit": "View compliance document audit history",
     "tenant.gst-01.view": "View GST preparation",

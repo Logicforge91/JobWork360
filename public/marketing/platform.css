@@ -27,6 +27,7 @@ body {
 }
 a {
     color: var(--blue);
+    text-decoration: none;
     text-underline-offset: 3px;
 }
 a:focus-visible,
@@ -148,6 +149,70 @@ select {
     padding: 12px clamp(16px, 3vw, 34px);
     gap: 14px;
 }
+
+/* Shared authenticated header: compact, readable and consistent across roles. */
+.topbar {
+    min-height: 76px;
+    padding: 12px clamp(18px, 3vw, 44px);
+    background: color-mix(in srgb, #ffffff 92%, transparent);
+    border-bottom: 1px solid #dbe5ee;
+    box-shadow: 0 8px 24px rgb(16 42 67 / 5%);
+    backdrop-filter: blur(18px);
+}
+.topbar .crumb {
+    font-size: 13px;
+    font-weight: 650;
+    letter-spacing: .01em;
+    color: #526b82;
+}
+.topbar .nav-toggle,
+.topbar .theme-toggle {
+    border: 1px solid #d5e1eb;
+    border-radius: 999px;
+    background: #fff;
+    color: #16344e;
+    min-height: 40px;
+    padding: 0 14px;
+}
+.topbar .nav-toggle:hover,
+.topbar .theme-toggle:hover { border-color: #72b8e8; background: #f5faff; }
+.topbar .user { gap: 8px; }
+.topbar .user-menu summary { border: 1px solid transparent; padding: 5px 10px 5px 6px; }
+.topbar .user-menu summary:hover,
+.topbar .user-menu[open] summary { border-color: #d6e3ed; }
+.topbar .user-menu summary::after { content: none; }
+.topbar .user-menu-panel { min-width: 210px; margin-top: 2px; }
+.topbar .user-menu-panel::before { content: 'ACCOUNT'; display: block; padding: 5px 10px 8px; color: #7890a3; font-size: 10px; font-weight: 800; letter-spacing: .12em; }
+@media (max-width: 700px) {
+    .topbar { min-height: 68px; padding-inline: 14px; }
+    .topbar .crumb { max-width: 42vw; overflow: hidden; text-overflow: ellipsis; }
+    .topbar .user-name { display: none; }
+}
+
+/* Fresh workspace shell */
+.shell { background: #f4f7fb; }
+.sidebar {
+    width: 272px;
+    background: linear-gradient(180deg, #102f4b 0%, #0b243c 58%, #091d31 100%);
+    border-right: 1px solid rgb(255 255 255 / 8%);
+    padding: 22px 14px 16px;
+}
+.brand { padding: 4px 10px 30px; color: #fff; }
+.brand-mark { width: 48px; height: 48px; background: #fff; color: #123653; border-radius: 15px; }
+.brand small { color: #8fb8d6; letter-spacing: .15em; }
+.sidebar nav { display: grid; gap: 3px; }
+.nav-label { margin: 18px 12px 7px; font-size: 10px; letter-spacing: .15em; color: #8db3cf; }
+.sidebar nav a { min-height: 43px; margin: 0; padding: 11px 13px; border: 1px solid transparent; border-radius: 12px; color: #d7e6f2; font-size: 14px; }
+.sidebar nav a:hover { background: rgb(104 178 229 / 12%); border-color: rgb(132 197 238 / 16%); transform: none; }
+.sidebar nav a[aria-current] { background: linear-gradient(100deg, #2f6a92, #245575); border-color: #4f9dd0; box-shadow: 0 8px 22px rgb(0 0 0 / 15%); color: #fff; }
+.sidebar-foot { margin: auto 8px 0; padding: 14px 10px 4px; border-top: 1px solid rgb(255 255 255 / 12%); color: #d6e6f1; font-size: 12px; }
+.sidebar-foot small { color: #8fb3cb; }
+.topbar { min-height: 78px; padding-inline: clamp(18px, 4vw, 52px); background: rgb(255 255 255 / 88%); border-bottom: 1px solid #d9e4ee; box-shadow: 0 10px 28px rgb(15 42 68 / 6%); }
+.topbar .crumb { color: #567087; font-weight: 650; }
+.topbar .user-menu summary { background: #f5f8fb; border-color: #dbe6ef; }
+.topbar .user-menu summary:hover, .topbar .user-menu[open] summary { background: #eaf4fb; border-color: #93c9ea; }
+.main { padding-top: clamp(28px, 4vw, 52px); }
+@media (max-width: 900px) { .sidebar { width: 248px; } }
 .crumb {
     font-size: 13px;
     color: var(--muted);
@@ -195,6 +260,17 @@ select {
     align-items: center;
     gap: 16px;
     margin-bottom: 25px;
+}
+.page-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    min-width: 0;
+}
+.page-actions > form {
+    margin: 0;
 }
 .eyebrow {
     margin: 0 0 7px;
@@ -620,6 +696,17 @@ summary {
         align-items: start;
         flex-direction: column;
     }
+    .page-actions {
+        width: 100%;
+        justify-content: stretch;
+    }
+    .page-actions > .button,
+    .page-actions > form {
+        flex: 1 1 auto;
+    }
+    .page-actions > form .button {
+        width: 100%;
+    }
     .main {
         padding: 16px;
     }
@@ -781,4 +868,12 @@ summary {
     .platform-body .topbar { min-height: 70px; padding-inline: 16px; }
     .platform-body .main { padding: 24px 16px; }
     .platform-body .page-intro { margin-bottom: 24px; }
+}
+
+/* Final shell contract for layouts that load platform.css without app.css. */
+@media (min-width: 801px) {
+    .shell { display: grid !important; grid-template-columns: 272px minmax(0, 1fr) !important; min-height: 100vh; }
+    .sidebar { position: sticky !important; width: auto !important; height: 100vh !important; max-height: 100vh !important; transform: none !important; }
+    .workspace { min-width: 0; width: 100%; }
+    .main { width: 100%; min-width: 0; }
 }

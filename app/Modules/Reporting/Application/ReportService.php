@@ -40,7 +40,7 @@ final class ReportService
             $f['vendor_id'] = (string) $f['vendor_id'];
         }
 
-return $f;
+        return $f;
     }
 
     public function run(object $w, string $code, array $input, bool $vendor = false): array
@@ -80,7 +80,7 @@ return $f;
                 return 'no_closed_date';
             }
 
-return substr($j->closed_at, 0, 10) <= $rev->due_date ? 'closed_on_time' : 'closed_late';
+            return substr($j->closed_at, 0, 10) <= $rev->due_date ? 'closed_on_time' : 'closed_late';
         }
         if (in_array($j->status, ['draft', 'cancelled', 'rejected'], true)) {
             return 'not_applicable';
@@ -100,7 +100,7 @@ return substr($j->closed_at, 0, 10) <= $rev->due_date ? 'closed_on_time' : 'clos
             return null;
         }
 
-return bcdiv(bcmul((string) $n, '100', $scale + 2), (string) $d, 2);
+        return bcdiv(bcmul((string) $n, '100', $scale + 2), (string) $d, 2);
     }
 
     private function jobReport(object $w, array $f): array
@@ -279,14 +279,14 @@ return bcdiv(bcmul((string) $n, '100', $scale + 2), (string) $d, 2);
             $percent = null;
             if ($cost && $covered) {
                 $revenue = M::money((string) $cost->revenue_net);
-                $out = M::add($expected,(string) $cost->other_cost_net);
-                $profit = bcsub($revenue,$out,2);
-                $percent = $revenue === '0.00' ? null : bcdiv(bcmul($profit,'100',4),$revenue,2);
+                $out = M::add($expected, (string) $cost->other_cost_net);
+                $profit = bcsub($revenue, $out, 2);
+                $percent = $revenue === '0.00' ? null : bcdiv(bcmul($profit, '100', 4), $revenue, 2);
                 $complete++;
             }
-            $rows[] = ['job_id' => (string) $j->id, 'vendor' => $this->vendorName($w,$j->vendor_id), 'expected_vendor' => $covered ? $expected : null, 'approved_vendor_net' => $actual, 'revenue' => $cost?->revenue_net, 'other_cost' => $cost?->other_cost_net, 'estimate' => $profit, 'margin_percent' => $percent, 'status' => ! $covered ? 'Incomplete eligibility' : (! $cost ? 'No approved assumptions' : 'Estimated'), 'assumption_version' => $cost?->version];
+            $rows[] = ['job_id' => (string) $j->id, 'vendor' => $this->vendorName($w, $j->vendor_id), 'expected_vendor' => $covered ? $expected : null, 'approved_vendor_net' => $actual, 'revenue' => $cost?->revenue_net, 'other_cost' => $cost?->other_cost_net, 'estimate' => $profit, 'margin_percent' => $percent, 'status' => ! $covered ? 'Incomplete eligibility' : (! $cost ? 'No approved assumptions' : 'Estimated'), 'assumption_version' => $cost?->version];
         }
 
-        return $this->present(['job_id' => 'Job ID', 'vendor' => 'Vendor', 'expected_vendor' => 'Eligible vendor net INR', 'approved_vendor_net' => 'Approved billed net INR', 'revenue' => 'Estimated revenue net INR', 'other_cost' => 'Estimated other cost INR', 'estimate' => 'Estimated contribution INR', 'margin_percent' => 'Estimated margin %', 'status' => 'Coverage', 'assumption_version' => 'Assumptions version'],$rows,['Closed jobs' => count($rows), 'Complete estimates' => $complete],'Estimated contribution only: independently approved manually supplied revenue less other estimated cost and frozen eligible vendor net. Not actual profitability, tax-inclusive cost or GL. Missing coverage/assumptions blank.');
+        return $this->present(['job_id' => 'Job ID', 'vendor' => 'Vendor', 'expected_vendor' => 'Eligible vendor net INR', 'approved_vendor_net' => 'Approved billed net INR', 'revenue' => 'Estimated revenue net INR', 'other_cost' => 'Estimated other cost INR', 'estimate' => 'Estimated contribution INR', 'margin_percent' => 'Estimated margin %', 'status' => 'Coverage', 'assumption_version' => 'Assumptions version'], $rows, ['Closed jobs' => count($rows), 'Complete estimates' => $complete], 'Estimated contribution only: independently approved manually supplied revenue less other estimated cost and frozen eligible vendor net. Not actual profitability, tax-inclusive cost or GL. Missing coverage/assumptions blank.');
     }
 }

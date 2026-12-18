@@ -5,7 +5,6 @@
                 ><img
                     src="/logo.svg"
                     alt="JobWork360"
-                    aria-hidden="true"
                     style="height: 38px; width: auto; display: block"
             /></a>
             <p>Industrial job-work, connected.</p>

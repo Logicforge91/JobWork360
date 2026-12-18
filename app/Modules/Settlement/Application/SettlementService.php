@@ -415,35 +415,35 @@ final class SettlementService
             $invoices[] = ['invoice' => $invoice, 'balance' => $b, 'schedule' => $s, 'bucket' => $bucket];
             $entries[] = ['date' => $invoice->invoice_date, 'type' => 'invoice', 'ref' => $invoice->invoice_ref, 'increase' => $b['gross'], 'decrease' => '0.00', 'id' => 'I'.$invoice->id];
             foreach ($this->billRepo->credits($w, $invoice)->get() as $c) {
-                $entries[] = ['date' => $c->effective_on, 'type' => 'reducing_note', 'ref' => $c->credit_ref, 'increase' => '0.00', 'decrease' => M::add((string) $c->net_amount,(string) $c->tax_amount), 'id' => 'C'.$c->id];
+                $entries[] = ['date' => $c->effective_on, 'type' => 'reducing_note', 'ref' => $c->credit_ref, 'increase' => '0.00', 'decrease' => M::add((string) $c->net_amount, (string) $c->tax_amount), 'id' => 'C'.$c->id];
             }
         }
         $cashOut = $cashReversed = '0.00';
         foreach ($payments as $p) {
-            $original = $p->reversal_of_id === null ? $p : $this->repo->payment($w,$a,(string) $p->reversal_of_id);
-            $v = $this->projection->original($w,$original);
+            $original = $p->reversal_of_id === null ? $p : $this->repo->payment($w, $a, (string) $p->reversal_of_id);
+            $v = $this->projection->original($w, $original);
             if ($p->reversal_of_id === null) {
-                $cashOut = M::add($cashOut,(string) $p->amount);
-                $advance = M::add($advance,$v['available']);
+                $cashOut = M::add($cashOut, (string) $p->amount);
+                $advance = M::add($advance, $v['available']);
                 $cash[] = $v;
                 $entries[] = ['date' => $p->paid_on, 'type' => 'payment', 'ref' => $p->external_ref, 'increase' => '0.00', 'decrease' => M::money((string) $p->amount), 'id' => 'P'.$p->id];
             } else {
-                abort_unless($this->same($v['reversal']?->id,$p->id),409);
-                $cashReversed = M::add($cashReversed,(string) $p->amount);
+                abort_unless($this->same($v['reversal']?->id, $p->id), 409);
+                $cashReversed = M::add($cashReversed, (string) $p->amount);
                 $entries[] = ['date' => $p->paid_on, 'type' => 'payment_reversal', 'ref' => $p->external_ref, 'increase' => M::money((string) $p->amount), 'decrease' => '0.00', 'id' => 'R'.$p->id];
             }
         }
-        $netCash = M::sub($cashOut,$cashReversed);
-        abort_unless($netCash === M::add($paid,$advance),409,'Settlement cash and allocation totals do not reconcile.');
-        $netPosition = bcsub($outstanding,$advance,2);
-        usort($entries,fn ($x,$y) => [$x['date'], $x['id']] <=> [$y['date'], $y['id']]);
+        $netCash = M::sub($cashOut, $cashReversed);
+        abort_unless($netCash === M::add($paid, $advance), 409, 'Settlement cash and allocation totals do not reconcile.');
+        $netPosition = bcsub($outstanding, $advance, 2);
+        usort($entries, fn ($x, $y) => [$x['date'], $x['id']] <=> [$y['date'], $y['id']]);
         $running = '0.00';
         foreach ($entries as &$e) {
-            $running = bcsub(bcadd($running,$e['increase'],2),$e['decrease'],2);
+            $running = bcsub(bcadd($running, $e['increase'], 2), $e['decrease'], 2);
             $e['running'] = $running;
         }unset($e);
-        abort_unless(bccomp($running,$netPosition,2) === 0,409,'Statement and balance totals differ.');
-        $summary = compact('gross','credited','paid','outstanding','advance','netCash','netPosition');
+        abort_unless(bccomp($running, $netPosition, 2) === 0, 409, 'Statement and balance totals differ.');
+        $summary = compact('gross', 'credited', 'paid', 'outstanding', 'advance', 'netCash', 'netPosition');
 
         return compact('invoices','cash','entries','ageing','summary');
     }

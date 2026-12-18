@@ -71,7 +71,7 @@ final class ReconciliationService
             $n = $this->add($n, $this->u($v));
         }
 
-return $n;
+        return $n;
     }
 
     private function signed(int $v): string
@@ -322,7 +322,7 @@ return $n;
                     $issues[] = 'Multiple inspections on receipt '.$r->id;
                 }
 
-continue;
+                continue;
             }
             if ($ds->count() !== 1 || $ins->count() !== 1 || $ins->first()->status !== 'posted' || (int) $ds->first()->reversal_flag !== 0 || ! $this->same($ins->first()->id, $ds->first()->inspection_id)) {
                 $issues[] = 'Unsupported QC/reversal state on receipt '.$r->id;
@@ -382,7 +382,7 @@ continue;
                     $blocked[] = 'Pending disposition '.$d->id;
                 }
 
-continue;
+                continue;
             }
             $loc = $this->q($w, 'stock_locations')->where('id', $d->location_id)->first();
             $qty = $this->u($d->base_quantity);
@@ -712,32 +712,32 @@ continue;
             abort_unless($report['blockers'] === [], 409, 'Closure blocked: '.implode(' | ', array_slice($report['blockers'], 0, 5)));
             $hash = $this->hash($report);
             abort_unless(hash_equals($hash, $i['snapshot_hash']), 409, 'Reconciliation changed; reload.');
-            $id = $this->insert($w,'managed_job_closure_requests',['job_id' => $job->id, 'created_by' => $w->membership_id, 'job_version' => $job->row_version, 'snapshot' => json_encode($report,JSON_THROW_ON_ERROR), 'snapshot_hash' => $hash, 'reason' => $i['reason']]);
-            $this->audit($r,$w,$job,'job_closure_request',$id,'closure.requested',$i['reason']);
+            $id = $this->insert($w, 'managed_job_closure_requests', ['job_id' => $job->id, 'created_by' => $w->membership_id, 'job_version' => $job->row_version, 'snapshot' => json_encode($report, JSON_THROW_ON_ERROR), 'snapshot_hash' => $hash, 'reason' => $i['reason']]);
+            $this->audit($r, $w, $job, 'job_closure_request', $id, 'closure.requested', $i['reason']);
 
             return $id;
         });
     }
 
-    public function reviewClosure(Request $r,object $w,string $jobId,string $id,array $i): string
+    public function reviewClosure(Request $r, object $w, string $jobId, string $id, array $i): string
     {
-        return $this->write($r,$w,'rec-03.closeJob','closure.review.'.$id,$jobId,$i,function ($w,$job) use ($r,$id,$i) {
-            $request = $this->repo->closures($w,$job)->where('id',$id)->first() ?? abort(404);
-            $this->guard($request,$i['version'],'submitted');
+        return $this->write($r, $w, 'rec-03.closeJob', 'closure.review.'.$id, $jobId, $i, function ($w, $job) use ($r, $id, $i) {
+            $request = $this->repo->closures($w, $job)->where('id', $id)->first() ?? abort(404);
+            $this->guard($request, $i['version'], 'submitted');
             $this->open($job);
-            $maker = $this->same($request->created_by,$w->membership_id);
-            abort_unless($i['decision'] === 'withdraw' ? $maker : ! $maker,403,'Independent checker or original maker withdrawal required.');
+            $maker = $this->same($request->created_by, $w->membership_id);
+            abort_unless($i['decision'] === 'withdraw' ? $maker : ! $maker, 403, 'Independent checker or original maker withdrawal required.');
             $fields = ['status' => $i['decision'] === 'withdraw' ? 'withdrawn' : 'rejected', 'reviewed_by' => $w->membership_id, 'review_reason' => $i['reason'], 'row_version' => DB::raw('row_version+1'), 'updated_at' => now()];
             if ($i['decision'] === 'approve') {
                 $this->policy($w);
-                $report = $this->report($w,$job);
-                abort_unless($report['blockers'] === [] && $this->same($request->job_version,$job->row_version) && hash_equals($request->snapshot_hash,$this->hash($report)),409,'Closure blocked or snapshot changed; reject/withdraw and refresh.');
-                $closure = $this->insert($w,'job_closures',['job_id' => $job->id, 'snapshot_at' => now(), 'snapshot_json' => json_encode($report,JSON_THROW_ON_ERROR), 'decision' => 'closed', 'reason' => $request->reason.' | Approved: '.$i['reason'], 'approved_by' => $w->membership_id]);
-                $this->repo->jobs($w)->where('id',$job->id)->update(['status' => 'closed', 'closed_at' => now(), 'row_version' => DB::raw('row_version+1'), 'updated_at' => now()]);
+                $report = $this->report($w, $job);
+                abort_unless($report['blockers'] === [] && $this->same($request->job_version, $job->row_version) && hash_equals($request->snapshot_hash, $this->hash($report)), 409, 'Closure blocked or snapshot changed; reject/withdraw and refresh.');
+                $closure = $this->insert($w, 'job_closures', ['job_id' => $job->id, 'snapshot_at' => now(), 'snapshot_json' => json_encode($report, JSON_THROW_ON_ERROR), 'decision' => 'closed', 'reason' => $request->reason.' | Approved: '.$i['reason'], 'approved_by' => $w->membership_id]);
+                $this->repo->jobs($w)->where('id', $job->id)->update(['status' => 'closed', 'closed_at' => now(), 'row_version' => DB::raw('row_version+1'), 'updated_at' => now()]);
                 $fields['status'] = 'approved';
                 $fields['closure_id'] = $closure;
             }
-            $this->repo->closures($w,$job)->where('id',$id)->update($fields);
+            $this->repo->closures($w, $job)->where('id', $id)->update($fields);
             $this->audit($r,$w,$job,'job_closure_request',$id,'closure.'.$i['decision'],$i['reason']);
 
             return $id;

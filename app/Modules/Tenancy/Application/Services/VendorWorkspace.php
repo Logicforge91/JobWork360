@@ -14,7 +14,7 @@ final class VendorWorkspace
    ->join('vendor_contacts as c',fn($j)=>$j->on('c.id','=','vm.contact_id')->on('c.vendor_id','=','vm.vendor_id')->on('c.tenant_id','=','vm.tenant_id'))
    ->join('users as u','u.id','=','m.user_id')->whereColumn('c.email','u.email')
    ->where('m.user_id',$user)->where('m.status','active')->whereNull('m.revoked_at')->where('vm.status','active')->where('v.status','active')->where('t.status','active')->where('c.status','active')->where('u.status','active')
-   ->select('t.slug','t.legal_name','vm.tenant_id','vm.vendor_id','vm.id as vendor_membership_id','m.id as membership_id','v.display_name','c.name as contact_name','c.email as contact_email','c.phone')->get();
+   ->select('t.slug','t.legal_name','vm.tenant_id','vm.vendor_id','vm.portal_role','vm.id as vendor_membership_id','m.id as membership_id','v.display_name','c.name as contact_name','c.email as contact_email','c.phone')->get();
  }
  public function resolve(int|string $user,string $slug,string $vendor): object {
   return $this->list($user)->first(fn($w)=>$w->slug===$slug && (string)$w->vendor_id===$vendor)??abort(404);
@@ -51,6 +51,7 @@ final class VendorWorkspace
    DB::table('tenants')->where('id',$w->tenant_id)->lockForUpdate()->first();
    abort_unless(app(SessionRegistry::class)->valid($r) && $r->session()->get('mfa_passed'),403);
    $fresh=$this->resolve($r->user()->id,$w->slug,(string)$w->vendor_id);
+   abort_unless(\App\Modules\Tenancy\Application\Services\VendorRole::allows($fresh->portal_role,(string)$r->route()->getName()),403);
    abort_unless((string)$fresh->vendor_membership_id===(string)$w->vendor_membership_id,403);
    $this->allocation($fresh,$id);
    DB::table('dispatch_allocations')->where('tenant_id',$w->tenant_id)->where('id',$id)->lockForUpdate()->first();
@@ -73,6 +74,6 @@ final class VendorWorkspace
    DB::table('audit_events')->insert(['tenant_id'=>$w->tenant_id,'actor_user_id'=>$r->user()->id,'membership_id'=>$w->membership_id,'action_code'=>'vendor.receipt.reported','resource_type'=>'vendor_receipt_report','resource_id'=>$report,'correlation_id'=>(string)Str::uuid(),'occurred_at'=>now()]);
   },3);
  }
- public function metrics(object $w): array { return ['Assigned published jobs'=>$this->jobsQuery($w)->count(),'Posted allocations'=>$this->allocationQuery($w)->count(),'Reported allocations'=>$this->allocationQuery($w)->join('vendor_receipt_reports as r',fn($j)=>$j->on('r.dispatch_allocation_id','=','a.id')->on('r.tenant_id','=','a.tenant_id'))->count()]; }
+ public function metrics(object $w): array { if(!VendorRole::allows($w->portal_role,'vendor.dispatches')) return ['Assigned published jobs'=>$this->jobsQuery($w)->count()]; return ['Assigned published jobs'=>$this->jobsQuery($w)->count(),'Posted allocations'=>$this->allocationQuery($w)->count(),'Reported allocations'=>$this->allocationQuery($w)->join('vendor_receipt_reports as r',fn($j)=>$j->on('r.dispatch_allocation_id','=','a.id')->on('r.tenant_id','=','a.tenant_id'))->count()]; }
  public function notifications(object $w) { return DB::table('notification_deliveries')->where('tenant_id',$w->tenant_id)->where('recipient_id',$w->membership_id)->when(\Illuminate\Support\Facades\Schema::hasTable('managed_notification_messages'),fn($q)=>$q->whereNotIn('id',DB::table('managed_notification_messages')->where('tenant_id',$w->tenant_id)->select('delivery_id')))->select('channel','status','created_at','delivered_at')->orderByDesc('id')->paginate(20); }
 }

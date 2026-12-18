@@ -63,7 +63,7 @@ final class BillingRepository
             $q->where('vendor_id', $w->vendor_id);
         }
 
-return $q;
+        return $q;
     }
 
     public function invoice(object $w, string $id, bool $vendor = false): object
@@ -126,6 +126,6 @@ return $q;
 
     public function hasVendorGrant(object $w): bool
     {
-        return isset($w->vendor_membership_id) && $this->q($w,'managed_vendor_billing_grants')->where('vendor_membership_id',$w->vendor_membership_id)->where('status','active')->exists();
+        return isset($w->vendor_membership_id) && $this->q($w, 'managed_vendor_billing_grants')->where('vendor_membership_id', $w->vendor_membership_id)->where('status', 'active')->exists();
     }
 }

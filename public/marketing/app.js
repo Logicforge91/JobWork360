@@ -4,7 +4,12 @@ document.documentElement.classList.add("js");
 
 const setupThemeToggle = () => {
     const root = document.documentElement;
-    const saved = localStorage.getItem("jw-theme");
+    let saved = null;
+    try {
+        saved = localStorage.getItem("jw-theme");
+    } catch {
+        // Storage can be disabled by privacy settings; the default theme still works.
+    }
     if (saved === "light" || saved === "dark") root.dataset.theme = saved;
 
     const topbar = document.querySelector(".topbar");
@@ -23,7 +28,11 @@ const setupThemeToggle = () => {
 
     button.addEventListener("click", () => {
         root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
-        localStorage.setItem("jw-theme", root.dataset.theme);
+        try {
+            localStorage.setItem("jw-theme", root.dataset.theme);
+        } catch {
+            // Keep the current page usable even when persistence is unavailable.
+        }
         update();
     });
     topbar.prepend(button);
@@ -54,7 +63,18 @@ const setupWorkspaceNavigation = () => {
         nav.classList.toggle("expanded", open);
         document.body.classList.toggle("nav-open", open);
         toggle.setAttribute("aria-expanded", String(open));
+        toggle.setAttribute(
+            "aria-label",
+            open ? "Close workspace navigation" : "Open workspace navigation",
+        );
         backdrop.setAttribute("aria-hidden", String(!open));
+        const drawerHidden = isCompactViewport() && !open;
+        sidebar.inert = drawerHidden;
+        sidebar.setAttribute("aria-hidden", String(drawerHidden));
+        nav.setAttribute(
+            "aria-hidden",
+            String(drawerHidden),
+        );
 
         if (open && isCompactViewport()) {
             nav.querySelector("a")?.focus({ preventScroll: true });
@@ -93,8 +113,12 @@ const setupWorkspaceNavigation = () => {
     });
 
     window.addEventListener("resize", () => {
-        if (!isCompactViewport()) setOpen(false);
+        if (!isCompactViewport() || toggle.getAttribute("aria-expanded") !== "true") {
+            setOpen(false);
+        }
     });
+
+    setOpen(false);
 };
 
 const setupPublicNavigation = () => {
@@ -106,7 +130,15 @@ const setupPublicNavigation = () => {
 
     const setOpen = (open, restoreFocus = false) => {
         toggle.setAttribute("aria-expanded", String(open));
+        toggle.setAttribute(
+            "aria-label",
+            open ? "Close navigation" : "Open navigation",
+        );
         nav.classList.toggle("is-open", open);
+        nav.setAttribute(
+            "aria-hidden",
+            String(window.matchMedia("(max-width: 800px)").matches && !open),
+        );
         if (!open && restoreFocus) toggle.focus({ preventScroll: true });
     };
 
@@ -126,6 +158,21 @@ const setupPublicNavigation = () => {
             setOpen(false, true);
         }
     });
+
+    document.addEventListener("click", (event) => {
+        if (!nav.classList.contains("is-open")) return;
+        if (!nav.contains(event.target) && !toggle.contains(event.target)) {
+            setOpen(false);
+        }
+    });
+
+    window.addEventListener("resize", () => {
+        if (window.matchMedia("(min-width: 801px)").matches) {
+            setOpen(false);
+        }
+    });
+
+    setOpen(false);
 };
 
 const markFormSubmitting = (form) => {
@@ -241,12 +288,81 @@ const setupCommandPalette = () => {
     shell.addEventListener("click", (event) => { if (event.target === shell) close(); });
 };
 
+const setupCopyToClipboard = () => {
+    for (const trigger of document.querySelectorAll("[data-copy]")) {
+        trigger.addEventListener("click", async () => {
+            const text = trigger.getAttribute("data-copy");
+            if (!text) return;
+
+            try {
+                if (navigator.clipboard?.writeText) {
+                    await navigator.clipboard.writeText(text);
+                } else {
+                    const helper = document.createElement("textarea");
+                    helper.value = text;
+                    helper.setAttribute("readonly", "");
+                    helper.style.position = "fixed";
+                    helper.style.opacity = "0";
+                    document.body.appendChild(helper);
+                    helper.select();
+                    document.execCommand("copy");
+                    helper.remove();
+                }
+            } catch {
+                return;
+            }
+
+            const tooltip = trigger.closest("[data-copy-group]")?.querySelector(".copy-tooltip");
+            tooltip?.classList.add("visible");
+            window.setTimeout(() => tooltip?.classList.remove("visible"), 1800);
+            trigger.setAttribute("aria-label", "Copied");
+            window.setTimeout(() => trigger.setAttribute("aria-label", "Copy email"), 1800);
+        });
+    }
+};
+
+const setupUserMenus = () => {
+    // Some workspace layouts expose the logout form directly in the topbar.
+    // Normalize those headers so every signed-in dashboard gets the same account menu.
+    document.querySelectorAll('.topbar').forEach((topbar) => {
+        if (topbar.querySelector('.user')) return;
+        const form = topbar.querySelector(':scope > form[action*="logout"]');
+        if (!form) return;
+        const user = document.createElement('div');
+        user.className = 'user';
+        user.innerHTML = '<span class="avatar">A</span><span class="user-name">Account<small>Signed in</small></span>';
+        topbar.insertBefore(user, form);
+        user.append(form);
+    });
+    document.querySelectorAll(".topbar .user").forEach((user) => {
+        const form = user.querySelector(":scope > form");
+        if (!form || user.querySelector(".user-menu")) return;
+        const menu = document.createElement("details");
+        menu.className = "user-menu";
+        const summary = document.createElement("summary");
+        const name = user.querySelector(".user-name")?.cloneNode(true);
+        summary.append(user.querySelector(".avatar")?.cloneNode(true) || document.createTextNode("Account"));
+        if (name) summary.append(name);
+        summary.append(document.createTextNode("⌄"));
+        const panel = document.createElement("div");
+        panel.className = "user-menu-panel";
+        form.classList.add("user-menu-form");
+        panel.append(form);
+        menu.append(summary, panel);
+        user.querySelector(".avatar")?.remove();
+        user.querySelector(".user-name")?.remove();
+        user.append(menu);
+    });
+};
+
 setupThemeToggle();
 setupWorkspaceNavigation();
 setupPublicNavigation();
 setupForms();
 setupFeedback();
 setupCommandPalette();
+setupCopyToClipboard();
+setupUserMenus();
 document.addEventListener("click", (event) => {
     const link = event.target.closest("a[href]");
     if (!link || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;

@@ -1,0 +1,398 @@
+  {
+    "plantmanager": {
+    "name": "Plant Manager",
+    "permissions": [
+      "tenant.job-01.approveJob",
+      "tenant.job-01.getJob",
+      "tenant.job-01.getJobTimeline",
+      "tenant.job-01.listJobs",
+      "tenant.job-01.rejectJob",
+      "tenant.job-02.getJobRevision",
+      "tenant.job-02.listJobRevisions",
+      "tenant.job-03.listVendorDecisions",
+      "tenant.job-04.listJobProgress",
+      "tenant.job-04.listReturnRequests",
+      "tenant.rpt-05.operations"
+    ]
+  },
+  "production": {
+    "name": "Production Manager",
+    "permissions": [
+      "tenant.job-01.createJob",
+      "tenant.job-01.getJob",
+      "tenant.job-01.getJobTimeline",
+      "tenant.job-01.listJobs",
+      "tenant.job-01.submitJob",
+      "tenant.job-01.updateJob",
+      "tenant.job-02.getJobRevision",
+      "tenant.job-02.listJobRevisions",
+      "tenant.job-03.listVendorDecisions",
+      "tenant.job-04.listJobProgress",
+      "tenant.job-04.listReturnRequests"
+    ]
+  },
+  "purchase": {
+    "name": "Purchase Manager",
+    "permissions": [
+      "tenant.mas-01.getContact",
+      "tenant.mas-01.getProcess",
+      "tenant.mas-01.getVendor",
+      "tenant.mas-01.listCapabilities",
+      "tenant.mas-01.listContacts",
+      "tenant.mas-01.listProcesss",
+      "tenant.mas-01.listVendors",
+      "tenant.mas-02.getBatch",
+      "tenant.mas-02.getItem",
+      "tenant.mas-02.getItemUnit",
+      "tenant.mas-02.getUnit",
+      "tenant.mas-02.listBatchs",
+      "tenant.mas-02.listItemUnits",
+      "tenant.mas-02.listItems",
+      "tenant.mas-02.listStockBalances",
+      "tenant.mas-02.listStockLocations",
+      "tenant.mas-02.listUnits",
+      "tenant.mas-03.createRate",
+      "tenant.mas-03.getRate",
+      "tenant.mas-03.listRates",
+      "tenant.mas-03.submitRate",
+      "tenant.mas-03.updateRate",
+      "tenant.mas-04.getConversionRule",
+      "tenant.mas-04.listConversionRules"
+    ]
+  },
+  "vendormanager": {
+    "name": "Vendor Manager",
+    "permissions": [
+      "tenant.mas-01.addCapability",
+      "tenant.mas-01.createContact",
+      "tenant.mas-01.createProcess",
+      "tenant.mas-01.createVendor",
+      "tenant.mas-01.getContact",
+      "tenant.mas-01.getProcess",
+      "tenant.mas-01.getVendor",
+      "tenant.mas-01.listCapabilities",
+      "tenant.mas-01.listContacts",
+      "tenant.mas-01.listProcesss",
+      "tenant.mas-01.listVendors",
+      "tenant.mas-01.updateContact",
+      "tenant.mas-01.updateProcess",
+      "tenant.mas-01.updateVendor",
+      "tenant.mas-02.getBatch",
+      "tenant.mas-02.getItem",
+      "tenant.mas-02.getItemUnit",
+      "tenant.mas-02.getUnit",
+      "tenant.mas-02.listBatchs",
+      "tenant.mas-02.listItemUnits",
+      "tenant.mas-02.listItems",
+      "tenant.mas-02.listStockBalances",
+      "tenant.mas-02.listStockLocations",
+      "tenant.mas-02.listUnits",
+      "tenant.mas-03.getRate",
+      "tenant.mas-03.listRates",
+      "tenant.mas-04.getConversionRule",
+      "tenant.mas-04.listConversionRules"
+    ]
+  },
+  "inventory": {
+    "name": "Inventory Manager",
+    "permissions": [
+      "tenant.mas-01.getContact",
+      "tenant.mas-01.getProcess",
+      "tenant.mas-01.getVendor",
+      "tenant.mas-01.listCapabilities",
+      "tenant.mas-01.listContacts",
+      "tenant.mas-01.listProcesss",
+      "tenant.mas-01.listVendors",
+      "tenant.mas-02.createBatch",
+      "tenant.mas-02.createItem",
+      "tenant.mas-02.createItemUnit",
+      "tenant.mas-02.createUnit",
+      "tenant.mas-02.getBatch",
+      "tenant.mas-02.getItem",
+      "tenant.mas-02.getItemUnit",
+      "tenant.mas-02.getUnit",
+      "tenant.mas-02.listBatchs",
+      "tenant.mas-02.listItemUnits",
+      "tenant.mas-02.listItems",
+      "tenant.mas-02.listStockBalances",
+      "tenant.mas-02.listStockLocations",
+      "tenant.mas-02.listUnits",
+      "tenant.mas-02.postOpeningStock",
+      "tenant.mas-02.retireItem",
+      "tenant.mas-02.retireUnit",
+      "tenant.mas-02.updateBatch",
+      "tenant.mas-02.updateItem",
+      "tenant.mas-02.updateUnit",
+      "tenant.mas-03.getRate",
+      "tenant.mas-03.listRates",
+      "tenant.mas-04.getConversionRule",
+      "tenant.mas-04.listConversionRules"
+    ]
+  },
+  "storekeeper": {
+    "name": "Storekeeper",
+    "permissions": [
+      "tenant.mas-01.getContact",
+      "tenant.mas-01.getProcess",
+      "tenant.mas-01.getVendor",
+      "tenant.mas-01.listCapabilities",
+      "tenant.mas-01.listContacts",
+      "tenant.mas-01.listProcesss",
+      "tenant.mas-01.listVendors",
+      "tenant.mas-02.getBatch",
+      "tenant.mas-02.getItem",
+      "tenant.mas-02.getItemUnit",
+      "tenant.mas-02.getUnit",
+      "tenant.mas-02.listBatchs",
+      "tenant.mas-02.listItemUnits",
+      "tenant.mas-02.listItems",
+      "tenant.mas-02.listStockBalances",
+      "tenant.mas-02.listStockLocations",
+      "tenant.mas-02.listUnits",
+      "tenant.mas-02.postOpeningStock",
+      "tenant.mas-03.getRate",
+      "tenant.mas-03.listRates",
+      "tenant.mas-04.getConversionRule",
+      "tenant.mas-04.listConversionRules"
+    ]
+  },
+  "coordinator": {
+    "name": "Job Work Coordinator",
+    "permissions": [
+      "tenant.job-01.createJob",
+      "tenant.job-01.getJob",
+      "tenant.job-01.getJobTimeline",
+      "tenant.job-01.listJobs",
+      "tenant.job-01.submitJob",
+      "tenant.job-01.updateJob",
+      "tenant.job-02.getJobRevision",
+      "tenant.job-02.listJobRevisions",
+      "tenant.job-03.listVendorDecisions",
+      "tenant.job-04.listJobProgress",
+      "tenant.job-04.listReturnRequests"
+    ]
+  },
+  "dispatch": {
+    "name": "Dispatch Officer",
+    "permissions": [
+      "tenant.dsp-01.createDispatch",
+      "tenant.dsp-01.getDispatch",
+      "tenant.dsp-01.listDispatchs",
+      "tenant.dsp-01.postDispatch",
+      "tenant.dsp-01.reserveDispatchStock",
+      "tenant.dsp-01.updateDispatch",
+      "tenant.dsp-02.getChallan",
+      "tenant.dsp-03.listAcknowledgements",
+      "tenant.dsp-04.getDiscrepancy",
+      "tenant.dsp-04.listDiscrepancys"
+    ]
+  },
+  "receipt": {
+    "name": "Material Receipt Officer",
+    "permissions": [
+      "tenant.rcv-01.createReceipt",
+      "tenant.rcv-01.getReceipt",
+      "tenant.rcv-01.listReceipts",
+      "tenant.rcv-01.updateReceipt",
+      "tenant.rcv-02.getQuarantine",
+      "tenant.rcv-02.listQuarantine",
+      "tenant.rcv-03.listInspectionHold",
+      "tenant.rcv-04.getCorrection",
+      "tenant.rcv-04.getStockEvent",
+      "tenant.rcv-04.listCorrections",
+      "tenant.rcv-04.listStockEvents",
+      "tenant.rcv-04.listStockMovements"
+    ]
+  },
+  "qc": {
+    "name": "Quality Inspector",
+    "permissions": [
+      "tenant.qc-01.createDefectCode",
+      "tenant.qc-01.createQcTemplate",
+      "tenant.qc-01.getInspection",
+      "tenant.qc-01.getQcTemplate",
+      "tenant.qc-01.listDefectCodes",
+      "tenant.qc-01.listInspections",
+      "tenant.qc-01.listQcTemplates",
+      "tenant.qc-01.submitInspection",
+      "tenant.qc-01.updateQcTemplate",
+      "tenant.qc-02.listQcDispositions",
+      "tenant.qc-03.getRejection",
+      "tenant.qc-03.getRework",
+      "tenant.qc-03.listRejections",
+      "tenant.qc-03.listRework"
+    ]
+  },
+  "qcmanager": {
+    "name": "Quality Manager",
+    "permissions": [
+      "tenant.qc-01.approveQcTemplate",
+      "tenant.qc-01.getInspection",
+      "tenant.qc-01.getQcTemplate",
+      "tenant.qc-01.listDefectCodes",
+      "tenant.qc-01.listInspections",
+      "tenant.qc-01.listQcTemplates",
+      "tenant.qc-02.listQcDispositions",
+      "tenant.qc-03.getRejection",
+      "tenant.qc-03.getRework",
+      "tenant.qc-03.listRejections",
+      "tenant.qc-03.listRework"
+    ]
+  },
+  "reconciliation": {
+    "name": "Reconciliation Officer",
+    "permissions": [
+      "tenant.rec-01.getCustody",
+      "tenant.rec-01.listCustody",
+      "tenant.rec-01.listCustodyMovements",
+      "tenant.rec-02.createMaterialDisposition",
+      "tenant.rec-02.getMaterialDisposition",
+      "tenant.rec-02.listMaterialDispositions",
+      "tenant.rec-02.submitMaterialDisposition",
+      "tenant.rec-03.getJobReconciliation",
+      "tenant.rec-04.getConversion",
+      "tenant.rec-04.listConversions"
+    ]
+  },
+  "accountant": {
+    "name": "Accountant",
+    "permissions": [
+      "tenant.fin-01.createInvoice",
+      "tenant.fin-01.getInvoice",
+      "tenant.fin-01.listInvoices",
+      "tenant.fin-01.submitInvoice",
+      "tenant.fin-01.updateInvoice",
+      "tenant.fin-02.listBillingEligibilities",
+      "tenant.fin-02.listInvoiceMatches",
+      "tenant.fin-03.listInvoiceApprovals",
+      "tenant.fin-03.listInvoiceDisputes",
+      "tenant.fin-04.getPayment",
+      "tenant.fin-04.listPaymentAllocations",
+      "tenant.fin-04.listPayments",
+      "tenant.fin-05.listTaxRules",
+      "tenant.fin-06.listSettlements"
+    ]
+  },
+  "finance": {
+    "name": "Finance Manager",
+    "permissions": [
+      "tenant.fin-01.getInvoice",
+      "tenant.fin-01.listInvoices",
+      "tenant.fin-02.listBillingEligibilities",
+      "tenant.fin-02.listInvoiceMatches",
+      "tenant.fin-03.listInvoiceApprovals",
+      "tenant.fin-03.listInvoiceDisputes",
+      "tenant.fin-04.getPayment",
+      "tenant.fin-04.listPaymentAllocations",
+      "tenant.fin-04.listPayments",
+      "tenant.fin-05.listTaxRules",
+      "tenant.fin-06.listSettlements",
+      "tenant.rpt-05.finance"
+    ]
+  },
+  "payment": {
+    "name": "Payment Officer",
+    "permissions": [
+      "tenant.fin-01.getInvoice",
+      "tenant.fin-01.listInvoices",
+      "tenant.fin-02.listBillingEligibilities",
+      "tenant.fin-02.listInvoiceMatches",
+      "tenant.fin-03.listInvoiceApprovals",
+      "tenant.fin-03.listInvoiceDisputes",
+      "tenant.fin-04.getPayment",
+      "tenant.fin-04.listPaymentAllocations",
+      "tenant.fin-04.listPayments",
+      "tenant.fin-05.listTaxRules",
+      "tenant.fin-06.listSettlements"
+    ]
+  },
+  "gst": {
+    "name": "GST Officer",
+    "permissions": [
+      "tenant.gst-01.prepare",
+      "tenant.gst-01.reports",
+      "tenant.gst-01.view"
+    ]
+  },
+  "compliance": {
+    "name": "Compliance Officer",
+    "permissions": [
+      "tenant.cmp-01.createComplianceRule",
+      "tenant.cmp-01.createTemplate",
+      "tenant.cmp-01.getComplianceRule",
+      "tenant.cmp-01.getTemplate",
+      "tenant.cmp-01.listComplianceRules",
+      "tenant.cmp-01.listTemplates",
+      "tenant.cmp-01.updateComplianceRule",
+      "tenant.cmp-01.updateTemplate",
+      "tenant.cmp-02.listComplianceMovements",
+      "tenant.cmp-02.listComplianceReviews",
+      "tenant.doc-01.review"
+    ]
+  },
+  "documents": {
+    "name": "Document Controller",
+    "permissions": [
+      "tenant.doc-01.upload",
+      "tenant.doc-01.view"
+    ]
+  },
+  "mis": {
+    "name": "MIS Analyst",
+    "permissions": [
+      "tenant.rpt-01.getDashboard",
+      "tenant.rpt-01.getSavedFilter",
+      "tenant.rpt-01.listSavedFilters",
+      "tenant.rpt-02.getReminder",
+      "tenant.rpt-02.listMyNotifications",
+      "tenant.rpt-02.listNotificationDeliveries",
+      "tenant.rpt-02.listReminders",
+      "tenant.rpt-03.getImport",
+      "tenant.rpt-03.getImportErrors",
+      "tenant.rpt-03.getImportTemplate",
+      "tenant.rpt-03.listImportRows",
+      "tenant.rpt-03.listImports",
+      "tenant.rpt-04.getExport",
+      "tenant.rpt-04.listExports",
+      "tenant.rpt-05.inventory",
+      "tenant.rpt-05.operations",
+      "tenant.rpt-05.quality"
+    ]
+  },
+  "auditor": {
+    "name": "Auditor",
+    "permissions": [
+      "tenant.doc-01.audit",
+      "tenant.gst-01.reports",
+      "tenant.job-01.getJob",
+      "tenant.job-01.getJobTimeline",
+      "tenant.job-01.listJobs",
+      "tenant.job-02.getJobRevision",
+      "tenant.job-02.listJobRevisions",
+      "tenant.job-03.listVendorDecisions",
+      "tenant.job-04.listJobProgress",
+      "tenant.job-04.listReturnRequests"
+    ]
+  },
+  "integration": {
+    "name": "Integration Manager",
+    "permissions": [
+      "tenant.api-01.ingest",
+      "tenant.api-01.manage",
+      "tenant.api-01.read"
+    ]
+  },
+  "employee": {
+    "name": "Read-only Employee",
+    "permissions": [
+      "tenant.job-01.getJob",
+      "tenant.job-01.getJobTimeline",
+      "tenant.job-01.listJobs",
+      "tenant.job-02.getJobRevision",
+      "tenant.job-02.listJobRevisions",
+      "tenant.job-03.listVendorDecisions",
+      "tenant.job-04.listJobProgress",
+      "tenant.job-04.listReturnRequests"
+    ]
+  }
+}

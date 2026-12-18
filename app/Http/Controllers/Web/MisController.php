@@ -72,7 +72,7 @@ final class MisController
             }
         }
 
-return $this->view($r, $w, 'index', compact('catalog') + ['sites' => $this->repo->sites($w)]);
+        return $this->view($r, $w, 'index', compact('catalog') + ['sites' => $this->repo->sites($w)]);
     }
 
     public function report(Request $r)
@@ -238,13 +238,13 @@ return $this->view($r, $w, 'index', compact('catalog') + ['sites' => $this->repo
         $data = DB::transaction(function () {
             $today = now();
             $tenants = DB::table('tenants')->selectRaw('status, COUNT(*) AS total')->groupBy('status')->orderBy('status')->get();
-            $subs = DB::table('subscriptions as s')->join('tenants as t', 't.id', '=', 's.tenant_id')->where('t.status', 'active')->whereIn('s.status', ['active', 'trial'])->where('s.start_at', '<=', $today)->where('s.end_at','>',$today)->selectRaw('s.status, COUNT(DISTINCT s.tenant_id) AS tenants')->groupBy('s.status')->get();
+            $subs = DB::table('subscriptions as s')->join('tenants as t', 't.id', '=', 's.tenant_id')->where('t.status', 'active')->whereIn('s.status', ['active', 'trial'])->where('s.start_at', '<=', $today)->where('s.end_at', '>', $today)->selectRaw('s.status, COUNT(DISTINCT s.tenant_id) AS tenants')->groupBy('s.status')->get();
             $plans = DB::table('plans')->selectRaw('status, COUNT(*) AS total')->groupBy('status')->get();
-            $new = DB::table('tenants')->where('created_at','>=',$today->copy()->subDays(29)->startOfDay())->count();
+            $new = DB::table('tenants')->where('created_at', '>=', $today->copy()->subDays(29)->startOfDay())->count();
 
-            return compact('tenants','subs','plans','new');
+            return compact('tenants', 'subs', 'plans', 'new');
         });
 
-        return response()->view('mis.platform',$data)->header('Cache-Control','no-store');
+        return response()->view('mis.platform', $data)->header('Cache-Control', 'no-store');
     }
 }

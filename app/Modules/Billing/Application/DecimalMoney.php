@@ -30,7 +30,7 @@ final class DecimalMoney
             throw new InvalidArgumentException('Invalid rate.');
         }
 
-return bcadd($r, '0', 8);
+        return bcadd($r, '0', 8);
     }
 
     public static function percent(string $p): string
@@ -39,7 +39,7 @@ return bcadd($r, '0', 8);
             throw new InvalidArgumentException('Percent must be between 0 and 100.');
         }
 
-return bcadd($p, '0', 4);
+        return bcadd($p, '0', 4);
     }
 
     private static function rounded(string $s): string
@@ -70,7 +70,7 @@ return bcadd($p, '0', 4);
             throw new InvalidArgumentException('Negative amount.');
         }
 
-return self::money(bcsub(self::money($a), self::money($b), 2));
+        return self::money(bcsub(self::money($a), self::money($b), 2));
     }
 
     public static function cmp(string $a, string $b): int
@@ -85,11 +85,11 @@ return self::money(bcsub(self::money($a), self::money($b), 2));
             $total = self::add($total, (string) $s);
         }
 
-return $total;
+        return $total;
     }
 
     public static function absDiff(string $a, string $b): string
     {
-        return self::cmp($a,$b) >= 0 ? self::sub($a,$b) : self::sub($b,$a);
+        return self::cmp($a, $b) >= 0 ? self::sub($a, $b) : self::sub($b, $a);
     }
 }

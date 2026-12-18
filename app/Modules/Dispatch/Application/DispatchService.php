@@ -330,27 +330,27 @@ final class DispatchService
             $expected = $this->units($a->base_quantity);
             $diff = abs($actual - $expected);
             $transit = $this->bucket($w, $job, 'transit');
-            $transitRow = $this->q($w, 'custody_balances')->where('dispatch_allocation_id', $a->id)->where('batch_id', $a->batch_id)->where('location_id',$transit->id)->first() ?? abort(409);
-            abort_unless($this->units($transitRow->base_quantity) === $expected,409,'Transit custody changed.');
+            $transitRow = $this->q($w, 'custody_balances')->where('dispatch_allocation_id', $a->id)->where('batch_id', $a->batch_id)->where('location_id', $transit->id)->first() ?? abort(409);
+            abort_unless($this->units($transitRow->base_quantity) === $expected, 409, 'Transit custody changed.');
             // Do not create inventory from an overage: hold all dispatched material in transit and open an exception.
             if ($actual <= $expected) {
                 $ack = DB::table('dispatch_acknowledgements')->insertGetId(['tenant_id' => $w->tenant_id, 'dispatch_allocation_id' => $a->id, 'vendor_membership_id' => $contact->id, 'actual_qty' => Q::decimal($actual), 'actual_uom_id' => $a->uom_id, 'confirmed_base_qty' => Q::decimal($actual), 'acknowledged_at' => now(), 'reason' => $report->reason]);
                 if ($actual > 0) {
-                    $vendor = $this->bucket($w,$job,'vendor');
-                    $eid = $this->event($w,'dispatch_receipt','dispatch_acknowledgement',$ack,['allocation' => $a->id, 'quantity' => Q::decimal($actual)],'Reviewed vendor receipt');
-                    $this->adjust($w,$transit,$a->batch_id,-$actual);
-                    $this->adjust($w,$vendor,$a->batch_id,$actual);
-                    $this->custody($w,$a,$transit,-$actual);
-                    $this->custody($w,$a,$vendor,$actual);
-                    $this->movement($w,$eid,1,$a,$transit,$vendor,$actual);
+                    $vendor = $this->bucket($w, $job, 'vendor');
+                    $eid = $this->event($w, 'dispatch_receipt', 'dispatch_acknowledgement', $ack, ['allocation' => $a->id, 'quantity' => Q::decimal($actual)], 'Reviewed vendor receipt');
+                    $this->adjust($w, $transit, $a->batch_id, -$actual);
+                    $this->adjust($w, $vendor, $a->batch_id, $actual);
+                    $this->custody($w, $a, $transit, -$actual);
+                    $this->custody($w, $a, $vendor, $actual);
+                    $this->movement($w, $eid, 1, $a, $transit, $vendor, $actual);
                 }
             }
             if ($diff > 0) {
                 DB::table('discrepancies')->insert(['tenant_id' => $w->tenant_id, 'job_id' => $job->id, 'dispatch_allocation_id' => $a->id, 'batch_id' => $a->batch_id, 'category' => $actual < $expected ? 'dispatch_shortage' : 'dispatch_overage', 'quantity' => Q::decimal($diff), 'uom_id' => $a->uom_id, 'owner_id' => $w->membership_id, 'due_at' => now()->addDays(2), 'reason' => trim(($report->reason ?? '').' | Review: '.$i['reason'])]);
             }
-            $this->q($w,'vendor_receipt_reports')->where('id',$report->id)->update(['status' => $actual === $expected ? 'confirmed' : 'exception', 'updated_at' => now()]);
-            $this->bump($w,$d);
-            $this->audit($r,$w,$job,$d->id,'receipt.reviewed',$i['reason']);
+            $this->q($w, 'vendor_receipt_reports')->where('id', $report->id)->update(['status' => $actual === $expected ? 'confirmed' : 'exception', 'updated_at' => now()]);
+            $this->bump($w, $d);
+            $this->audit($r, $w, $job, $d->id, 'receipt.reviewed', $i['reason']);
 
             return $d->id;
         });

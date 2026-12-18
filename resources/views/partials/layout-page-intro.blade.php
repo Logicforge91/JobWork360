@@ -10,7 +10,9 @@
             @endif
         </p>
     </div>
-    @yield('actions')
+    <div class="page-actions">
+        @yield('actions')
+    </div>
 </div>
 
 @if (session('status'))

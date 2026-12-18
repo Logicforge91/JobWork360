@@ -34,6 +34,7 @@ final class JobService {
    $this->checkSession($r,$w);
    if($vendor){
     $fresh=$this->vendors->resolve($r->user()->id,$w->slug,(string)$w->vendor_id);
+   abort_unless(\App\Modules\Tenancy\Application\Services\VendorRole::allows($fresh->portal_role,(string)$r->route()->getName()),403);
     abort_unless((string)$fresh->vendor_membership_id===(string)$w->vendor_membership_id,403);
     $job=$this->vendorOrder($fresh,$id);
    }else{

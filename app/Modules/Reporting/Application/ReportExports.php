@@ -58,7 +58,7 @@ final class ReportExports
             $i = intdiv($i, 26);
         }
 
-return $s;
+        return $s;
     }
 
     private function sheet(iterable $rows): string
@@ -75,7 +75,7 @@ return $s;
             }$xml .= '</row>';
         }
 
-return $xml.'</sheetData></worksheet>';
+        return $xml.'</sheetData></worksheet>';
     }
 
     public function xlsxFile(array $r): string
@@ -192,7 +192,7 @@ return $xml.'</sheetData></worksheet>';
             $pdf .= sprintf("%010d 00000 n \n", $offsets[$i]);
         }
 
-return $pdf."trailer\n<< /Size ".$size." /Root 1 0 R >>\nstartxref\n".$xref."\n%%EOF\n";
+        return $pdf."trailer\n<< /Size ".$size." /Root 1 0 R >>\nstartxref\n".$xref."\n%%EOF\n";
     }
 
     public function download(array $r, string $format)
@@ -205,6 +205,6 @@ return $pdf."trailer\n<< /Size ".$size." /Root 1 0 R >>\nstartxref\n".$xref."\n%
         }
         abort_unless($format === 'pdf', 404);
 
-        return response($this->pdfBytes($r),200,['Content-Type' => 'application/pdf', 'Content-Disposition' => 'attachment; filename="mis-'.$r['code'].'.pdf"', 'Cache-Control' => 'no-store']);
+        return response($this->pdfBytes($r), 200, ['Content-Type' => 'application/pdf', 'Content-Disposition' => 'attachment; filename="mis-'.$r['code'].'.pdf"', 'Cache-Control' => 'no-store']);
     }
 }

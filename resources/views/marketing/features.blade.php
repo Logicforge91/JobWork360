@@ -12,7 +12,7 @@
         <div class="feature-grid">
             @foreach ($items as $slug => $item)
                 <article class="feature-card">
-                    <span class="feature-icon">{{ $item['icon'] }}</span>
+                    <span class="feature-icon" aria-hidden="true">{{ $item['icon'] }}</span>
                     <h2>{{ $item['title'] }}</h2>
                     <p>{{ $item['description'] }}</p>
                     <a

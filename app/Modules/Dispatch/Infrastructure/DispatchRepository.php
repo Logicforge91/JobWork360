@@ -56,6 +56,6 @@ final class DispatchRepository
 
     public function discrepancies(object $w, object $d)
     {
-        return $this->q($w,'discrepancies')->whereIn('dispatch_allocation_id',$this->allocations($w,$d)->select('id'));
+        return $this->q($w, 'discrepancies')->whereIn('dispatch_allocation_id', $this->allocations($w, $d)->select('id'));
     }
 }

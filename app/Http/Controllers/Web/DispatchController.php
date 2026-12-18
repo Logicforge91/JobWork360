@@ -58,7 +58,7 @@ final class DispatchController
             $counts[$s] = $this->repo->dispatches($w)->where('status', $s)->count();
         }
 
-return $this->page($r, 'index', compact('items', 'counts'));
+        return $this->page($r, 'index', compact('items', 'counts'));
     }
 
     private function custodyQuery(object $w, $dispatchIds)
@@ -87,7 +87,10 @@ return $this->page($r, 'index', compact('items', 'counts'));
         $ids = $this->repo->q($w, 'dispatches')->where('status', 'posted')->whereIn('id', $this->repo->q($w, 'managed_dispatch_workflows')->select('dispatch_id'))->whereIn('job_id', $this->repo->q($w, 'job_orders')->where('vendor_id', $w->vendor_id)->select('id'))->select('id');
         $items = $this->custodyQuery($w, $ids)->where('l.vendor_id', $w->vendor_id)->paginate(25);
 
-        return view('dispatch.vendor-custody', compact('items') + ['workspace' => $w]);
+        return view('dispatch.vendor-custody', compact('items') + [
+            'workspace' => $w,
+            'scope' => [$w->slug, $w->vendor_id],
+        ]);
     }
 
     public function create(Request $r)
@@ -198,18 +201,18 @@ return $this->page($r, 'index', compact('items', 'counts'));
     public function qr(Request $r, string $tenantSlug, string $id)
     {
         $data = $this->document($r, $id, 'dsp-02.getChallan');
-        $url = rtrim((string) config('app.url'),'/').route('dispatch.show',[$data['w']->slug, $id],false);
-        $svg = (new Writer(new ImageRenderer(new RendererStyle(240,4),new SvgImageBackEnd)))->writeString($url);
+        $url = rtrim((string) config('app.url'), '/').route('dispatch.show', [$data['w']->slug, $id], false);
+        $svg = (new Writer(new ImageRenderer(new RendererStyle(240, 4), new SvgImageBackEnd)))->writeString($url);
 
-        return response($svg)->header('Content-Type','image/svg+xml')->header('X-Content-Type-Options','nosniff')->header('Cache-Control','no-store');
+        return response($svg)->header('Content-Type', 'image/svg+xml')->header('X-Content-Type-Options', 'nosniff')->header('Cache-Control', 'no-store');
     }
 
-    public function barcode(Request $r,string $tenantSlug,string $id)
+    public function barcode(Request $r, string $tenantSlug, string $id)
     {
-        $this->document($r,$id,'dsp-02.getChallan');
+        $this->document($r, $id, 'dsp-02.getChallan');
         $barcode = (new TypeCode128)->getBarcode('DSP-'.$id);
-        $svg = (new SvgRenderer)->render($barcode,$barcode->getWidth() * 2,55);
+        $svg = (new SvgRenderer)->render($barcode, $barcode->getWidth() * 2, 55);
 
-        return response($svg)->header('Content-Type','image/svg+xml')->header('X-Content-Type-Options','nosniff')->header('Cache-Control','no-store');
+        return response($svg)->header('Content-Type', 'image/svg+xml')->header('X-Content-Type-Options', 'nosniff')->header('Cache-Control','no-store');
     }
 }
