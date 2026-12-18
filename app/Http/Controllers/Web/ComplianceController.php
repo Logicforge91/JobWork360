@@ -5,10 +5,15 @@ namespace App\Http\Controllers\Web;
 use App\Modules\Jobs\Application\JobService;
 use App\Modules\Tenancy\Application\Services\SessionRegistry;
 use App\Modules\Tenancy\Application\Services\WorkspaceAccess;
+use Illuminate\Database\Query\Builder;
+use Illuminate\Filesystem\FilesystemAdapter;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 use Throwable;
 
 final class ComplianceController
@@ -33,12 +38,12 @@ final class ComplianceController
         return $workspace;
     }
 
-    private function q(object $workspace, string $table)
+    private function q(object $workspace, string $table): Builder
     {
         return DB::table($table)->where($table.'.tenant_id', $workspace->tenant_id);
     }
 
-    private function docs(object $workspace)
+    private function docs(object $workspace): Builder
     {
         return $this->q($workspace, 'managed_compliance_documents')
             ->whereIn(
@@ -47,7 +52,7 @@ final class ComplianceController
             );
     }
 
-    private function documentQuery(object $workspace)
+    private function documentQuery(object $workspace): Builder
     {
         return $this->docs($workspace)
             ->leftJoin('sites as compliance_sites', function ($join) use ($workspace): void {
@@ -101,12 +106,13 @@ final class ComplianceController
         );
 
         $verifiedAt = (int) $request->session()->get('mfa_verified_at', 0);
+        $now = time();
         abort_unless(
             $this->sessions->valid($request)
                 && $request->session()->get('mfa_passed')
                 && $verifiedAt > 0
-                && $verifiedAt <= time()
-                && time() - $verifiedAt <= 900,
+                && $verifiedAt <= $now
+                && $now - $verifiedAt <= 900,
             403,
         );
 
@@ -137,7 +143,7 @@ final class ComplianceController
         ]);
     }
 
-    private function page(Request $request, object $workspace, string $view, array $data = [])
+    private function page(Request $request, object $workspace, string $view, array $data = []): Response
     {
         $grants = $this->access->permissions($workspace->tenant_id, $workspace->membership_id);
 
@@ -150,7 +156,7 @@ final class ComplianceController
             ->header('Cache-Control', 'private, no-store');
     }
 
-    private function storage()
+    private function storage(): FilesystemAdapter
     {
         return Storage::disk((string) config('documents.disk', 'compliance'));
     }
@@ -179,13 +185,23 @@ final class ComplianceController
         }
         abort_unless($header === '%PDF-', 422, 'The uploaded file is not a valid PDF.');
 
+        $tailHandle = fopen($path, 'rb');
+        abort_unless(is_resource($tailHandle), 422, 'The uploaded PDF could not be read.');
+        try {
+            fseek($tailHandle, max(0, $bytes - 1024));
+            $tail = fread($tailHandle, 1024);
+        } finally {
+            fclose($tailHandle);
+        }
+        abort_unless(is_string($tail) && str_contains($tail, '%EOF'), 422, 'The uploaded file is not a complete PDF.');
+
         $sha256 = hash_file('sha256', $path);
         abort_unless(is_string($sha256), 422, 'The uploaded PDF could not be verified.');
 
         return [$input, $file, $bytes, $sha256];
     }
 
-    private function verifiedStream(object $version)
+    private function verifiedStream(object $version): mixed
     {
         abort_unless(preg_match('/^[a-f0-9]{64}$/D', (string) $version->storage_key) === 1, 404);
 
@@ -221,7 +237,7 @@ final class ComplianceController
         return $stream;
     }
 
-    public function index(Request $request)
+    public function index(Request $request): Response
     {
         $workspace = $this->scope($request, 'view');
         $filters = $request->validate(['expiry' => 'nullable|in:expired,soon']);
@@ -256,10 +272,11 @@ final class ComplianceController
                 ->orderBy('display_name')
                 ->limit(500)
                 ->get(),
+            'filters' => $filters,
         ]);
     }
 
-    public function show(Request $request)
+    public function show(Request $request): Response
     {
         $workspace = $this->scope($request, 'view');
         $document = $this->doc($workspace, $request->route('id'));
@@ -267,14 +284,25 @@ final class ComplianceController
         return $this->page($request, $workspace, 'show', [
             'd' => $document,
             'versions' => $this->q($workspace, 'managed_compliance_versions')
-                ->where('document_id', $document->id)
+                ->leftJoin('tenant_memberships as compliance_creators', function ($join) use ($workspace): void {
+                    $join->on('compliance_creators.id', '=', 'managed_compliance_versions.created_by')
+                        ->where('compliance_creators.tenant_id', $workspace->tenant_id);
+                })
+                ->leftJoin('users as compliance_creator_users', 'compliance_creator_users.id', '=', 'compliance_creators.user_id')
+                ->select(
+                    'managed_compliance_versions.*',
+                    'compliance_creator_users.id as creator_user_id',
+                    'compliance_creator_users.name as creator_name',
+                )
+                ->where('managed_compliance_versions.document_id', $document->id)
                 ->orderByDesc('version')
                 ->paginate(25)
                 ->withQueryString(),
+            'downloadEnabled' => (bool) config('documents.downloads'),
         ]);
     }
 
-    public function create(Request $request)
+    public function create(Request $request): RedirectResponse
     {
         $workspace = $this->scope($request, 'upload');
         $input = $request->validate([
@@ -313,7 +341,7 @@ final class ComplianceController
         return redirect()->route('compliance.show', [$workspace->slug, $id]);
     }
 
-    public function upload(Request $request)
+    public function upload(Request $request): RedirectResponse
     {
         $workspace = $this->scope($request, 'upload');
         [$input, $file, $bytes, $sha256] = $this->validatePdf($request);
@@ -374,7 +402,7 @@ final class ComplianceController
         return back()->with('status', 'Version uploaded; pending review.');
     }
 
-    public function review(Request $request)
+    public function review(Request $request): RedirectResponse
     {
         $workspace = $this->scope($request, 'review');
         $input = $request->validate([
@@ -393,7 +421,8 @@ final class ComplianceController
                 ->value('user_id');
 
             abort_unless(
-                $version->status === 'pending'
+                $creatorUserId !== null
+                    && $version->status === 'pending'
                     && (string) $creatorUserId !== (string) $request->user()->id,
                 409,
                 'An independent reviewer must review this pending version.',
@@ -430,7 +459,7 @@ final class ComplianceController
         return back()->with('status', 'Review recorded.');
     }
 
-    public function download(Request $request)
+    public function download(Request $request): StreamedResponse
     {
         $workspace = $this->scope($request, ['download', 'review']);
         abort_unless(config('documents.downloads'), 404);
@@ -467,7 +496,7 @@ final class ComplianceController
         );
     }
 
-    public function audit(Request $request)
+    public function audit(Request $request): Response
     {
         $workspace = $this->scope($request, 'audit');
         $items = DB::table('audit_events as a')

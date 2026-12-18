@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Schedule;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
 
@@ -74,7 +75,7 @@ Artisan::command('jw:platform-user {email}', function () {
             $this->error($error);
         }
 
-return 1;
+        return 1;
     }
     if (! $this->confirm('Create an unverified identity without tenant or platform permissions?')) {
         return 1;
@@ -130,3 +131,41 @@ Artisan::command('jw:notifications-tick', function () {
     return $r['errors'] > 0 ? 1 : 0;
 })->purpose('Process managed notification outbox, reminders and email queue');
 Schedule::command('jw:notifications-tick')->everyFiveMinutes()->withoutOverlapping(10)->when(fn () => config('notifications.enabled') && config('notifications.scheduler_enabled'));
+
+Artisan::command('jw:compliance-cleanup {--older-than=} {--disk=}', function () {
+    $diskName = (string) ($this->option('disk') ?: config('documents.disk', 'compliance'));
+    $olderThan = max(1, (int) ($this->option('older-than') ?: config('documents.cleanup_grace_minutes', 60)));
+    $cutoff = now()->subMinutes($olderThan)->getTimestamp();
+    $disk = Storage::disk($diskName);
+    $referenced = DB::table('managed_compliance_versions')->pluck('storage_key')->flip();
+    $removed = 0;
+    $skipped = 0;
+
+    foreach ($disk->allFiles() as $path) {
+        if (preg_match('/^[a-f0-9]{64}$/D', basename($path)) !== 1) {
+            continue;
+        }
+        if ($referenced->has(basename($path))) {
+            continue;
+        }
+        if ($disk->lastModified($path) > $cutoff) {
+            $skipped++;
+
+            continue;
+        }
+        if ($disk->delete($path)) {
+            $removed++;
+        }
+    }
+
+    $this->info("Compliance cleanup removed {$removed} orphaned file(s) from [{$diskName}].");
+    if ($skipped > 0) {
+        $this->line("Skipped {$skipped} recent orphaned file(s); run again after {$olderThan} minutes.");
+    }
+
+    return 0;
+})->purpose('Remove unreferenced compliance files left by interrupted uploads');
+Schedule::command('jw:compliance-cleanup')
+    ->dailyAt('02:30')
+    ->withoutOverlapping(10)
+    ->when(fn () => config('documents.enabled'));
