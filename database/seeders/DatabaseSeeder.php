@@ -14,12 +14,9 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        $this->call(MarketingContentSeeder::class);
-
-        if (app()->environment('local', 'testing')) {
-            $this->call(AdminSeeder::class);
-            $this->call(PlatformPanelSeeder::class);
-        }
-
+        $this->call([
+            MarketingContentSeeder::class,
+            TeamPermissionSeeder::class,
+        ]);
     }
 }

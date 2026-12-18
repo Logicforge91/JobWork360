@@ -18,7 +18,7 @@ final class PlatformPanelSeeder extends Seeder
         $admin = DB::table('users')->where('email', 'platform-admin@jobwork360.test')->first();
 
         if (! $admin) {
-            $this->command?->warn('Run AdminSeeder first; the platform admin user was not found.');
+            $this->command?->warn('A verified platform admin user was not found; platform panel demo data was skipped.');
 
             return;
         }
